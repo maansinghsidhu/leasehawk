@@ -50,7 +50,9 @@ class LeaseRenewalWidget : GlanceAppWidget() {
                 propertyName = firstBundle.document.propertyName,
                 daysLeft = firstBundle.summary.daysUntilNoticeDeadline,
                 deadlineIso = firstBundle.summary.noticeDeadlineIso,
-                effectiveMonthlyRent = LeaseImportSanitizer.formatDollars(firstBundle.summary.effectiveMonthlyCostCents),
+                effectiveMonthlyRent = LeaseImportSanitizer.formatDollars(
+                    firstBundle.summary.effectiveMonthlyCostCents,
+                ),
                 riskIndex = firstBundle.summary.leaseRiskIndex,
             )
         } else {

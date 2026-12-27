@@ -9,7 +9,8 @@ import kotlin.math.roundToLong
 object LeaseAnalyzerEngine {
 
     private val rentRegex = Regex(
-        """(?i)(?:base\s+rent|monthly\s+rent|rent\s+shall\s+be|rent\s+of)\s*[:$]?\s*\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)""",
+        """(?i)(?:base\s+rent|monthly\s+rent|rent\s+shall\s+be|rent\s+of)""" +
+            """\s*[:$]?\s*\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)""",
     )
     private val genericDollarRegex = Regex("""\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)""")
     private val depositRegex = Regex(
@@ -17,10 +18,12 @@ object LeaseAnalyzerEngine {
     )
     private val termMonthsRegex = Regex("""(?i)(\d{1,2})\s*[- ]?(?:month|mo)\s+(?:lease|term)""")
     private val noticeDaysRegex = Regex(
-        """(?i)(\d{2,3})\s*[- ]?days?\s*(?:prior\s+)?(?:written\s+)?notice(?:\s+prior\s+to\s+expiration|\s+to\s+vacate|\s+of\s+non[- ]?renewal)?""",
+        """(?i)(\d{2,3})\s*[- ]?days?\s*(?:prior\s+)?(?:written\s+)?notice""" +
+            """(?:\s+prior\s+to\s+expiration|\s+to\s+vacate|\s+of\s+non[- ]?renewal)?""",
     )
     private val earlyTermMonthsRegex = Regex(
-        """(?i)(?:early\s+termination|break\s+lease|liquidated\s+damages)[^.\n]{0,90}?(\d+(?:\.\d+)?)\s*months?\s*(?:of\s+)?rent""",
+        """(?i)(?:early\s+termination|break\s+lease|liquidated\s+damages)""" +
+            """[^.\n]{0,90}?(\d+(?:\.\d+)?)\s*months?\s*(?:of\s+)?rent""",
     )
     private val lateFeeFlatRegex = Regex(
         """(?i)late\s+fee[^.\n]{0,80}?\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)""",
@@ -31,13 +34,18 @@ object LeaseAnalyzerEngine {
         FeePattern(
             id = "valet_trash",
             label = "Valet Trash Fee",
-            regex = Regex("""(?i)(?:valet\s+trash|doorstep\s+trash)[^.\n]{0,60}?\$\s*([0-9]+(?:\.[0-9]{2})?)"""),
+            regex = Regex(
+                """(?i)(?:valet\s+trash|doorstep\s+trash)[^.\n]{0,60}?\$\s*([0-9]+(?:\.[0-9]{2})?)""",
+            ),
             isOneTime = false,
         ),
         FeePattern(
             id = "amenity_tech",
             label = "Amenity / Tech Package",
-            regex = Regex("""(?i)(?:amenity\s+fee|tech(?:nology)?\s+package|community\s+fee|smart\s+home\s+fee)[^.\n]{0,60}?\$\s*([0-9]+(?:\.[0-9]{2})?)"""),
+            regex = Regex(
+                """(?i)(?:amenity\s+fee|tech(?:nology)?\s+package|community\s+fee|smart\s+home\s+fee)""" +
+                    """[^.\n]{0,60}?\$\s*([0-9]+(?:\.[0-9]{2})?)""",
+            ),
             isOneTime = false,
         ),
         FeePattern(
@@ -49,19 +57,27 @@ object LeaseAnalyzerEngine {
         FeePattern(
             id = "parking_fee",
             label = "Mandatory Parking Fee",
-            regex = Regex("""(?i)(?:assigned\s+parking|garage\s+fee|parking\s+fee)[^.\n]{0,50}?\$\s*([0-9]+(?:\.[0-9]{2})?)"""),
+            regex = Regex(
+                """(?i)(?:assigned\s+parking|garage\s+fee|parking\s+fee)[^.\n]{0,50}?\$\s*([0-9]+(?:\.[0-9]{2})?)""",
+            ),
             isOneTime = false,
         ),
         FeePattern(
             id = "pest_admin",
             label = "Pest / Utility Billing Fee",
-            regex = Regex("""(?i)(?:pest\s+control|utility\s+admin|rubs\s+admin|billing\s+fee)[^.\n]{0,50}?\$\s*([0-9]+(?:\.[0-9]{2})?)"""),
+            regex = Regex(
+                """(?i)(?:pest\s+control|utility\s+admin|rubs\s+admin|billing\s+fee)""" +
+                    """[^.\n]{0,50}?\$\s*([0-9]+(?:\.[0-9]{2})?)""",
+            ),
             isOneTime = false,
         ),
         FeePattern(
             id = "move_in_admin",
             label = "Move-In / Admin Fee",
-            regex = Regex("""(?i)(?:non[- ]?refundable\s+)?(?:move[- ]?in\s+fee|administrative\s+fee|lease\s+prep\s+fee)[^.\n]{0,60}?\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)"""),
+            regex = Regex(
+                """(?i)(?:non[- ]?refundable\s+)?(?:move[- ]?in\s+fee|administrative\s+fee|lease\s+prep\s+fee)""" +
+                    """[^.\n]{0,60}?\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)""",
+            ),
             isOneTime = true,
         ),
     )
@@ -73,12 +89,11 @@ object LeaseAnalyzerEngine {
         sourceType: String = "TEXT",
         leaseStartDate: LocalDate = LocalDate.now(),
         leaseEndDateOverride: LocalDate? = null,
-        existingLeaseId: String? = null,
-        nowEpochMs: Long = System.currentTimeMillis(),
     ): LeaseAnalysisBundle {
         val cleanedText = rawText.trim().take(LeaseImportSanitizer.MAX_RAW_TEXT_CHARS)
         val normalizedState = StateLeaseRules.findByCode(stateCode)
-        val leaseId = existingLeaseId ?: UUID.randomUUID().toString()
+        val leaseId = UUID.randomUUID().toString()
+        val nowEpochMs = System.currentTimeMillis()
 
         val baseRentCents = extractCents(rentRegex, cleanedText)
             ?: extractCents(genericDollarRegex, cleanedText)
@@ -86,17 +101,11 @@ object LeaseAnalyzerEngine {
         val depositCents = extractCents(depositRegex, cleanedText) ?: baseRentCents
         val termMonths = (termMonthsRegex.find(cleanedText)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 12)
             .coerceIn(1, 60)
-        val noticeDays = (noticeDaysRegex.find(cleanedText)?.groupValues?.getOrNull(1)?.toIntOrNull()
-            ?: normalizedState.defaultNoticeDays).coerceIn(7, 180)
-        val earlyTermMonths = earlyTermMonthsRegex.find(cleanedText)?.groupValues?.getOrNull(1)?.toDoubleOrNull()
-            ?: if (cleanedText.contains("early termination", ignoreCase = true) ||
-                cleanedText.contains("remaining rent", ignoreCase = true)
-            ) {
-                2.0
-            } else {
-                1.5
-            }
-
+        val noticeDays = (
+            noticeDaysRegex.find(cleanedText)?.groupValues?.getOrNull(1)?.toIntOrNull()
+                ?: normalizedState.defaultNoticeDays
+            ).coerceIn(7, 180)
+        val earlyTermMonths = resolveEarlyTermMonths(cleanedText)
         val hasAutoRenewalTrap = cleanedText.contains("automatic", ignoreCase = true) &&
             (cleanedText.contains("renew", ignoreCase = true) || cleanedText.contains("extend", ignoreCase = true))
 
@@ -129,6 +138,14 @@ object LeaseAnalyzerEngine {
             summary = summary,
             stateRule = normalizedState,
         )
+    }
+
+    private fun resolveEarlyTermMonths(text: String): Double {
+        val parsed = earlyTermMonthsRegex.find(text)?.groupValues?.getOrNull(1)?.toDoubleOrNull()
+        if (parsed != null) return parsed
+        val mentionsBreak = text.contains("early termination", ignoreCase = true) ||
+            text.contains("remaining rent", ignoreCase = true)
+        return if (mentionsBreak) 2.0 else 1.5
     }
 
     fun recomputeBundle(
@@ -178,12 +195,7 @@ object LeaseAnalyzerEngine {
         val exceedsCap = capMonths != null && depositRatio > (capMonths + 0.01)
 
         val earlyTermExposure = (document.baseRentCents * document.earlyTerminationMonths).roundToLong()
-
-        val clauseScore = clauses.sumOf { it.severity.weight }
-        val depositScore = if (exceedsCap) 18 else 0
-        val renewalScore = if (document.hasAutoRenewalTrap && document.noticePeriodDays >= 60) 14 else 0
-        val feeScore = if (premiumPct >= 10.0) 12 else if (premiumPct >= 5.0) 6 else 0
-        val rawRisk = (clauseScore + depositScore + renewalScore + feeScore).coerceIn(0, 100)
+        val rawRisk = computeRiskIndex(document, clauses, exceedsCap, premiumPct)
 
         val endDate = runCatching { LocalDate.parse(document.leaseEndIso) }.getOrElse { today.plusMonths(12) }
         val deadlineDate = endDate.minusDays(document.noticePeriodDays.toLong())
@@ -204,6 +216,19 @@ object LeaseAnalyzerEngine {
             daysUntilNoticeDeadline = daysRemaining,
             noticeDeadlineIso = deadlineDate.toString(),
         )
+    }
+
+    private fun computeRiskIndex(
+        document: LeaseDocument,
+        clauses: List<LeaseClause>,
+        exceedsCap: Boolean,
+        premiumPct: Double,
+    ): Int {
+        val clauseScore = clauses.sumOf { it.severity.weight }
+        val depositScore = if (exceedsCap) 18 else 0
+        val renewalScore = if (document.hasAutoRenewalTrap && document.noticePeriodDays >= 60) 14 else 0
+        val feeScore = if (premiumPct >= 10.0) 12 else if (premiumPct >= 5.0) 6 else 0
+        return (clauseScore + depositScore + renewalScore + feeScore).coerceIn(0, 100)
     }
 
     private fun extractFees(rawText: String): List<MandatoryFeeItem> {
@@ -230,162 +255,210 @@ object LeaseAnalyzerEngine {
         fees: List<MandatoryFeeItem>,
         stateRule: StateLeaseRule,
     ): List<LeaseClause> {
-        val clauses = mutableListOf<LeaseClause>()
-        val text = doc.rawText
+        val clauses = buildList {
+            add(detectDepositClause(doc, stateRule))
+            detectAutoRenewalClause(doc, stateRule)?.let(::add)
+            detectFeeClause(doc, fees)?.let(::add)
+            detectRepairShiftClause(doc)?.let(::add)
+            detectEntryWaiverClause(doc)?.let(::add)
+            detectEarlyTermClause(doc)?.let(::add)
+            detectLateFeeClause(doc)?.let(::add)
+            detectLegalWaiverClause(doc)?.let(::add)
+        }
+        return clauses.sortedByDescending { it.severity.weight }
+    }
 
-        // 1. Security deposit check against state statute
+    private fun detectDepositClause(doc: LeaseDocument, stateRule: StateLeaseRule): LeaseClause {
         val capMonths = stateRule.maxDepositMonths
         val ratio = if (doc.baseRentCents > 0L) doc.securityDepositCents.toDouble() / doc.baseRentCents else 0.0
+        val excerpt = findSentence(doc.rawText, "deposit") ?: "Security deposit $${doc.securityDepositCents / 100}."
         if (capMonths != null && ratio > capMonths + 0.01) {
-            clauses += LeaseClause(
+            val capCents = (doc.baseRentCents * capMonths).roundToLong()
+            return LeaseClause(
                 id = "${doc.id}_deposit_cap",
                 leaseId = doc.id,
                 category = ClauseCategory.SECURITY_DEPOSIT,
                 severity = ClauseSeverity.CRITICAL,
                 title = "Security Deposit Exceeds ${stateRule.stateCode} Statutory Cap",
-                verbatimExcerpt = findSentence(text, "deposit") ?: "Security deposit of $${doc.securityDepositCents / 100}",
-                plainEnglishSummary = "Your deposit is ${"%.2f".format(ratio)}x monthly rent, exceeding ${stateRule.stateName}'s ${capMonths}x statutory cap.",
-                estimatedMonthlyImpactCents = ((doc.securityDepositCents - (doc.baseRentCents * capMonths).roundToLong()) / doc.leaseTermMonths.coerceAtLeast(1)),
+                verbatimExcerpt = excerpt,
+                plainEnglishSummary = "Deposit is ${"%.2f".format(ratio)}x rent, exceeding " +
+                    "${stateRule.stateName}'s ${capMonths}x statutory cap.",
+                estimatedMonthlyImpactCents =
+                    (doc.securityDepositCents - capCents) / doc.leaseTermMonths.coerceAtLeast(1),
                 statutoryReference = stateRule.statuteSummary,
-                suggestedRedline = "Cap security deposit at $${((doc.baseRentCents * capMonths) / 100.0).roundToLong()} (${capMonths}x rent) per ${stateRule.stateName} law.",
-            )
-        } else {
-            clauses += LeaseClause(
-                id = "${doc.id}_deposit_info",
-                leaseId = doc.id,
-                category = ClauseCategory.SECURITY_DEPOSIT,
-                severity = ClauseSeverity.INFO,
-                title = "Security Deposit & ${stateRule.depositReturnDays}-Day Return Rule",
-                verbatimExcerpt = findSentence(text, "deposit") ?: "Security deposit recorded at $${doc.securityDepositCents / 100}.",
-                plainEnglishSummary = "Deposit ratio is ${"%.2f".format(ratio)}x rent. Landlord must account for deductions within ${stateRule.depositReturnDays} days.",
-                statutoryReference = stateRule.statuteSummary,
-                suggestedRedline = "Confirm move-in inspection checklist is signed on Day 1 and interest/escrow disclosures are attached.",
+                suggestedRedline = "Cap security deposit at $${capCents / 100} (${capMonths}x rent).",
             )
         }
+        return LeaseClause(
+            id = "${doc.id}_deposit_info",
+            leaseId = doc.id,
+            category = ClauseCategory.SECURITY_DEPOSIT,
+            severity = ClauseSeverity.INFO,
+            title = "Security Deposit & ${stateRule.depositReturnDays}-Day Return Rule",
+            verbatimExcerpt = excerpt,
+            plainEnglishSummary = "Deposit ratio is ${"%.2f".format(ratio)}x rent. Landlord must return or itemize " +
+                "within ${stateRule.depositReturnDays} days.",
+            statutoryReference = stateRule.statuteSummary,
+            suggestedRedline = "Attach signed Day-1 move-in inspection checklist and escrow disclosure.",
+        )
+    }
 
-        // 2. Auto-renewal trap check
-        if (doc.hasAutoRenewalTrap || doc.noticePeriodDays >= 60) {
-            val isTrap = doc.hasAutoRenewalTrap && doc.noticePeriodDays >= 45
-            clauses += LeaseClause(
-                id = "${doc.id}_auto_renewal",
-                leaseId = doc.id,
-                category = ClauseCategory.AUTO_RENEWAL,
-                severity = if (isTrap) ClauseSeverity.CRITICAL else ClauseSeverity.WARNING,
-                title = if (isTrap) "${doc.noticePeriodDays}-Day Auto-Renewal Lock-In Trap" else "${doc.noticePeriodDays}-Day Non-Renewal Notice Window",
-                verbatimExcerpt = findSentence(text, "renew") ?: findSentence(text, "notice") ?: "${doc.noticePeriodDays} days prior written notice required.",
-                plainEnglishSummary = if (isTrap) {
-                    "Missing the ${doc.noticePeriodDays}-day opt-out window automatically locks you into another full term instead of month-to-month."
-                } else {
-                    "Requires ${doc.noticePeriodDays} days advance written notice before lease expiration."
-                },
-                statutoryReference = if (stateRule.autoRenewalDisclosureRequired) "${stateRule.stateName} mandates conspicuous auto-renewal notice." else "Set calendar reminder prior to deadline.",
-                suggestedRedline = "Amend renewal clause to convert automatically to month-to-month with 30 days' mutual notice instead of full-term auto-renewal.",
-            )
-        }
+    private fun detectAutoRenewalClause(doc: LeaseDocument, stateRule: StateLeaseRule): LeaseClause? {
+        if (!doc.hasAutoRenewalTrap && doc.noticePeriodDays < 60) return null
+        val isTrap = doc.hasAutoRenewalTrap && doc.noticePeriodDays >= 45
+        val excerpt = findSentence(doc.rawText, "renew")
+            ?: findSentence(doc.rawText, "notice")
+            ?: "${doc.noticePeriodDays} days prior written notice required."
+        return LeaseClause(
+            id = "${doc.id}_auto_renewal",
+            leaseId = doc.id,
+            category = ClauseCategory.AUTO_RENEWAL,
+            severity = if (isTrap) ClauseSeverity.CRITICAL else ClauseSeverity.WARNING,
+            title = if (isTrap) {
+                "${doc.noticePeriodDays}-Day Auto-Renewal Lock-In Trap"
+            } else {
+                "${doc.noticePeriodDays}-Day Non-Renewal Notice Window"
+            },
+            verbatimExcerpt = excerpt,
+            plainEnglishSummary = if (isTrap) {
+                "Missing the ${doc.noticePeriodDays}-day opt-out window locks you into another full term."
+            } else {
+                "Requires ${doc.noticePeriodDays} days advance written notice before lease expiration."
+            },
+            statutoryReference = if (stateRule.autoRenewalDisclosureRequired) {
+                "${stateRule.stateName} mandates conspicuous auto-renewal notice."
+            } else {
+                "Set calendar reminder prior to opt-out deadline."
+            },
+            suggestedRedline = "Convert lease to month-to-month after initial term with 30 days mutual notice.",
+        )
+    }
 
-        // 3. Mandatory junk fees
-        if (fees.isNotEmpty()) {
-            val monthlyTotal = fees.filter { !it.isOneTimeMoveIn }.sumOf { it.monthlyAmountCents }
-            val moveInTotal = fees.filter { it.isOneTimeMoveIn }.sumOf { it.monthlyAmountCents }
-            clauses += LeaseClause(
-                id = "${doc.id}_junk_fees",
-                leaseId = doc.id,
-                category = ClauseCategory.HIDDEN_FEES,
-                severity = if (monthlyTotal >= 7_500L || fees.size >= 3) ClauseSeverity.WARNING else ClauseSeverity.INFO,
-                title = "${fees.size} Mandatory Add-On Fee(s) Above Base Rent",
-                verbatimExcerpt = fees.joinToString(" | ") { "${it.name}: $${it.monthlyAmountCents / 100}" },
-                plainEnglishSummary = "Adds $${monthlyTotal / 100}/mo in recurring fees plus $${moveInTotal / 100} one-time move-in charges.",
-                estimatedMonthlyImpactCents = monthlyTotal + (moveInTotal / doc.leaseTermMonths.coerceAtLeast(1)),
-                suggestedRedline = "Waive non-optional admin/amenity package fees or roll all recurring mandatory fees into stated base rent.",
-            )
-        }
+    private fun detectFeeClause(doc: LeaseDocument, fees: List<MandatoryFeeItem>): LeaseClause? {
+        if (fees.isEmpty()) return null
+        val monthlyTotal = fees.filter { !it.isOneTimeMoveIn }.sumOf { it.monthlyAmountCents }
+        val moveInTotal = fees.filter { it.isOneTimeMoveIn }.sumOf { it.monthlyAmountCents }
+        return LeaseClause(
+            id = "${doc.id}_junk_fees",
+            leaseId = doc.id,
+            category = ClauseCategory.HIDDEN_FEES,
+            severity = if (monthlyTotal >= 7_500L || fees.size >= 3) ClauseSeverity.WARNING else ClauseSeverity.INFO,
+            title = "${fees.size} Mandatory Add-On Fee(s) Above Base Rent",
+            verbatimExcerpt = fees.joinToString(" | ") { "${it.name}: $${it.monthlyAmountCents / 100}" },
+            plainEnglishSummary = "Adds $${monthlyTotal / 100}/mo in recurring fees plus " +
+                "$${moveInTotal / 100} move-in.",
+            estimatedMonthlyImpactCents = monthlyTotal + (moveInTotal / doc.leaseTermMonths.coerceAtLeast(1)),
+            suggestedRedline = "Waive non-optional admin/amenity fees or roll mandatory fees into base rent.",
+        )
+    }
 
-        // 4. Repair & habitability shift
-        if (text.contains("as-is", ignoreCase = true) ||
-            (text.contains("tenant", ignoreCase = true) && text.contains("all repairs", ignoreCase = true)) ||
-            text.contains("plumbing and hvac", ignoreCase = true) ||
+    private fun detectRepairShiftClause(doc: LeaseDocument): LeaseClause? {
+        val text = doc.rawText
+        val hasAsIs = text.contains("as-is", ignoreCase = true)
+        val hasTenantRepairs = text.contains("tenant", ignoreCase = true) &&
+            text.contains("all repairs", ignoreCase = true)
+        val hasHvacShift = text.contains("plumbing and hvac", ignoreCase = true) ||
             text.contains("first $", ignoreCase = true)
-        ) {
-            clauses += LeaseClause(
-                id = "${doc.id}_repair_shift",
-                leaseId = doc.id,
-                category = ClauseCategory.REPAIR_SHIFT,
-                severity = ClauseSeverity.CRITICAL,
-                title = "Landlord-to-Tenant Repair Liability Shift",
-                verbatimExcerpt = findSentence(text, "repair") ?: findSentence(text, "as-is") ?: "Tenant responsible for repairs and maintenance.",
-                plainEnglishSummary = "Shifts structural, appliance, or deductible repair costs onto the tenant, which often conflicts with implied warranty of habitability.",
-                suggestedRedline = "Strike tenant repair deductible/HVAC obligations; landlord remains responsible for structural, plumbing, electrical, and appliance repairs not caused by tenant negligence.",
-            )
-        }
+        if (!hasAsIs && !hasTenantRepairs && !hasHvacShift) return null
 
-        // 5. Unilateral landlord entry
-        if (text.contains("enter at any time", ignoreCase = true) ||
+        val excerpt = findSentence(text, "repair")
+            ?: findSentence(text, "as-is")
+            ?: "Tenant responsible for repairs and maintenance."
+        return LeaseClause(
+            id = "${doc.id}_repair_shift",
+            leaseId = doc.id,
+            category = ClauseCategory.REPAIR_SHIFT,
+            severity = ClauseSeverity.CRITICAL,
+            title = "Landlord-to-Tenant Repair Liability Shift",
+            verbatimExcerpt = excerpt,
+            plainEnglishSummary = "Shifts structural, appliance, or deductible repair costs onto the tenant.",
+            suggestedRedline = "Strike tenant repair deductibles; landlord handles structural, plumbing, and HVAC.",
+        )
+    }
+
+    private fun detectEntryWaiverClause(doc: LeaseDocument): LeaseClause? {
+        val text = doc.rawText
+        val hasWaiver = text.contains("enter at any time", ignoreCase = true) ||
             text.contains("without prior notice", ignoreCase = true) ||
             text.contains("without notice", ignoreCase = true)
-        ) {
-            clauses += LeaseClause(
-                id = "${doc.id}_entry_privacy",
-                leaseId = doc.id,
-                category = ClauseCategory.ENTRY_AND_PRIVACY,
-                severity = ClauseSeverity.CRITICAL,
-                title = "No-Notice Landlord Entry Waiver",
-                verbatimExcerpt = findSentence(text, "enter") ?: findSentence(text, "notice") ?: "Landlord may enter premises without prior notice.",
-                plainEnglishSummary = "Permits landlord entry without advance notice, undermining statutory quiet enjoyment and privacy protections (typically 24–48 hours).",
-                suggestedRedline = "Require at least 24 hours' written notice prior to entry during reasonable daytime hours, except in bona fide emergencies.",
-            )
-        }
+        if (!hasWaiver) return null
 
-        // 6. Early termination penalty
-        if (text.contains("early termination", ignoreCase = true) ||
+        val excerpt = findSentence(text, "enter")
+            ?: findSentence(text, "notice")
+            ?: "Landlord may enter premises without prior notice."
+        return LeaseClause(
+            id = "${doc.id}_entry_privacy",
+            leaseId = doc.id,
+            category = ClauseCategory.ENTRY_AND_PRIVACY,
+            severity = ClauseSeverity.CRITICAL,
+            title = "No-Notice Landlord Entry Waiver",
+            verbatimExcerpt = excerpt,
+            plainEnglishSummary = "Permits landlord entry without advance notice, undermining quiet enjoyment.",
+            suggestedRedline = "Require 24-hour advance written notice prior to non-emergency entry.",
+        )
+    }
+
+    private fun detectEarlyTermClause(doc: LeaseDocument): LeaseClause? {
+        val text = doc.rawText
+        val hasClause = text.contains("early termination", ignoreCase = true) ||
             text.contains("liquidated damages", ignoreCase = true) ||
             text.contains("remaining rent", ignoreCase = true)
-        ) {
-            clauses += LeaseClause(
-                id = "${doc.id}_early_term",
-                leaseId = doc.id,
-                category = ClauseCategory.EARLY_TERMINATION,
-                severity = if (doc.earlyTerminationMonths >= 2.0) ClauseSeverity.WARNING else ClauseSeverity.INFO,
-                title = "Early Termination Penalty (${doc.earlyTerminationMonths}x Rent)",
-                verbatimExcerpt = findSentence(text, "termination") ?: findSentence(text, "liquidated") ?: "Early break fee equals ${doc.earlyTerminationMonths} months' rent.",
-                plainEnglishSummary = "Breaking the lease early triggers an immediate $${((doc.baseRentCents * doc.earlyTerminationMonths) / 100.0).roundToLong()} obligation.",
-                suggestedRedline = "Cap early termination buyout at 1 month's rent with 30 days' notice, or terminate liability once landlord re-rents unit.",
-            )
-        }
+        if (!hasClause) return null
 
-        // 7. Excessive late fees
-        val flatLateCents = extractCents(lateFeeFlatRegex, text)
-        val pctLate = lateFeePctRegex.find(text)?.groupValues?.getOrNull(1)?.toIntOrNull()
-        if ((flatLateCents != null && flatLateCents >= 10_000L) || (pctLate != null && pctLate >= 8)) {
-            clauses += LeaseClause(
-                id = "${doc.id}_late_fee",
-                leaseId = doc.id,
-                category = ClauseCategory.LATE_FEES,
-                severity = ClauseSeverity.WARNING,
-                title = "Aggressive Day-1 / Compounding Late Fee",
-                verbatimExcerpt = findSentence(text, "late") ?: "Late fee triggered immediately after due date.",
-                plainEnglishSummary = "Excessive late penalty without a standard 5-day grace period may be unenforceable as a disguised penalty.",
-                suggestedRedline = "Add a 5-day grace period and cap any late fee at the lesser of 5% of base rent or $50.",
-            )
-        }
+        val excerpt = findSentence(text, "termination")
+            ?: findSentence(text, "liquidated")
+            ?: "Early break fee equals ${doc.earlyTerminationMonths} months rent."
+        val buyout = ((doc.baseRentCents * doc.earlyTerminationMonths) / 100.0).roundToLong()
+        return LeaseClause(
+            id = "${doc.id}_early_term",
+            leaseId = doc.id,
+            category = ClauseCategory.EARLY_TERMINATION,
+            severity = if (doc.earlyTerminationMonths >= 2.0) ClauseSeverity.WARNING else ClauseSeverity.INFO,
+            title = "Early Termination Penalty (${doc.earlyTerminationMonths}x Rent)",
+            verbatimExcerpt = excerpt,
+            plainEnglishSummary = "Breaking the lease early triggers an immediate $$buyout obligation.",
+            suggestedRedline = "Cap buyout at 1 month rent with 30 days notice or stop rent once re-let.",
+        )
+    }
 
-        // 8. Arbitration / Jury / Class Waiver
-        if (text.contains("arbitration", ignoreCase = true) ||
+    private fun detectLateFeeClause(doc: LeaseDocument): LeaseClause? {
+        val flatLateCents = extractCents(lateFeeFlatRegex, doc.rawText)
+        val pctLate = lateFeePctRegex.find(doc.rawText)?.groupValues?.getOrNull(1)?.toIntOrNull()
+        val hasHighFlat = flatLateCents != null && flatLateCents >= 10_000L
+        val hasHighPct = pctLate != null && pctLate >= 8
+        if (!hasHighFlat && !hasHighPct) return null
+
+        return LeaseClause(
+            id = "${doc.id}_late_fee",
+            leaseId = doc.id,
+            category = ClauseCategory.LATE_FEES,
+            severity = ClauseSeverity.WARNING,
+            title = "Aggressive Day-1 / Compounding Late Fee",
+            verbatimExcerpt = findSentence(doc.rawText, "late") ?: "Late fee applies immediately.",
+            plainEnglishSummary = "Excessive late fee without a 5-day grace period may constitute a penalty.",
+            suggestedRedline = "Add a 5-day grace period and cap late fee at lesser of 5% or $50.",
+        )
+    }
+
+    private fun detectLegalWaiverClause(doc: LeaseDocument): LeaseClause? {
+        val text = doc.rawText
+        val hasWaiver = text.contains("arbitration", ignoreCase = true) ||
             text.contains("waives trial by jury", ignoreCase = true) ||
             text.contains("waive jury", ignoreCase = true)
-        ) {
-            clauses += LeaseClause(
-                id = "${doc.id}_legal_waiver",
-                leaseId = doc.id,
-                category = ClauseCategory.LEGAL_WAIVER,
-                severity = ClauseSeverity.WARNING,
-                title = "Mandatory Arbitration & Jury Trial Waiver",
-                verbatimExcerpt = findSentence(text, "arbitration") ?: findSentence(text, "jury") ?: "Disputes subject to binding arbitration.",
-                plainEnglishSummary = "Limits your right to pursue small claims or court remedies in security deposit or habitability disputes.",
-                suggestedRedline = "Carve out small-claims court actions and statutory habitability/deposit claims from mandatory arbitration.",
-            )
-        }
+        if (!hasWaiver) return null
 
-        return clauses.sortedByDescending { it.severity.weight }
+        return LeaseClause(
+            id = "${doc.id}_legal_waiver",
+            leaseId = doc.id,
+            category = ClauseCategory.LEGAL_WAIVER,
+            severity = ClauseSeverity.WARNING,
+            title = "Mandatory Arbitration & Jury Trial Waiver",
+            verbatimExcerpt = findSentence(text, "arbitration")
+                ?: findSentence(text, "jury")
+                ?: "Disputes subject to binding arbitration.",
+            plainEnglishSummary = "Limits access to court remedies for security deposit or habitability claims.",
+            suggestedRedline = "Carve out small-claims court and statutory deposit disputes from arbitration.",
+        )
     }
 
     private fun findSentence(text: String, keyword: String): String? {
@@ -411,13 +484,15 @@ object LeaseAnalyzerEngine {
             propertyName = "Oakridge Commons #4B",
             stateCode = "CA",
             rawText = """
-                RESIDENTIAL LEASE AGREEMENT — OAKRIDGE COMMONS #4B
+                RESIDENTIAL LEASE AGREEMENT - OAKRIDGE COMMONS #4B
                 Base Rent: $2,450.00 per month for a 12-month lease term.
                 Security Deposit: $4,900.00 due prior to move-in.
-                Mandatory Fees: Valet trash $45.00/mo, Amenity fee $65.00/mo, Pest control $18.00/mo, Assigned parking $125.00/mo, Move-in administrative fee $350.00 non-refundable.
-                Notice & Renewal: This agreement shall automatically renew for an additional 12-month term unless Tenant delivers 60 days prior written notice of non-renewal.
+                Mandatory Fees: Valet trash $45.00/mo, Amenity fee $65.00/mo, Pest control $18.00/mo,
+                Assigned parking $125.00/mo, Move-in administrative fee $350.00 non-refundable.
+                Notice & Renewal: This agreement shall automatically renew for an additional 12-month term
+                unless Tenant delivers 60 days prior written notice of non-renewal.
                 Early Termination: Liquidated damages of 2 months rent required to break lease early.
-                Repairs: Tenant accepts premises as-is and pays the first $150 of all repairs including plumbing and HVAC servicing.
+                Repairs: Tenant accepts premises as-is and pays first $150 of plumbing and HVAC repairs.
                 Entry: Landlord may enter at any time without prior notice for inspection or marketing.
                 Late Fee: A $150.00 late fee applies on the 2nd of the month plus 10% compounding penalty.
             """.trimIndent(),
@@ -430,8 +505,8 @@ object LeaseAnalyzerEngine {
                 Monthly Rent: $3,200.00 for a 12-month term.
                 Security Deposit: $3,200.00 held in segregated New York bank account.
                 Mandatory Fees: Technology package $55.00/mo, Pet rent $50.00/mo, Move-in fee $250.00.
-                Notice: Tenant must provide 45 days prior written notice before lease expiration; otherwise tenancy continues month-to-month.
-                Disputes: Tenant waives trial by jury and agrees to binding arbitration for non-small-claims matters.
+                Notice: Tenant must provide 45 days prior written notice before lease expiration.
+                Disputes: Tenant waives trial by jury and agrees to binding arbitration.
             """.trimIndent(),
         ),
         SampleLeaseTemplate(
@@ -443,7 +518,7 @@ object LeaseAnalyzerEngine {
                 Security Deposit: $1,850.00 refundable within 30 days.
                 Mandatory Fees: Utility admin fee $12.00/mo.
                 Notice: 30 days prior written notice required before move-out.
-                Repairs: Landlord maintains roof, foundation, plumbing, and HVAC systems; 24-hour advance notice required for non-emergency entry.
+                Repairs: Landlord maintains roof and HVAC; 24-hour advance notice required for entry.
             """.trimIndent(),
         ),
     )

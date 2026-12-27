@@ -118,7 +118,11 @@ private fun ProHeroCard(state: LeaseHawkUiState) {
     val isPro = state.appTier == AppTier.PRO
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = if (isPro) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        color = if (isPro) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -126,7 +130,11 @@ private fun ProHeroCard(state: LeaseHawkUiState) {
             Text(
                 text = if (isPro) "LEASEHAWK PRO · ACTIVE" else "LEASEHAWK FREE · OFFLINE TIER",
                 style = MaterialTheme.typography.labelSmall,
-                color = if (isPro) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+                color = if (isPro) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.primary
+                },
             )
             Text(
                 text = if (isPro) {
@@ -137,7 +145,8 @@ private fun ProHeroCard(state: LeaseHawkUiState) {
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(
-                text = "Core OCR scanning, Effective Monthly Rent calculator, 50-state deposit caps, and CSV checklists stay free and offline forever.",
+                text = "Core OCR scanning, Effective Monthly Rent calculator, 50-state deposit caps, " +
+                    "and CSV checklists stay free and offline forever.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

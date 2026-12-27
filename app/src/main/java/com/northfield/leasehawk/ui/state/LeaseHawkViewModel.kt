@@ -254,7 +254,8 @@ class LeaseHawkViewModel(
                     showScanSheet = false,
                     selectedClauseId = bundle.clauses.firstOrNull()?.id,
                     destination = WorkspaceDestination.FOLIO,
-                    snackbarMessage = "Audited ${bundle.document.propertyName}: Risk ${bundle.summary.leaseRiskIndex}/100.",
+                    snackbarMessage = "Audited ${bundle.document.propertyName}: " +
+                        "Risk ${bundle.summary.leaseRiskIndex}/100.",
                 )
             }
         }

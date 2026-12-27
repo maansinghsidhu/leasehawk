@@ -40,11 +40,12 @@ import com.northfield.leasehawk.ui.screens.LeaseWorkspaceScreen
 import com.northfield.leasehawk.ui.screens.ProAndSyncScreen
 import com.northfield.leasehawk.ui.screens.ScanOrPasteLeaseSheet
 import com.northfield.leasehawk.ui.screens.StateRulesSheet
+import com.northfield.leasehawk.ui.state.LeaseHawkUiState
 import com.northfield.leasehawk.ui.state.LeaseHawkViewModel
 import com.northfield.leasehawk.ui.state.WorkspaceDestination
 import com.northfield.leasehawk.ui.theme.LeaseHawkTheme
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LeaseHawkApp(
     viewModel: LeaseHawkViewModel,
@@ -72,72 +73,12 @@ fun LeaseHawkApp(
                 .fillMaxSize()
                 .semantics { testTagsAsResourceId = true },
             contentWindowInsets = WindowInsets.safeDrawing,
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Column {
-                            Text(
-                                text = "LeaseHawk",
-                                style = MaterialTheme.typography.headlineSmall,
-                            )
-                            Text(
-                                text = if (state.appTier == AppTier.PRO) "Editorial Lease Folio · PRO" else "Editorial Lease Folio",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                    },
-                    actions = {
-                        Surface(
-                            shape = MaterialTheme.shapes.small,
-                            color = if (state.appTier == AppTier.PRO) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerHigh
-                            },
-                            modifier = Modifier.padding(end = 12.dp),
-                        ) {
-                            Text(
-                                text = if (state.appTier == AppTier.PRO) "PRO" else "FREE",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (state.appTier == AppTier.PRO) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                    ),
-                )
-            },
+            topBar = { LeaseHawkTopBar(appTier = state.appTier) },
             bottomBar = {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    NavigationBarItem(
-                        selected = state.destination == WorkspaceDestination.FOLIO,
-                        onClick = { viewModel.selectDestination(WorkspaceDestination.FOLIO) },
-                        icon = { Icon(Icons.Default.AccountBalance, contentDescription = "Folio") },
-                        label = { Text("Folio") },
-                        modifier = Modifier.testTag("nav_folio"),
-                    )
-                    NavigationBarItem(
-                        selected = state.destination == WorkspaceDestination.INSPECTOR,
-                        onClick = { viewModel.selectDestination(WorkspaceDestination.INSPECTOR) },
-                        icon = { Icon(Icons.Default.Gavel, contentDescription = "Inspector") },
-                        label = { Text("Inspector") },
-                        modifier = Modifier.testTag("nav_inspector"),
-                    )
-                    NavigationBarItem(
-                        selected = state.destination == WorkspaceDestination.PRO_SYNC,
-                        onClick = { viewModel.selectDestination(WorkspaceDestination.PRO_SYNC) },
-                        icon = { Icon(Icons.Default.WorkspacePremium, contentDescription = "Pro & Sync") },
-                        label = { Text("Pro & Sync") },
-                        modifier = Modifier.testTag("nav_pro_sync"),
-                    )
-                }
+                LeaseHawkBottomNav(
+                    destination = state.destination,
+                    onSelectDestination = viewModel::selectDestination,
+                )
             },
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         ) { innerPadding ->
@@ -146,85 +87,169 @@ fun LeaseHawkApp(
                     .fillMaxSize()
                     .padding(innerPadding),
             ) {
-                when (state.destination) {
-                    WorkspaceDestination.FOLIO,
-                    WorkspaceDestination.INSPECTOR,
-                    -> {
-                        LeaseWorkspaceScreen(
-                            state = state,
-                            onOpenScanSheet = { viewModel.setScanSheetVisible(true) },
-                            onLoadSample = { index -> viewModel.loadSampleLease(index) },
-                            onSelectLease = { id -> viewModel.selectActiveLease(id) },
-                            onDeleteLease = { id -> viewModel.deleteActiveLease(id) },
-                            onToggleFee = { feeId, included -> viewModel.toggleFeeIncluded(feeId, included) },
-                            onSelectFilter = { filter -> viewModel.setSeverityFilter(filter) },
-                            onSearchChange = { query -> viewModel.setSearchQuery(query) },
-                            onSelectClause = { id, jump -> viewModel.selectClause(id, jump) },
-                            onSaveMarginNote = { id, note -> viewModel.saveClauseMarginNote(id, note) },
-                            onToggleBookmark = { id, mark -> viewModel.toggleClauseBookmark(id, mark) },
-                            onRunAiAudit = { viewModel.runProAiAudit() },
-                            onExportCsv = { viewModel.exportCsv() },
-                            onExportPdf = { viewModel.exportBrandedPdfDossier() },
-                            onOpenCompareSheet = { viewModel.setCompareSheetVisible(true) },
-                            onOpenStateRulesSheet = { viewModel.setStateRulesSheetVisible(true) },
-                            onRetryError = { viewModel.setScanSheetVisible(true) },
-                        )
-                    }
-                    WorkspaceDestination.PRO_SYNC -> {
-                        ProAndSyncScreen(
-                            state = state,
-                            activity = activity,
-                            onPurchasePlan = { productId ->
-                                if (activity != null) {
-                                    viewModel.purchasePlan(activity, productId)
-                                }
-                            },
-                            onRestorePurchases = { viewModel.restorePurchases() },
-                            onToggleProPreview = { enabled -> viewModel.setProPreviewEnabled(enabled) },
-                            onSignInGoogle = {
-                                if (activity != null) {
-                                    viewModel.signInWithGoogle(activity)
-                                }
-                            },
-                            onSignOut = { viewModel.signOut() },
-                            onSyncCloud = { viewModel.syncToCloud() },
-                            onSetThemeMode = { mode -> viewModel.setThemeMode(mode) },
-                            onSetDynamicColor = { enabled -> viewModel.setDynamicColor(enabled) },
-                            onOpenStateRules = { viewModel.setStateRulesSheetVisible(true) },
-                        )
-                    }
-                }
+                LeaseHawkMainContent(state = state, viewModel = viewModel, activity = activity)
             }
-
-            if (state.showScanSheet) {
-                ScanOrPasteLeaseSheet(
-                    defaultStateCode = state.prefs.defaultStateCode,
-                    errorMessage = state.errorMessage,
-                    onDismiss = { viewModel.setScanSheetVisible(false) },
-                    onAnalyzeText = { name, stateCode, text ->
-                        viewModel.analyzeAndSaveLease(name, stateCode, text)
-                    },
-                    onPickDocument = onPickDocument,
-                    onCapturePhoto = onCapturePhoto,
-                    onLoadSample = { index -> viewModel.loadSampleLease(index) },
-                )
-            }
-
-            if (state.showCompareSheet) {
-                CompareLeasesSheet(
-                    bundles = state.bundles,
-                    onSelectLease = { id -> viewModel.selectActiveLease(id) },
-                    onDismiss = { viewModel.setCompareSheetVisible(false) },
-                )
-            }
-
-            if (state.showStateRulesSheet) {
-                StateRulesSheet(
-                    selectedStateCode = state.prefs.defaultStateCode,
-                    onSelectDefaultState = { code -> viewModel.setDefaultStateCode(code) },
-                    onDismiss = { viewModel.setStateRulesSheetVisible(false) },
-                )
-            }
+            LeaseHawkModalSheets(
+                state = state,
+                viewModel = viewModel,
+                onPickDocument = onPickDocument,
+                onCapturePhoto = onCapturePhoto,
+            )
         }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LeaseHawkTopBar(appTier: AppTier) {
+    val isPro = appTier == AppTier.PRO
+    TopAppBar(
+        title = {
+            Column {
+                Text(text = "LeaseHawk", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    text = if (isPro) "Editorial Lease Folio · PRO" else "Editorial Lease Folio",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        },
+        actions = {
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = if (isPro) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+                modifier = Modifier.padding(end = 12.dp),
+            ) {
+                Text(
+                    text = if (isPro) "PRO" else "FREE",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (isPro) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+    )
+}
+
+@Composable
+private fun LeaseHawkBottomNav(
+    destination: WorkspaceDestination,
+    onSelectDestination: (WorkspaceDestination) -> Unit,
+) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+        NavigationBarItem(
+            selected = destination == WorkspaceDestination.FOLIO,
+            onClick = { onSelectDestination(WorkspaceDestination.FOLIO) },
+            icon = { Icon(Icons.Default.AccountBalance, contentDescription = "Folio") },
+            label = { Text("Folio") },
+            modifier = Modifier.testTag("nav_folio"),
+        )
+        NavigationBarItem(
+            selected = destination == WorkspaceDestination.INSPECTOR,
+            onClick = { onSelectDestination(WorkspaceDestination.INSPECTOR) },
+            icon = { Icon(Icons.Default.Gavel, contentDescription = "Inspector") },
+            label = { Text("Inspector") },
+            modifier = Modifier.testTag("nav_inspector"),
+        )
+        NavigationBarItem(
+            selected = destination == WorkspaceDestination.PRO_SYNC,
+            onClick = { onSelectDestination(WorkspaceDestination.PRO_SYNC) },
+            icon = { Icon(Icons.Default.WorkspacePremium, contentDescription = "Pro & Sync") },
+            label = { Text("Pro & Sync") },
+            modifier = Modifier.testTag("nav_pro_sync"),
+        )
+    }
+}
+
+@Composable
+private fun LeaseHawkMainContent(
+    state: LeaseHawkUiState,
+    viewModel: LeaseHawkViewModel,
+    activity: Activity?,
+) {
+    when (state.destination) {
+        WorkspaceDestination.FOLIO,
+        WorkspaceDestination.INSPECTOR,
+        -> {
+            LeaseWorkspaceScreen(
+                state = state,
+                onOpenScanSheet = { viewModel.setScanSheetVisible(true) },
+                onLoadSample = viewModel::loadSampleLease,
+                onSelectLease = viewModel::selectActiveLease,
+                onDeleteLease = viewModel::deleteActiveLease,
+                onToggleFee = viewModel::toggleFeeIncluded,
+                onSelectFilter = viewModel::setSeverityFilter,
+                onSearchChange = viewModel::setSearchQuery,
+                onSelectClause = viewModel::selectClause,
+                onSaveMarginNote = viewModel::saveClauseMarginNote,
+                onToggleBookmark = viewModel::toggleClauseBookmark,
+                onRunAiAudit = viewModel::runProAiAudit,
+                onExportCsv = viewModel::exportCsv,
+                onExportPdf = viewModel::exportBrandedPdfDossier,
+                onOpenCompareSheet = { viewModel.setCompareSheetVisible(true) },
+                onOpenStateRulesSheet = { viewModel.setStateRulesSheetVisible(true) },
+                onRetryError = { viewModel.setScanSheetVisible(true) },
+            )
+        }
+        WorkspaceDestination.PRO_SYNC -> {
+            ProAndSyncScreen(
+                state = state,
+                activity = activity,
+                onPurchasePlan = { productId ->
+                    if (activity != null) viewModel.purchasePlan(activity, productId)
+                },
+                onRestorePurchases = viewModel::restorePurchases,
+                onToggleProPreview = viewModel::setProPreviewEnabled,
+                onSignInGoogle = { if (activity != null) viewModel.signInWithGoogle(activity) },
+                onSignOut = viewModel::signOut,
+                onSyncCloud = viewModel::syncToCloud,
+                onSetThemeMode = viewModel::setThemeMode,
+                onSetDynamicColor = viewModel::setDynamicColor,
+                onOpenStateRules = { viewModel.setStateRulesSheetVisible(true) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun LeaseHawkModalSheets(
+    state: LeaseHawkUiState,
+    viewModel: LeaseHawkViewModel,
+    onPickDocument: (stateCode: String) -> Unit,
+    onCapturePhoto: (stateCode: String) -> Unit,
+) {
+    if (state.showScanSheet) {
+        ScanOrPasteLeaseSheet(
+            defaultStateCode = state.prefs.defaultStateCode,
+            errorMessage = state.errorMessage,
+            onDismiss = { viewModel.setScanSheetVisible(false) },
+            onAnalyzeText = { name, code, text -> viewModel.analyzeAndSaveLease(name, code, text) },
+            onPickDocument = onPickDocument,
+            onCapturePhoto = onCapturePhoto,
+            onLoadSample = viewModel::loadSampleLease,
+        )
+    }
+    if (state.showCompareSheet) {
+        CompareLeasesSheet(
+            bundles = state.bundles,
+            onSelectLease = viewModel::selectActiveLease,
+            onDismiss = { viewModel.setCompareSheetVisible(false) },
+        )
+    }
+    if (state.showStateRulesSheet) {
+        StateRulesSheet(
+            selectedStateCode = state.prefs.defaultStateCode,
+            onSelectDefaultState = viewModel::setDefaultStateCode,
+            onDismiss = { viewModel.setStateRulesSheetVisible(false) },
+        )
     }
 }

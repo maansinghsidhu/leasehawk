@@ -71,7 +71,7 @@ class FirebaseCloudSyncRepository(
                 it.copy(
                     isFirebaseConfigured = false,
                     isSignedIn = false,
-                    statusMessage = "Offline-only mode active (cloud sync activates when Play Firebase config is present).",
+                    statusMessage = "Offline-only mode active (cloud sync activates with Play Firebase config).",
                 )
             }
             return
@@ -102,7 +102,9 @@ class FirebaseCloudSyncRepository(
         )
         if (webClientResId == 0) {
             _accountState.update {
-                it.copy(statusMessage = "Google OAuth web client ID not configured yet; local Room backup remains active.")
+                it.copy(
+                    statusMessage = "Google OAuth web client ID not configured yet; local Room backup remains active.",
+                )
             }
             return
         }
@@ -162,12 +164,18 @@ class FirebaseCloudSyncRepository(
     override suspend fun syncBundlesToCloud(bundles: List<LeaseAnalysisBundle>): Result<Int> =
         withContext(Dispatchers.IO) {
             if (!isFirebaseReady()) {
-                return@withContext Result.failure(IllegalStateException("Cloud backend unprovisioned in this build."))
+                return@withContext Result.failure(
+                    IllegalStateException("Cloud backend unprovisioned in this build."),
+                )
             }
             val uid = runCatching { getTenantAuth().currentUser?.uid }.getOrNull()
-                ?: return@withContext Result.failure(IllegalStateException("Sign in with Google first to sync to cloud."))
+                ?: return@withContext Result.failure(
+                    IllegalStateException("Sign in with Google first to sync to cloud."),
+                )
 
-            _accountState.update { it.copy(isSyncing = true, statusMessage = "Syncing ${bundles.size} lease folio(s)...") }
+            _accountState.update {
+                it.copy(isSyncing = true, statusMessage = "Syncing ${bundles.size} lease folio(s)...")
+            }
 
             return@withContext runCatching {
                 val db = getNamedFirestore()

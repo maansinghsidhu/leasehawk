@@ -102,15 +102,9 @@ fun LeaseWorkspaceScreen(
     modifier: Modifier = Modifier,
 ) {
     when {
-        state.isLoading && state.bundles.isEmpty() -> {
-            LoadingFolioState(modifier = modifier)
-        }
+        state.isLoading && state.bundles.isEmpty() -> LoadingFolioState(modifier)
         state.errorMessage != null && state.bundles.isEmpty() -> {
-            ErrorFolioState(
-                message = state.errorMessage,
-                onRetry = onRetryError,
-                modifier = modifier,
-            )
+            ErrorFolioState(message = state.errorMessage, onRetry = onRetryError, modifier = modifier)
         }
         state.activeBundle == null -> {
             EmptyFolioState(
@@ -120,84 +114,120 @@ fun LeaseWorkspaceScreen(
                 modifier = modifier,
             )
         }
-        else -> {
-            val active = state.activeBundle
-            BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-                val isSplitPane = maxWidth >= 700.dp
-                if (isSplitPane) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        RedFlagRailPane(
-                            state = state,
-                            active = active,
-                            isSplitPane = true,
-                            onOpenScanSheet = onOpenScanSheet,
-                            onSelectLease = onSelectLease,
-                            onToggleFee = onToggleFee,
-                            onSelectFilter = onSelectFilter,
-                            onSearchChange = onSearchChange,
-                            onSelectClause = { id -> onSelectClause(id, false) },
-                            onOpenCompareSheet = onOpenCompareSheet,
-                            onOpenStateRulesSheet = onOpenStateRulesSheet,
-                            modifier = Modifier.weight(0.45f),
-                        )
-                        ClauseInspectorPane(
-                            bundle = active,
-                            clause = state.selectedClause,
-                            aiAudit = state.activeAiAudit,
-                            isAiRunning = state.isAiRunning,
-                            appTier = state.appTier,
-                            onSaveMarginNote = onSaveMarginNote,
-                            onToggleBookmark = onToggleBookmark,
-                            onRunAiAudit = onRunAiAudit,
-                            onExportCsv = onExportCsv,
-                            onExportPdf = onExportPdf,
-                            onDeleteLease = { onDeleteLease(active.document.id) },
-                            modifier = Modifier.weight(0.55f),
-                        )
-                    }
-                } else {
-                    if (state.destination == WorkspaceDestination.INSPECTOR) {
-                        ClauseInspectorPane(
-                            bundle = active,
-                            clause = state.selectedClause,
-                            aiAudit = state.activeAiAudit,
-                            isAiRunning = state.isAiRunning,
-                            appTier = state.appTier,
-                            onSaveMarginNote = onSaveMarginNote,
-                            onToggleBookmark = onToggleBookmark,
-                            onRunAiAudit = onRunAiAudit,
-                            onExportCsv = onExportCsv,
-                            onExportPdf = onExportPdf,
-                            onDeleteLease = { onDeleteLease(active.document.id) },
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 16.dp, vertical = 8.dp),
-                        )
-                    } else {
-                        RedFlagRailPane(
-                            state = state,
-                            active = active,
-                            isSplitPane = false,
-                            onOpenScanSheet = onOpenScanSheet,
-                            onSelectLease = onSelectLease,
-                            onToggleFee = onToggleFee,
-                            onSelectFilter = onSelectFilter,
-                            onSearchChange = onSearchChange,
-                            onSelectClause = { id -> onSelectClause(id, true) },
-                            onOpenCompareSheet = onOpenCompareSheet,
-                            onOpenStateRulesSheet = onOpenStateRulesSheet,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 16.dp, vertical = 8.dp),
-                        )
-                    }
-                }
+        else -> PopulatedWorkspace(
+            state = state,
+            active = state.activeBundle,
+            onOpenScanSheet = onOpenScanSheet,
+            onSelectLease = onSelectLease,
+            onDeleteLease = onDeleteLease,
+            onToggleFee = onToggleFee,
+            onSelectFilter = onSelectFilter,
+            onSearchChange = onSearchChange,
+            onSelectClause = onSelectClause,
+            onSaveMarginNote = onSaveMarginNote,
+            onToggleBookmark = onToggleBookmark,
+            onRunAiAudit = onRunAiAudit,
+            onExportCsv = onExportCsv,
+            onExportPdf = onExportPdf,
+            onOpenCompareSheet = onOpenCompareSheet,
+            onOpenStateRulesSheet = onOpenStateRulesSheet,
+            modifier = modifier,
+        )
+    }
+}
+
+@Composable
+private fun PopulatedWorkspace(
+    state: LeaseHawkUiState,
+    active: LeaseAnalysisBundle,
+    onOpenScanSheet: () -> Unit,
+    onSelectLease: (String) -> Unit,
+    onDeleteLease: (String) -> Unit,
+    onToggleFee: (String, Boolean) -> Unit,
+    onSelectFilter: (SeverityFilter) -> Unit,
+    onSearchChange: (String) -> Unit,
+    onSelectClause: (String, Boolean) -> Unit,
+    onSaveMarginNote: (String, String) -> Unit,
+    onToggleBookmark: (String, Boolean) -> Unit,
+    onRunAiAudit: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+    onOpenCompareSheet: () -> Unit,
+    onOpenStateRulesSheet: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val isSplitPane = maxWidth >= 700.dp
+        if (isSplitPane) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                RedFlagRailPane(
+                    state = state,
+                    active = active,
+                    isSplitPane = true,
+                    onOpenScanSheet = onOpenScanSheet,
+                    onSelectLease = onSelectLease,
+                    onToggleFee = onToggleFee,
+                    onSelectFilter = onSelectFilter,
+                    onSearchChange = onSearchChange,
+                    onSelectClause = { id -> onSelectClause(id, false) },
+                    onOpenCompareSheet = onOpenCompareSheet,
+                    onOpenStateRulesSheet = onOpenStateRulesSheet,
+                    modifier = Modifier.weight(0.45f),
+                )
+                ClauseInspectorPane(
+                    bundle = active,
+                    clause = state.selectedClause,
+                    aiAudit = state.activeAiAudit,
+                    isAiRunning = state.isAiRunning,
+                    appTier = state.appTier,
+                    onSaveMarginNote = onSaveMarginNote,
+                    onToggleBookmark = onToggleBookmark,
+                    onRunAiAudit = onRunAiAudit,
+                    onExportCsv = onExportCsv,
+                    onExportPdf = onExportPdf,
+                    onDeleteLease = { onDeleteLease(active.document.id) },
+                    modifier = Modifier.weight(0.55f),
+                )
             }
+        } else if (state.destination == WorkspaceDestination.INSPECTOR) {
+            ClauseInspectorPane(
+                bundle = active,
+                clause = state.selectedClause,
+                aiAudit = state.activeAiAudit,
+                isAiRunning = state.isAiRunning,
+                appTier = state.appTier,
+                onSaveMarginNote = onSaveMarginNote,
+                onToggleBookmark = onToggleBookmark,
+                onRunAiAudit = onRunAiAudit,
+                onExportCsv = onExportCsv,
+                onExportPdf = onExportPdf,
+                onDeleteLease = { onDeleteLease(active.document.id) },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        } else {
+            RedFlagRailPane(
+                state = state,
+                active = active,
+                isSplitPane = false,
+                onOpenScanSheet = onOpenScanSheet,
+                onSelectLease = onSelectLease,
+                onToggleFee = onToggleFee,
+                onSelectFilter = onSelectFilter,
+                onSearchChange = onSearchChange,
+                onSelectClause = { id -> onSelectClause(id, true) },
+                onOpenCompareSheet = onOpenCompareSheet,
+                onOpenStateRulesSheet = onOpenStateRulesSheet,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
         }
     }
 }
@@ -213,10 +243,7 @@ private fun LoadingFolioState(modifier: Modifier = Modifier) {
     ) {
         CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = "Auditing lease clauses offline...",
-            style = MaterialTheme.typography.titleMedium,
-        )
+        Text(text = "Auditing lease clauses offline...", style = MaterialTheme.typography.titleMedium)
     }
 }
 
@@ -245,9 +272,7 @@ private fun ErrorFolioState(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(16.dp))
-        Button(onClick = onRetry) {
-            Text("Try Again")
-        }
+        Button(onClick = onRetry) { Text("Try Again") }
     }
 }
 
@@ -285,7 +310,8 @@ private fun EmptyFolioState(
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "Scan a rental PDF or photo, or paste lease text. Zero account wall, zero ads — all financial math & 50-state statutory deposit caps run right on your phone.",
+                    text = "Scan a rental PDF or photo, or paste lease text. Zero account wall, zero ads — " +
+                        "all financial math & 50-state statutory deposit caps run right on your phone.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -328,7 +354,6 @@ private fun EmptyFolioState(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RedFlagRailPane(
     state: LeaseHawkUiState,
@@ -349,51 +374,15 @@ private fun RedFlagRailPane(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                state.bundles.forEach { bundle ->
-                    val selected = bundle.document.id == active.document.id
-                    FilterChip(
-                        selected = selected,
-                        onClick = { onSelectLease(bundle.document.id) },
-                        label = {
-                            Text(
-                                text = "${bundle.document.propertyName} (${bundle.document.stateCode})",
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                    )
-                }
-                OutlinedButton(
-                    onClick = onOpenScanSheet,
-                    modifier = Modifier.testTag("btn_new_scan"),
-                ) {
-                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("New Audit")
-                }
-                OutlinedButton(
-                    onClick = onOpenCompareSheet,
-                    modifier = Modifier.testTag("btn_compare_leases"),
-                ) {
-                    Icon(Icons.Default.CompareArrows, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Compare")
-                }
-                OutlinedButton(
-                    onClick = onOpenStateRulesSheet,
-                    modifier = Modifier.testTag("btn_state_rules"),
-                ) {
-                    Icon(Icons.Default.Gavel, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("${active.stateRule.stateCode} Rules")
-                }
-            }
+            FolioSelectorBar(
+                bundles = state.bundles,
+                active = active,
+                onSelectLease = onSelectLease,
+                onOpenScanSheet = onOpenScanSheet,
+                onOpenCompareSheet = onOpenCompareSheet,
+                onOpenStateRulesSheet = onOpenStateRulesSheet,
+            )
         }
-
         item {
             LeaseTrueCostCanvas(
                 summary = active.summary,
@@ -401,11 +390,7 @@ private fun RedFlagRailPane(
                 onToggleFee = onToggleFee,
             )
         }
-
-        item {
-            FolioDeadlineStrip(bundle = active)
-        }
-
+        item { FolioDeadlineStrip(bundle = active) }
         item {
             OutlinedTextField(
                 value = state.searchQuery,
@@ -418,29 +403,12 @@ private fun RedFlagRailPane(
                     .testTag("input_clause_search"),
             )
         }
-
         item {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                SeverityFilter.entries.forEach { filter ->
-                    val tag = when (filter) {
-                        SeverityFilter.ALL -> "filter_all"
-                        SeverityFilter.CRITICAL -> "filter_critical"
-                        SeverityFilter.WARNING -> "filter_warning"
-                        SeverityFilter.INFO -> "filter_info"
-                    }
-                    FilterChip(
-                        selected = state.severityFilter == filter,
-                        onClick = { onSelectFilter(filter) },
-                        label = { Text(filter.label) },
-                        modifier = Modifier.testTag(tag),
-                    )
-                }
-            }
+            SeverityFilterBar(
+                selectedFilter = state.severityFilter,
+                onSelectFilter = onSelectFilter,
+            )
         }
-
         if (state.filteredClauses.isEmpty()) {
             item {
                 Surface(
@@ -466,8 +434,80 @@ private fun RedFlagRailPane(
                 )
             }
         }
-
         item { Spacer(modifier = Modifier.height(16.dp)) }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FolioSelectorBar(
+    bundles: List<LeaseAnalysisBundle>,
+    active: LeaseAnalysisBundle,
+    onSelectLease: (String) -> Unit,
+    onOpenScanSheet: () -> Unit,
+    onOpenCompareSheet: () -> Unit,
+    onOpenStateRulesSheet: () -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        bundles.forEach { bundle ->
+            val selected = bundle.document.id == active.document.id
+            FilterChip(
+                selected = selected,
+                onClick = { onSelectLease(bundle.document.id) },
+                label = {
+                    Text(
+                        text = "${bundle.document.propertyName} (${bundle.document.stateCode})",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+            )
+        }
+        OutlinedButton(onClick = onOpenScanSheet, modifier = Modifier.testTag("btn_new_scan")) {
+            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text("New Audit")
+        }
+        OutlinedButton(onClick = onOpenCompareSheet, modifier = Modifier.testTag("btn_compare_leases")) {
+            Icon(Icons.Default.CompareArrows, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text("Compare")
+        }
+        OutlinedButton(onClick = onOpenStateRulesSheet, modifier = Modifier.testTag("btn_state_rules")) {
+            Icon(Icons.Default.Gavel, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text("${active.stateRule.stateCode} Rules")
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SeverityFilterBar(
+    selectedFilter: SeverityFilter,
+    onSelectFilter: (SeverityFilter) -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        SeverityFilter.entries.forEach { filter ->
+            val tag = when (filter) {
+                SeverityFilter.ALL -> "filter_all"
+                SeverityFilter.CRITICAL -> "filter_critical"
+                SeverityFilter.WARNING -> "filter_warning"
+                SeverityFilter.INFO -> "filter_info"
+            }
+            FilterChip(
+                selected = selectedFilter == filter,
+                onClick = { onSelectFilter(filter) },
+                label = { Text(filter.label) },
+                modifier = Modifier.testTag(tag),
+            )
+        }
     }
 }
 
@@ -492,8 +532,9 @@ private fun FolioDeadlineStrip(bundle: LeaseAnalysisBundle) {
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                val daysLeft = bundle.summary.daysUntilNoticeDeadline.coerceAtLeast(0)
                 Text(
-                    text = "${bundle.summary.daysUntilNoticeDeadline.coerceAtLeast(0)} days left (${bundle.summary.noticeDeadlineIso})",
+                    text = "${daysLeft}d left (${bundle.summary.noticeDeadlineIso})",
                     style = MaterialTheme.typography.titleSmall.merge(TabularNumericStyle),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -555,11 +596,7 @@ private fun RedFlagClauseRow(
                     .fillMaxHeight()
                     .background(railColor),
             )
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(12.dp),
-            ) {
+            Column(modifier = Modifier.weight(1f).padding(12.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -581,11 +618,7 @@ private fun RedFlagClauseRow(
                     }
                 }
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = clause.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                Text(text = clause.title, style = MaterialTheme.typography.titleMedium)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = clause.plainEnglishSummary,
@@ -636,10 +669,7 @@ private fun ClauseInspectorPane(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
-                        Text(
-                            text = bundle.document.propertyName,
-                            style = MaterialTheme.typography.titleLarge,
-                        )
+                        Text(text = bundle.document.propertyName, style = MaterialTheme.typography.titleLarge)
                     }
                     IconButton(onClick = onDeleteLease) {
                         Icon(
@@ -663,18 +693,12 @@ private fun ClauseInspectorPane(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(if (appTier == AppTier.PRO) "Run Gemini AI Audit" else "AI Audit (Pro)")
                     }
-                    OutlinedButton(
-                        onClick = onExportCsv,
-                        modifier = Modifier.testTag("btn_export_csv"),
-                    ) {
+                    OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("btn_export_csv")) {
                         Icon(Icons.Default.TableView, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("CSV Checklist")
                     }
-                    OutlinedButton(
-                        onClick = onExportPdf,
-                        modifier = Modifier.testTag("btn_export_pdf"),
-                    ) {
+                    OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("btn_export_pdf")) {
                         Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(if (appTier == AppTier.PRO) "PDF Dossier" else "PDF (Pro)")
@@ -694,11 +718,9 @@ private fun ClauseInspectorPane(
                 onToggleBookmark = onToggleBookmark,
             )
         }
-
         if (aiAudit != null) {
             AiAuditResultCard(aiAudit = aiAudit)
         }
-
         Spacer(modifier = Modifier.height(16.dp))
     }
 }
@@ -709,10 +731,6 @@ private fun ClauseDetailCard(
     onSaveMarginNote: (String, String) -> Unit,
     onToggleBookmark: (String, Boolean) -> Unit,
 ) {
-    var noteDraft by remember(clause.id, clause.userMarginNote) {
-        mutableStateOf(clause.userMarginNote)
-    }
-
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -720,34 +738,8 @@ private fun ClauseDetailCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "${clause.severity.label.uppercase()} · ${clause.category.title}",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = { onToggleBookmark(clause.id, !clause.isBookmarked) },
-                    modifier = Modifier.testTag("btn_bookmark_clause"),
-                ) {
-                    Icon(
-                        imageVector = if (clause.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                        contentDescription = if (clause.isBookmarked) "Remove bookmark" else "Bookmark clause",
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            }
-
-            Text(
-                text = clause.title,
-                style = MaterialTheme.typography.headlineSmall,
-            )
-
+            ClauseDetailHeader(clause = clause, onToggleBookmark = onToggleBookmark)
+            Text(text = clause.title, style = MaterialTheme.typography.headlineSmall)
             Surface(
                 shape = RoundedCornerShape(10.dp),
                 color = MaterialTheme.colorScheme.surfaceContainer,
@@ -760,80 +752,114 @@ private fun ClauseDetailCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "“${clause.verbatimExcerpt}”",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                    Text(text = "“${clause.verbatimExcerpt}”", style = MaterialTheme.typography.bodyMedium)
                 }
             }
-
-            Text(
-                text = "Plain-English Meaning",
-                style = MaterialTheme.typography.titleSmall,
-            )
+            Text(text = "Plain-English Meaning", style = MaterialTheme.typography.titleSmall)
             Text(
                 text = clause.plainEnglishSummary,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
-            if (clause.statutoryReference.isNotBlank()) {
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = "Statute Note: ${clause.statutoryReference}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.padding(10.dp),
-                    )
-                }
-            }
-
-            if (clause.suggestedRedline.isNotBlank()) {
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text(
-                            text = "SUGGESTED COUNTER-OFFER REDLINE",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = clause.suggestedRedline,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                    }
-                }
-            }
-
+            ClauseStatutoryAndRedlineBoxes(clause = clause)
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            ClauseNoteEditor(clause = clause, onSaveMarginNote = onSaveMarginNote)
+        }
+    }
+}
 
-            OutlinedTextField(
-                value = noteDraft,
-                onValueChange = { noteDraft = it },
-                label = { Text("Your Margin Note") },
-                placeholder = { Text("e.g., Ask leasing agent to strike valet fee") },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_margin_note"),
-                minLines = 2,
-                maxLines = 4,
+@Composable
+private fun ClauseDetailHeader(
+    clause: LeaseClause,
+    onToggleBookmark: (String, Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "${clause.severity.label.uppercase()} · ${clause.category.title}",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = { onToggleBookmark(clause.id, !clause.isBookmarked) },
+            modifier = Modifier.testTag("btn_bookmark_clause"),
+        ) {
+            Icon(
+                imageVector = if (clause.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                contentDescription = if (clause.isBookmarked) "Remove bookmark" else "Bookmark clause",
+                tint = MaterialTheme.colorScheme.primary,
             )
-            Button(
-                onClick = { onSaveMarginNote(clause.id, noteDraft) },
-                modifier = Modifier.testTag("btn_save_margin_note"),
-            ) {
-                Text("Save Margin Note")
+        }
+    }
+}
+
+@Composable
+private fun ClauseStatutoryAndRedlineBoxes(clause: LeaseClause) {
+    if (clause.statutoryReference.isNotBlank()) {
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = "Statute Note: ${clause.statutoryReference}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.padding(10.dp),
+            )
+        }
+    }
+    if (clause.suggestedRedline.isNotBlank()) {
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                Text(
+                    text = "SUGGESTED COUNTER-OFFER REDLINE",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = clause.suggestedRedline,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun ClauseNoteEditor(
+    clause: LeaseClause,
+    onSaveMarginNote: (String, String) -> Unit,
+) {
+    var noteDraft by remember(clause.id, clause.userMarginNote) {
+        mutableStateOf(clause.userMarginNote)
+    }
+    OutlinedTextField(
+        value = noteDraft,
+        onValueChange = { noteDraft = it },
+        label = { Text("Your Margin Note") },
+        placeholder = { Text("e.g., Ask leasing agent to strike valet fee") },
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("input_margin_note"),
+        minLines = 2,
+        maxLines = 4,
+    )
+    Button(
+        onClick = { onSaveMarginNote(clause.id, noteDraft) },
+        modifier = Modifier.testTag("btn_save_margin_note"),
+    ) {
+        Text("Save Margin Note")
     }
 }
 
@@ -862,10 +888,7 @@ private fun AiAuditResultCard(aiAudit: AiAuditResult) {
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
             )
-            Text(
-                text = "Landlord Counter-Offer Email Draft",
-                style = MaterialTheme.typography.titleSmall,
-            )
+            Text(text = "Landlord Counter-Offer Email Draft", style = MaterialTheme.typography.titleSmall)
             Surface(
                 shape = RoundedCornerShape(8.dp),
                 color = MaterialTheme.colorScheme.surfaceContainer,
@@ -904,72 +927,33 @@ fun ScanOrPasteLeaseSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = "New Lease Folio Audit",
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = "New Lease Folio Audit", style = MaterialTheme.typography.headlineSmall)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedButton(
-                    onClick = { onPickDocument(stateCode) },
-                    modifier = Modifier.testTag("btn_pick_pdf"),
-                ) {
+                OutlinedButton(onClick = { onPickDocument(stateCode) }, modifier = Modifier.testTag("btn_pick_pdf")) {
                     Icon(Icons.Default.UploadFile, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Import PDF / Image")
                 }
-                OutlinedButton(
-                    onClick = { onCapturePhoto(stateCode) },
-                    modifier = Modifier.testTag("btn_camera_ocr"),
-                ) {
+                OutlinedButton(onClick = { onCapturePhoto(stateCode) }, modifier = Modifier.testTag("btn_camera_ocr")) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Scan Photo")
                 }
-                TextButton(
-                    onClick = { onLoadSample(0) },
-                    modifier = Modifier.testTag("btn_sheet_sample"),
-                ) {
+                TextButton(onClick = { onLoadSample(0) }, modifier = Modifier.testTag("btn_sheet_sample")) {
                     Text("Use Sample Lease")
                 }
             }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(
-                    value = propertyName,
-                    onValueChange = { propertyName = it },
-                    label = { Text("Property / Unit") },
-                    placeholder = { Text("Oakridge #4B") },
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(1.7f)
-                        .testTag("input_property_name"),
-                )
-                OutlinedTextField(
-                    value = stateCode,
-                    onValueChange = { stateCode = it.uppercase().take(2) },
-                    label = { Text("State") },
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(0.7f)
-                        .testTag("select_state_code"),
-                )
-            }
-
-            OutlinedTextField(
-                value = rawText,
-                onValueChange = { rawText = it },
-                label = { Text("Paste Lease Text or Clauses") },
-                placeholder = { Text("Base Rent: $2,200/mo, Security Deposit: $4,400, Valet Trash $45/mo...") },
-                minLines = 5,
-                maxLines = 9,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_lease_text"),
+            LeaseSheetTextFields(
+                propertyName = propertyName,
+                stateCode = stateCode,
+                rawText = rawText,
+                onPropertyChange = { propertyName = it },
+                onStateChange = { stateCode = it.uppercase().take(2) },
+                onRawTextChange = { rawText = it },
             )
-
             if (!errorMessage.isNullOrBlank()) {
                 Text(
                     text = errorMessage,
@@ -977,7 +961,6 @@ fun ScanOrPasteLeaseSheet(
                     color = MaterialTheme.colorScheme.error,
                 )
             }
-
             Button(
                 onClick = {
                     onAnalyzeText(
@@ -998,6 +981,49 @@ fun ScanOrPasteLeaseSheet(
     }
 }
 
+@Composable
+private fun LeaseSheetTextFields(
+    propertyName: String,
+    stateCode: String,
+    rawText: String,
+    onPropertyChange: (String) -> Unit,
+    onStateChange: (String) -> Unit,
+    onRawTextChange: (String) -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = propertyName,
+            onValueChange = onPropertyChange,
+            label = { Text("Property / Unit") },
+            placeholder = { Text("Oakridge #4B") },
+            singleLine = true,
+            modifier = Modifier
+                .weight(1.7f)
+                .testTag("input_property_name"),
+        )
+        OutlinedTextField(
+            value = stateCode,
+            onValueChange = onStateChange,
+            label = { Text("State") },
+            singleLine = true,
+            modifier = Modifier
+                .weight(0.7f)
+                .testTag("select_state_code"),
+        )
+    }
+    OutlinedTextField(
+        value = rawText,
+        onValueChange = onRawTextChange,
+        label = { Text("Paste Lease Text or Clauses") },
+        placeholder = { Text("Base Rent: $2,200/mo, Security Deposit: $4,400, Valet Trash $45/mo...") },
+        minLines = 5,
+        maxLines = 9,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("input_lease_text"),
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CompareLeasesSheet(
@@ -1013,10 +1039,7 @@ fun CompareLeasesSheet(
                 .padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = "Multi-Lease Comparison Matrix",
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = "Multi-Lease Comparison Matrix", style = MaterialTheme.typography.headlineSmall)
             if (bundles.isEmpty()) {
                 Text("Scan at least one lease to compare effective monthly costs.")
             } else {
@@ -1049,10 +1072,10 @@ fun CompareLeasesSheet(
                                 )
                             }
                             Spacer(modifier = Modifier.height(4.dp))
+                            val eff = LeaseImportSanitizer.formatDollars(bundle.summary.effectiveMonthlyCostCents)
+                            val base = LeaseImportSanitizer.formatDollars(bundle.summary.baseRentCents)
                             Text(
-                                text = "Effective: ${LeaseImportSanitizer.formatDollars(bundle.summary.effectiveMonthlyCostCents)}/mo " +
-                                    "(Base ${LeaseImportSanitizer.formatDollars(bundle.summary.baseRentCents)}) · " +
-                                    "Deposit ${bundle.summary.depositToRentRatio}x",
+                                text = "Effective: $eff/mo (Base $base) · Deposit ${bundle.summary.depositToRentRatio}x",
                                 style = MaterialTheme.typography.bodySmall.merge(TabularNumericStyle),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

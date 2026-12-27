@@ -32,10 +32,25 @@ class LeaseAnalyzerEngineTest {
         assertEquals(245_000L + 25_300L + 2_917L, bundle.summary.effectiveMonthlyCostCents)
 
         // Risk index should be high due to deposit breach, repair shift, entry waiver, auto-renewal trap
-        assertTrue("Expected high risk index >= 60, got ${bundle.summary.leaseRiskIndex}", bundle.summary.leaseRiskIndex >= 60)
-        assertTrue(bundle.clauses.any { it.category == ClauseCategory.SECURITY_DEPOSIT && it.severity == ClauseSeverity.CRITICAL })
-        assertTrue(bundle.clauses.any { it.category == ClauseCategory.REPAIR_SHIFT && it.severity == ClauseSeverity.CRITICAL })
-        assertTrue(bundle.clauses.any { it.category == ClauseCategory.ENTRY_AND_PRIVACY && it.severity == ClauseSeverity.CRITICAL })
+        assertTrue(
+            "Expected high risk index >= 60, got ${bundle.summary.leaseRiskIndex}",
+            bundle.summary.leaseRiskIndex >= 60,
+        )
+        assertTrue(
+            bundle.clauses.any {
+                it.category == ClauseCategory.SECURITY_DEPOSIT && it.severity == ClauseSeverity.CRITICAL
+            },
+        )
+        assertTrue(
+            bundle.clauses.any {
+                it.category == ClauseCategory.REPAIR_SHIFT && it.severity == ClauseSeverity.CRITICAL
+            },
+        )
+        assertTrue(
+            bundle.clauses.any {
+                it.category == ClauseCategory.ENTRY_AND_PRIVACY && it.severity == ClauseSeverity.CRITICAL
+            },
+        )
     }
 
     @Test

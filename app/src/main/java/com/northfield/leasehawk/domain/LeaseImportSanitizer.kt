@@ -43,13 +43,16 @@ object LeaseImportSanitizer {
             "MarginNote",
         ).joinToString(",") { sanitizeCsvCell(it) }
 
+        val summaryText = "Base ${formatDollars(bundle.summary.baseRentCents)} | " +
+            "Hidden +${formatDollars(bundle.summary.hiddenFeeMonthlyDeltaCents)}/mo | " +
+            "Notice ${bundle.summary.noticeDeadlineIso}"
         val summaryRow = listOf(
             "SUMMARY",
             bundle.stateRule.stateCode,
             "RISK_${bundle.summary.leaseRiskIndex}",
             bundle.document.propertyName,
             formatDollars(bundle.summary.effectiveMonthlyCostCents),
-            "Base ${formatDollars(bundle.summary.baseRentCents)} | Hidden +${formatDollars(bundle.summary.hiddenFeeMonthlyDeltaCents)}/mo | Notice ${bundle.summary.noticeDeadlineIso}",
+            summaryText,
             "",
         ).joinToString(",") { sanitizeCsvCell(it) }
 
@@ -81,12 +84,15 @@ object LeaseImportSanitizer {
     }
 
     fun exportToPlainChecklist(bundle: LeaseAnalysisBundle): String = buildString {
-        appendLine("LEASEHAWK AUDIT CHECKLIST — ${bundle.document.propertyName} (${bundle.stateRule.stateName})")
+        appendLine("LEASEHAWK AUDIT CHECKLIST - ${bundle.document.propertyName} (${bundle.stateRule.stateName})")
         appendLine("Base Rent: ${formatDollars(bundle.summary.baseRentCents)}/mo")
-        appendLine("Effective Monthly Cost: ${formatDollars(bundle.summary.effectiveMonthlyCostCents)}/mo (+${bundle.summary.hiddenFeePremiumPct}%)")
-        appendLine("Security Deposit Ratio: ${bundle.summary.depositToRentRatio}x rent (Cap breach: ${bundle.summary.depositExceedsStateCap})")
+        val effStr = formatDollars(bundle.summary.effectiveMonthlyCostCents)
+        appendLine("Effective Monthly Cost: $effStr/mo (+${bundle.summary.hiddenFeePremiumPct}%)")
+        val depStr = "${bundle.summary.depositToRentRatio}x rent (Cap breach: ${bundle.summary.depositExceedsStateCap})"
+        appendLine("Security Deposit Ratio: $depStr")
         appendLine("Lease Risk Index: ${bundle.summary.leaseRiskIndex}/100")
-        appendLine("Opt-Out Notice Deadline: ${bundle.summary.noticeDeadlineIso} (${bundle.summary.daysUntilNoticeDeadline} days remaining)")
+        val noticeStr = "${bundle.summary.noticeDeadlineIso} (${bundle.summary.daysUntilNoticeDeadline} days remaining)"
+        appendLine("Opt-Out Notice Deadline: $noticeStr")
         appendLine()
         appendLine("RED FLAGS & OBLIGATIONS:")
         bundle.clauses.forEachIndexed { idx, clause ->
@@ -101,7 +107,8 @@ object LeaseImportSanitizer {
         }
     }
 
-    fun encodeBackupJson(payload: LeaseBackupPayload): String = jsonCodec.encodeToString(LeaseBackupPayload.serializer(), payload)
+    fun encodeBackupJson(payload: LeaseBackupPayload): String =
+        jsonCodec.encodeToString(LeaseBackupPayload.serializer(), payload)
 
     fun decodeBoundedBackupJson(rawJson: String): Result<LeaseBackupPayload> {
         if (rawJson.toByteArray(Charsets.UTF_8).size > MAX_IMPORT_BYTES) {

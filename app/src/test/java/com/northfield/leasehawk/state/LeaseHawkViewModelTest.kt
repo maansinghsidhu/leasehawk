@@ -195,7 +195,8 @@ class FakeEntitlementRepository(
     private val prefsRepo: FakePreferencesRepository,
 ) : EntitlementRepository {
     override val billingState: StateFlow<BillingUiState> = MutableStateFlow(BillingUiState())
-    override val proPreviewEnabled: Flow<Boolean> = combine(prefsRepo.state, billingState) { p, _ -> p.proPreviewEnabled }
+    override val proPreviewEnabled: Flow<Boolean> =
+        combine(prefsRepo.state, billingState) { p, _ -> p.proPreviewEnabled }
     override val currentTier: Flow<AppTier> = combine(prefsRepo.state, billingState) { p, b ->
         if (b.hasLivePlayPurchase || p.proPreviewEnabled) AppTier.PRO else AppTier.FREE
     }
@@ -220,5 +221,6 @@ class FakeCloudSyncRepository : CloudSyncRepository {
     override fun refreshAuthState() = Unit
     override suspend fun signInWithGoogle(activity: Activity) = Unit
     override suspend fun signOut() = Unit
-    override suspend fun syncBundlesToCloud(bundles: List<LeaseAnalysisBundle>): Result<Int> = Result.success(bundles.size)
+    override suspend fun syncBundlesToCloud(bundles: List<LeaseAnalysisBundle>): Result<Int> =
+        Result.success(bundles.size)
 }

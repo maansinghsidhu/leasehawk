@@ -43,9 +43,13 @@ class FirebaseLeaseAiRepository(private val context: Context) : LeaseAiRepositor
         val liveAttempt = runCatching {
             val schema = Schema.obj(
                 properties = mapOf(
-                    "summaryVerdict" to Schema.string("Concise 2-sentence audit verdict of tenant risk and fee inflation."),
+                    "summaryVerdict" to Schema.string(
+                        "Concise 2-sentence audit verdict of tenant risk and fee inflation.",
+                    ),
                     "overallRiskScore" to Schema.integer("Risk score 0-100."),
-                    "detectedJunkFeeTotalMonthlyUsd" to Schema.double("Total monthly hidden/mandatory add-on fees in USD."),
+                    "detectedJunkFeeTotalMonthlyUsd" to Schema.double(
+                        "Total monthly hidden/mandatory add-on fees in USD.",
+                    ),
                     "redFlags" to Schema.array(
                         Schema.obj(
                             properties = mapOf(
@@ -53,12 +57,18 @@ class FirebaseLeaseAiRepository(private val context: Context) : LeaseAiRepositor
                                 "severity" to Schema.string("CRITICAL, WARNING, or INFO"),
                                 "hiddenFeeMonthlyUsd" to Schema.double("Estimated monthly cost in USD"),
                                 "explanation" to Schema.string("Plain-English tenant impact"),
-                                "landlordRepairShift" to Schema.boolean("True if clause shifts landlord repair duties"),
-                                "politeCounterOfferRedline" to Schema.string("Ready-to-send polite landlord redline"),
+                                "landlordRepairShift" to Schema.boolean(
+                                    "True if clause shifts landlord repair duties",
+                                ),
+                                "politeCounterOfferRedline" to Schema.string(
+                                    "Ready-to-send polite landlord redline",
+                                ),
                             ),
                         ),
                     ),
-                    "landlordNegotiationEmail" to Schema.string("Polite, firm email requesting the top redlines before signing."),
+                    "landlordNegotiationEmail" to Schema.string(
+                        "Polite, firm email requesting the top redlines before signing.",
+                    ),
                 ),
             )
 
@@ -79,7 +89,10 @@ class FirebaseLeaseAiRepository(private val context: Context) : LeaseAiRepositor
                 appendLine("State Jurisdiction: ${bundle.stateRule.stateName} (${bundle.stateRule.statuteSummary})")
                 appendLine("Base Rent: ${LeaseImportSanitizer.formatDollars(bundle.summary.baseRentCents)}/mo")
                 appendLine("Deposit: ${LeaseImportSanitizer.formatDollars(bundle.document.securityDepositCents)}")
-                appendLine("Analyze this residential lease for predatory clauses, hidden junk fees, repair liability shifts, and provide polite counter-offer redlines:")
+                appendLine(
+                    "Analyze this residential lease for predatory clauses, hidden junk fees, " +
+                        "repair liability shifts, and provide polite counter-offer redlines:",
+                )
                 appendLine(bundle.document.rawText.take(18_000))
             }
 
@@ -120,19 +133,32 @@ class FirebaseLeaseAiRepository(private val context: Context) : LeaseAiRepositor
                     },
                 )
             }
-            val topRedlines = flags.take(3).joinToString("\n") { "- ${it.clauseTitle}: ${it.politeCounterOfferRedline}" }
+            val topRedlines = flags.take(3).joinToString("\n") {
+                "- ${it.clauseTitle}: ${it.politeCounterOfferRedline}"
+            }
             val email = buildString {
-                appendLine("Subject: Lease Review & Requested Clarifications — ${bundle.document.propertyName}")
+                appendLine("Subject: Lease Review & Requested Clarifications - ${bundle.document.propertyName}")
                 appendLine()
                 appendLine("Hello Leasing Team,")
-                appendLine("Thank you for sending over the lease for ${bundle.document.propertyName}. I am excited to move forward and would appreciate addressing ${flags.size} items so the agreement aligns with ${bundle.stateRule.stateName} standards:")
+                appendLine(
+                    "Thank you for sending the lease for ${bundle.document.propertyName}. " +
+                        "I am excited to move forward and would appreciate addressing ${flags.size} items " +
+                        "so the agreement aligns with ${bundle.stateRule.stateName} standards:",
+                )
                 appendLine(topRedlines)
                 appendLine()
-                appendLine("Please let me know if you can issue an updated addendum reflecting these adjustments so I can sign promptly.")
+                appendLine(
+                    "Please let me know if you can issue an updated addendum reflecting these adjustments " +
+                        "so I can sign promptly.",
+                )
                 appendLine("Best regards,")
             }
+            val effRent = LeaseImportSanitizer.formatDollars(bundle.summary.effectiveMonthlyCostCents)
+            val verdict = "True effective rent is $effRent/mo (+${bundle.summary.hiddenFeePremiumPct}% " +
+                "above base rent) with a Risk Index of ${bundle.summary.leaseRiskIndex}/100 under " +
+                "${bundle.stateRule.stateName} guidelines."
             return AiAuditResult(
-                summaryVerdict = "True effective rent is ${LeaseImportSanitizer.formatDollars(bundle.summary.effectiveMonthlyCostCents)}/mo (+${bundle.summary.hiddenFeePremiumPct}% above base rent) with a Risk Index of ${bundle.summary.leaseRiskIndex}/100 under ${bundle.stateRule.stateName} guidelines.",
+                summaryVerdict = verdict,
                 overallRiskScore = bundle.summary.leaseRiskIndex,
                 detectedJunkFeeTotalMonthlyUsd = feeUsd,
                 redFlags = flags,
