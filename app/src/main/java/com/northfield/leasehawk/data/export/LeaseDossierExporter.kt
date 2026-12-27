@@ -186,6 +186,13 @@ private class PdfPageWriter(private val pdf: PdfDocument) {
             }
             y += 8f
         }
+        ensureSpace(32f)
+        y += 6f
+        drawWrapped(
+            "Disclaimer: Informational lease analysis only — not legal advice. " +
+                "Verify statutory limits and AI suggestions with a qualified attorney.",
+            bodyPaint,
+        )
     }
 
     fun finishCurrentPage() {

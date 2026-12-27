@@ -1,0 +1,25 @@
+appId: com.northfield.leasehawk
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_new_scan"
+- tapOn:
+    id: "btn_load_sample_oakridge"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_risk_true_cost"
+    timeout: 10000
+- assertVisible:
+    id: "metric_effective_rent"
+- assertVisible:
+    id: "metric_risk_index"
+- scrollUntilVisible:
+    element:
+      id: "fee_chip_parking_fee"
+    direction: DOWN
+- tapOn:
+    id: "fee_chip_parking_fee"
+- assertVisible:
+    id: "metric_effective_rent"
+- takeScreenshot: "maestro-artifacts/01-offline-effective-rent"

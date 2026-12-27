@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.leasehawk.BuildConfig
 import com.northfield.leasehawk.data.billing.BillingPlanOffer
 import com.northfield.leasehawk.data.prefs.ThemeMode
 import com.northfield.leasehawk.domain.AppTier
@@ -76,10 +77,12 @@ fun ProAndSyncScreen(
             onRestorePurchases = onRestorePurchases,
         )
 
-        ProPreviewDebugCard(
-            proPreviewEnabled = state.prefs.proPreviewEnabled,
-            onToggleProPreview = onToggleProPreview,
-        )
+        if (BuildConfig.DEBUG) {
+            ProPreviewDebugCard(
+                proPreviewEnabled = state.prefs.proPreviewEnabled,
+                onToggleProPreview = onToggleProPreview,
+            )
+        }
 
         CloudSyncCard(
             state = state,

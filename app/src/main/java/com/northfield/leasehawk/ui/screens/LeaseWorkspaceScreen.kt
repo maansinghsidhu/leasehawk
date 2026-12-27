@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,6 +39,7 @@ import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.TableView
 import androidx.compose.material.icons.filled.UploadFile
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -320,7 +322,7 @@ private fun EmptyFolioState(
                     onClick = onOpenScanSheet,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
+                        .heightIn(min = 52.dp)
                         .testTag("btn_new_scan"),
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null)
@@ -527,7 +529,7 @@ private fun FolioDeadlineStrip(bundle: LeaseAnalysisBundle) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -652,6 +654,18 @@ private fun ClauseInspectorPane(
     onDeleteLease: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    if (confirmDelete) {
+        DeleteFolioDialog(
+            propertyName = bundle.document.propertyName,
+            onConfirm = {
+                confirmDelete = false
+                onDeleteLease()
+            },
+            onDismiss = { confirmDelete = false },
+        )
+    }
+
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -675,7 +689,7 @@ private fun ClauseInspectorPane(
                         )
                         Text(text = bundle.document.propertyName, style = MaterialTheme.typography.titleLarge)
                     }
-                    IconButton(onClick = onDeleteLease) {
+                    IconButton(onClick = { confirmDelete = true }) {
                         Icon(
                             imageVector = Icons.Default.DeleteOutline,
                             contentDescription = "Delete lease folio",
@@ -725,8 +739,35 @@ private fun ClauseInspectorPane(
         if (aiAudit != null) {
             AiAuditResultCard(aiAudit = aiAudit)
         }
+        Text(
+            text = "Informational lease audit only — not legal advice. Verify statutory caps and AI redlines " +
+                "with a qualified attorney before signing.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Spacer(modifier = Modifier.height(16.dp))
     }
+}
+
+@Composable
+private fun DeleteFolioDialog(
+    propertyName: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Delete Lease Folio?") },
+        text = { Text("Remove $propertyName and its margin notes from this device?") },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text("Delete", color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        },
+    )
 }
 
 @Composable
@@ -845,7 +886,7 @@ private fun ClauseNoteEditor(
     clause: LeaseClause,
     onSaveMarginNote: (String, String) -> Unit,
 ) {
-    var noteDraft by remember(clause.id, clause.userMarginNote) {
+    var noteDraft by rememberSaveable(clause.id, clause.userMarginNote) {
         mutableStateOf(clause.userMarginNote)
     }
     OutlinedTextField(
@@ -975,7 +1016,7 @@ fun ScanOrPasteLeaseSheet(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
+                    .heightIn(min = 50.dp)
                     .testTag("btn_analyze_lease"),
             ) {
                 Text("Analyze Lease Offline")
@@ -1088,6 +1129,9 @@ fun CompareLeasesSheet(
                     }
                 }
             }
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+                Text("Close")
+            }
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -1100,7 +1144,7 @@ fun StateRulesSheet(
     onSelectDefaultState: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     val filtered = remember(query) {
         val q = query.trim()
         if (q.isEmpty()) {
