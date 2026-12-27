@@ -729,15 +729,15 @@ private fun ClauseInspectorPane(
             }
         }
 
+        if (aiAudit != null) {
+            AiAuditResultCard(aiAudit = aiAudit)
+        }
         if (clause != null) {
             ClauseDetailCard(
                 clause = clause,
                 onSaveMarginNote = onSaveMarginNote,
                 onToggleBookmark = onToggleBookmark,
             )
-        }
-        if (aiAudit != null) {
-            AiAuditResultCard(aiAudit = aiAudit)
         }
         Text(
             text = "Informational lease audit only — not legal advice. Verify statutory caps and AI redlines " +
