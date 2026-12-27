@@ -227,7 +227,11 @@ object LeaseAnalyzerEngine {
         val clauseScore = clauses.sumOf { it.severity.weight }
         val depositScore = if (exceedsCap) 18 else 0
         val renewalScore = if (document.hasAutoRenewalTrap && document.noticePeriodDays >= 60) 14 else 0
-        val feeScore = if (premiumPct >= 10.0) 12 else if (premiumPct >= 5.0) 6 else 0
+        val feeScore = when {
+            premiumPct >= 10.0 -> 12
+            premiumPct >= 5.0 -> 6
+            else -> 0
+        }
         return (clauseScore + depositScore + renewalScore + feeScore).coerceIn(0, 100)
     }
 
