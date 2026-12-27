@@ -1,0 +1,9 @@
+LeaseHawk è un folio professionale per l’audit dei contratti di locazione progettato per gli inquilini che esigono chiarezza prima di firmare. Evita costi nascosti e clausole di rinnovo automatico.
+
+Caratteristiche Chiave:
+• OCR & PDF 100% Offline: Analizza i contratti in sicurezza sul tuo dispositivo senza obbligo di login.
+• Calcolatore Affitto Effettivo: Ammortizza depositi cauzionali e spese accessorie nel costo reale.
+• Indicatore di Rischio Interattivo: Visualizza l’esposizione finanziaria con feedback aptico.
+• Verifica Limiti di Deposito: Controlla all’istante la conformità legale del deposito cauzionale.
+• Widget Glance Conto alla Rovescia: Monitora i giorni rimanenti per la scadenza del rinnovo.
+• LeaseHawk Pro e Sincronizzazione: Sblocca audit con IA Gemini Flash e dossier PDF.

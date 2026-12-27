@@ -1,0 +1,1 @@
+Versione iniziale v1.0.0: Audit contratti, scanner offline, calcolatore affitto e widget Glance.

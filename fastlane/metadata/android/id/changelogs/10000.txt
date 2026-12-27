@@ -1,0 +1,1 @@
+Rilis awal v1.0.0: Audit klausul sewa, pemindai offline, kalkulator sewa efektif, dan widget Glance.

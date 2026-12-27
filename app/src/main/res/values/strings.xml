@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">Editorial Lease Folio</string>
+    <string name="widget_name">Lease Renewal Countdown</string>
+    <string name="widget_description">Shows remaining days before your lease auto-renewal opt-out deadline.</string>
+    <string name="shortcut_paste_short">Scan Lease</string>
+    <string name="shortcut_paste_long">Scan or Paste Rental Lease</string>
+    <string name="shortcut_calc_short">True Rent</string>
+    <string name="shortcut_calc_long">Open Effective Rent Calculator</string>
+    <string name="nav_folio">Folio</string>
+    <string name="nav_inspector">Inspector</string>
+    <string name="nav_pro_sync">Pro &amp; Sync</string>
+    <string name="hero_headline">Spot hidden lease traps and true monthly rent before you sign.</string>
+    <string name="hero_body">Scan a rental PDF or photo, or paste lease text. Zero login wall, zero ads, 100% offline.</string>
+    <string name="cta_new_audit">Scan, Upload PDF, or Paste Lease</string>
+    <string name="cta_sample_lease">Load Sample Lease</string>
+    <string name="cta_state_caps">50-State Deposit Caps</string>
+    <string name="metric_effective_rent">Effective Monthly Rent</string>
+    <string name="metric_risk_index">Lease Risk Index</string>
+    <string name="metric_notice_deadline">Renewal Opt-Out Deadline</string>
+    <string name="metric_deposit_ratio">Deposit Ratio</string>
+    <string name="filter_all">All</string>
+    <string name="filter_critical">Critical</string>
+    <string name="filter_warning">Warning</string>
+    <string name="filter_info">Info</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro Monthly ($4.99/mo)</string>
+    <string name="pro_yearly_label">Pro Annual ($29.99/yr)</string>
+    <string name="pro_lifetime_label">Pro Lifetime ($49.99)</string>
+    <string name="restore_purchases">Restore Google Play Purchases</string>
+    <string name="privacy_policy_label">Privacy Policy</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">Folio de Bail Éditorial</string>
+    <string name="widget_name">Compte à Rebours de Renouvellement</string>
+    <string name="widget_description">Affiche les jours restants avant la date limite de non-renouvellement automatique.</string>
+    <string name="shortcut_paste_short">Scanner le Bail</string>
+    <string name="shortcut_paste_long">Scanner ou Coller le Bail de Location</string>
+    <string name="shortcut_calc_short">Loyer Réel</string>
+    <string name="shortcut_calc_long">Ouvrir la Calculatrice de Loyer Effectif</string>
+    <string name="nav_folio">Folio</string>
+    <string name="nav_inspector">Inspecteur</string>
+    <string name="nav_pro_sync">Pro et Synchro</string>
+    <string name="hero_headline">Repérez les pièges cachés et le vrai loyer mensuel avant de signer.</string>
+    <string name="hero_body">Scannez un PDF ou une photo de bail, ou collez le texte. Sans connexion obligatoire, sans publicité, 100% hors ligne.</string>
+    <string name="cta_new_audit">Scanner, Importer un PDF ou Coller</string>
+    <string name="cta_sample_lease">Charger un Exemple de Bail</string>
+    <string name="cta_state_caps">Plafonds de Dépôt par État</string>
+    <string name="metric_effective_rent">Loyer Mensuel Effectif</string>
+    <string name="metric_risk_index">Indice de Risque du Bail</string>
+    <string name="metric_notice_deadline">Date Limite de Préavis</string>
+    <string name="metric_deposit_ratio">Ratio de Dépôt</string>
+    <string name="filter_all">Tous</string>
+    <string name="filter_critical">Critique</string>
+    <string name="filter_warning">Avertissement</string>
+    <string name="filter_info">Info</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro Mensuel (4,99 $/mois)</string>
+    <string name="pro_yearly_label">Pro Annuel (29,99 $/an)</string>
+    <string name="pro_lifetime_label">Pro À Vie (49,99 $)</string>
+    <string name="restore_purchases">Restaurer les Achats Google Play</string>
+    <string name="privacy_policy_label">Politique de Confidentialité</string>
+</resources>

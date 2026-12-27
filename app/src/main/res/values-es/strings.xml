@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">Folio de Contrato Editorial</string>
+    <string name="widget_name">Cuenta Regresiva de Renovación</string>
+    <string name="widget_description">Muestra los días restantes antes de su fecha límite de exclusión de renovación automática.</string>
+    <string name="shortcut_paste_short">Escanear Contrato</string>
+    <string name="shortcut_paste_long">Escanear o Pegar Contrato de Alquiler</string>
+    <string name="shortcut_calc_short">Alquiler Real</string>
+    <string name="shortcut_calc_long">Abrir Calculadora de Alquiler Efectivo</string>
+    <string name="nav_folio">Folio</string>
+    <string name="nav_inspector">Inspector</string>
+    <string name="nav_pro_sync">Pro y Sincronización</string>
+    <string name="hero_headline">Detecte cláusulas ocultas y el alquiler mensual real antes de firmar.</string>
+    <string name="hero_body">Escanee un PDF o foto de alquiler, o pegue el texto del contrato. Sin inicio de sesión obligatorio, sin anuncios, 100% sin conexión.</string>
+    <string name="cta_new_audit">Escanear, Subir PDF o Pegar Contrato</string>
+    <string name="cta_sample_lease">Cargar Contrato de Ejemplo</string>
+    <string name="cta_state_caps">Límites de Depósito Estatales</string>
+    <string name="metric_effective_rent">Alquiler Mensual Efectivo</string>
+    <string name="metric_risk_index">Índice de Riesgo del Contrato</string>
+    <string name="metric_notice_deadline">Fecha Límite de Aviso</string>
+    <string name="metric_deposit_ratio">Proporción de Depósito</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_critical">Crítico</string>
+    <string name="filter_warning">Advertencia</string>
+    <string name="filter_info">Información</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro Mensual ($4.99/mes)</string>
+    <string name="pro_yearly_label">Pro Anual ($29.99/año)</string>
+    <string name="pro_lifetime_label">Pro Vitalicio ($49.99)</string>
+    <string name="restore_purchases">Restaurar Compras de Google Play</string>
+    <string name="privacy_policy_label">Política de Privacidad</string>
+</resources>

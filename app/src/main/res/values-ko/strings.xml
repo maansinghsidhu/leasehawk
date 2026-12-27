@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">에디토리얼 임대차 폴리오</string>
+    <string name="widget_name">계약 갱신 카운트다운</string>
+    <string name="widget_description">자동 갱신 거부 기한까지 남은 일수를 표시합니다.</string>
+    <string name="shortcut_paste_short">계약서 스캔</string>
+    <string name="shortcut_paste_long">임대차 계약서 스캔 또는 붙여넣기</string>
+    <string name="shortcut_calc_short">실제 임대료</string>
+    <string name="shortcut_calc_long">실질 임대료 계산기 열기</string>
+    <string name="nav_folio">폴리오</string>
+    <string name="nav_inspector">인스펙터</string>
+    <string name="nav_pro_sync">Pro 및 동기화</string>
+    <string name="hero_headline">서명 전 숨겨진 계약 함정과 실질 월세 비용을 파악하세요.</string>
+    <string name="hero_body">임대차 PDF/사진을 스캔하거나 텍스트를 붙여넣으세요. 로그인 강제 없음, 광고 없음, 100% 오프라인.</string>
+    <string name="cta_new_audit">스캔, PDF 업로드 또는 붙여넣기</string>
+    <string name="cta_sample_lease">샘플 계약서 불러오기</string>
+    <string name="cta_state_caps">50개 주 보증금 한도</string>
+    <string name="metric_effective_rent">실질 월세</string>
+    <string name="metric_risk_index">계약 위험 지수</string>
+    <string name="metric_notice_deadline">갱신 거부 마감일</string>
+    <string name="metric_deposit_ratio">보증금 비율</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_critical">위험</string>
+    <string name="filter_warning">경고</string>
+    <string name="filter_info">정보</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro 월간 ($4.99/월)</string>
+    <string name="pro_yearly_label">Pro 연간 ($29.99/년)</string>
+    <string name="pro_lifetime_label">Pro 평생 소장 ($49.99)</string>
+    <string name="restore_purchases">Google Play 구매 복원</string>
+    <string name="privacy_policy_label">개인정보 처리방침</string>
+</resources>

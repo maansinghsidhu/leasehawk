@@ -1,0 +1,1 @@
+Erstes Release v1.0.0: Mietvertrags-Prüfung, Offline-Scanner, Effektivmiet-Rechner und Glance-Widget.

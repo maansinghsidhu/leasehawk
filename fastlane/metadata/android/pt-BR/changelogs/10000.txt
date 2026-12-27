@@ -1,0 +1,1 @@
+Lançamento inicial v1.0.0: Auditoria de contratos, scanner offline, calculadora de aluguel e widget Glance.

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">社论式租赁皮夹</string>
+    <string name="widget_name">租赁续约倒计时</string>
+    <string name="widget_description">显示距离自动续约拒绝期限的剩余天数。</string>
+    <string name="shortcut_paste_short">扫描合同</string>
+    <string name="shortcut_paste_long">扫描或粘贴租房合同</string>
+    <string name="shortcut_calc_short">真实租金</string>
+    <string name="shortcut_calc_long">打开实际租金计算器</string>
+    <string name="nav_folio">皮夹</string>
+    <string name="nav_inspector">审核员</string>
+    <string name="nav_pro_sync">专业版与同步</string>
+    <string name="hero_headline">在签署前发现隐藏的租赁条款陷阱与真实月租金。</string>
+    <string name="hero_body">扫描租赁PDF或照片，或粘贴合同文本。无强制登录，无广告，100%离线运行。</string>
+    <string name="cta_new_audit">扫描、上传PDF或粘贴合同</string>
+    <string name="cta_sample_lease">加载示例合同</string>
+    <string name="cta_state_caps">50州押金上限查询</string>
+    <string name="metric_effective_rent">实际月租金</string>
+    <string name="metric_risk_index">租赁风险指数</string>
+    <string name="metric_notice_deadline">续约拒绝截止日</string>
+    <string name="metric_deposit_ratio">押金比例</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_critical">严重</string>
+    <string name="filter_warning">警告</string>
+    <string name="filter_info">提示</string>
+    <string name="pro_upgrade_title">LeaseHawk 专业版</string>
+    <string name="pro_monthly_label">专业版月付 ($4.99/月)</string>
+    <string name="pro_yearly_label">专业版年付 ($29.99/年)</string>
+    <string name="pro_lifetime_label">专业版永久买断 ($49.99)</string>
+    <string name="restore_purchases">恢复 Google Play 购买</string>
+    <string name="privacy_policy_label">隐私政策</string>
+</resources>

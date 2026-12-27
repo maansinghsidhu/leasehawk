@@ -1,0 +1,9 @@
+LeaseHawk, imza atmadan önce mutlak şeffaflık talep eden kiracılar için tasarlanmış profesyonel bir kira sözleşmesi denetim folyosudur.
+
+Temel Özellikler:
+• %100 Çevrimdışı OCR ve PDF Tarama: Cihazınızda oturum açma duvarı olmadan sözleşmeleri güvenle analiz edin.
+• Etkili Aylık Kira Hesaplayıcı: Depozitoları ve ek masrafları gerçek aylık maliyetinize amorti edin.
+• İnteraktif Risk Ölçer: Haptik geri bildirim ile finansal riskinizi görselleştirin.
+• 50 Eyalet Depozito Sınırı Denetleyicisi: Depozitonuzun yasal sınırlarla uyumlu olup olmadığını anında doğrulayın.
+• Jetpack Glance Yenileme Geri Sayım Widgetı: Ana ekranınızdan yenileme son tarihini takip edin.
+• LeaseHawk Pro ve Bulut Senkronizasyonu: Gemini Flash AI destekli madde analizi ve PDF dosyalarını açın.

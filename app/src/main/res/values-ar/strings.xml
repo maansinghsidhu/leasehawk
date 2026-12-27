@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">ملف عقد الإيجار التحريري</string>
+    <string name="widget_name">عد تنازلي لتجديد الإيجار</string>
+    <string name="widget_description">يعرض الأيام المتبقية قبل الموعد النهائي لإلغاء التجديد التلقائي.</string>
+    <string name="shortcut_paste_short">مسح الإيجار ضوئياً</string>
+    <string name="shortcut_paste_long">مسح أو لصق عقد إيجار السكن</string>
+    <string name="shortcut_calc_short">الإيجار الحقيقي</string>
+    <string name="shortcut_calc_long">فتح حاسبة الإيجار الفعلي</string>
+    <string name="nav_folio">الملف</string>
+    <string name="nav_inspector">المفتش</string>
+    <string name="nav_pro_sync">المحترف والمزامنة</string>
+    <string name="hero_headline">اكتشف فخاخ الإيجار الخفية والإيجار الشهري الحقيقي قبل التوقيع.</string>
+    <string name="hero_body">امحُ ملف PDF أو صورة الإيجار ضوئياً، أو ألصق نص العقد. بدون تسجيل إجباري، بدون إعلانات، دون اتصال 100%.</string>
+    <string name="cta_new_audit">مسح، رفع PDF أو لصق الإيجار</string>
+    <string name="cta_sample_lease">تحميل عينة عقد إيجار</string>
+    <string name="cta_state_caps">حدود التأمين للولايات الخمسين</string>
+    <string name="metric_effective_rent">الإيجار الشهري الفعلي</string>
+    <string name="metric_risk_index">مؤشر مخاطر العقد</string>
+    <string name="metric_notice_deadline">الموعد النهائي لإشعار الإلغاء</string>
+    <string name="metric_deposit_ratio">نسبة التأمين</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_critical">حرج</string>
+    <string name="filter_warning">تحذير</string>
+    <string name="filter_info">معلومات</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">المحترف شهري ($4.99/شهر)</string>
+    <string name="pro_yearly_label">المحترف سنوي ($29.99/سنة)</string>
+    <string name="pro_lifetime_label">المحترف مدى الحياة ($49.99)</string>
+    <string name="restore_purchases">استعادة مشتريات Google Play</string>
+    <string name="privacy_policy_label">سياسة الخصوصية</string>
+</resources>

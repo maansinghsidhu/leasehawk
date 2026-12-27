@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">エディトリアル賃貸フォリオ</string>
+    <string name="widget_name">契約更新カウントダウン</string>
+    <string name="widget_description">自動更新のオプトアウト期限までの残り日数を表示します。</string>
+    <string name="shortcut_paste_short">契約書をスキャン</string>
+    <string name="shortcut_paste_long">賃貸契約書のスキャンまたは貼り付け</string>
+    <string name="shortcut_calc_short">実質家賃</string>
+    <string name="shortcut_calc_long">実質家賃計算機を開く</string>
+    <string name="nav_folio">フォリオ</string>
+    <string name="nav_inspector">インスペクター</string>
+    <string name="nav_pro_sync">Pro と同期</string>
+    <string name="hero_headline">署名前に隠れたリース条項と真の月額家賃を発見します。</string>
+    <string name="hero_body">賃貸PDFや写真をスキャンするか、契約書テキストを貼り付けます。ログイン不要、広告なし、完全オフライン。</string>
+    <string name="cta_new_audit">スキャン、PDFアップロード、または貼り付け</string>
+    <string name="cta_sample_lease">サンプル契約書を読み込む</string>
+    <string name="cta_state_caps">50州の敷金上限チェッカー</string>
+    <string name="metric_effective_rent">実質月額家賃</string>
+    <string name="metric_risk_index">リースリスク指数</string>
+    <string name="metric_notice_deadline">更新拒絶期限</string>
+    <string name="metric_deposit_ratio">敷金比率</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_critical">重大</string>
+    <string name="filter_warning">警告</string>
+    <string name="filter_info">情報</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro 月額 ($4.99/月)</string>
+    <string name="pro_yearly_label">Pro 年額 ($29.99/年)</string>
+    <string name="pro_lifetime_label">Pro 永続版 ($49.99)</string>
+    <string name="restore_purchases">Google Play の購入を復元</string>
+    <string name="privacy_policy_label">プライバシーポリシー</string>
+</resources>
