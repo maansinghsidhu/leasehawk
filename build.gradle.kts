@@ -17,6 +17,11 @@ spotless {
             mapOf(
                 "ktlint_standard_function-naming" to "disabled",
                 "ktlint_standard_package-name" to "disabled",
+                "ktlint_standard_function-expression-body" to "disabled",
+                "ktlint_standard_class-signature" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_chain-method-continuation" to "disabled",
+                "ktlint_standard_property-wrapping" to "disabled",
             ),
         )
         trimTrailingWhitespace()
@@ -24,7 +29,12 @@ spotless {
     }
     kotlinGradle {
         target("*.kts", "app/*.kts")
-        ktlint(libs.versions.ktlint.get())
+        ktlint(libs.versions.ktlint.get()).editorConfigOverride(
+            mapOf(
+                "ktlint_standard_property-wrapping" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+            ),
+        )
         trimTrailingWhitespace()
         endWithNewline()
     }
