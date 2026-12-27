@@ -12,7 +12,7 @@
     <string name="nav_inspector">المفتش</string>
     <string name="nav_pro_sync">المحترف والمزامنة</string>
     <string name="hero_headline">اكتشف فخاخ الإيجار الخفية والإيجار الشهري الحقيقي قبل التوقيع.</string>
-    <string name="hero_body">امحُ ملف PDF أو صورة الإيجار ضوئياً، أو ألصق نص العقد. بدون تسجيل إجباري، بدون إعلانات، دون اتصال 100%.</string>
+    <string name="hero_body" formatted="false">امحُ ملف PDF أو صورة الإيجار ضوئياً، أو ألصق نص العقد. بدون تسجيل إجباري، بدون إعلانات، دون اتصال 100%.</string>
     <string name="cta_new_audit">مسح، رفع PDF أو لصق الإيجار</string>
     <string name="cta_sample_lease">تحميل عينة عقد إيجار</string>
     <string name="cta_state_caps">حدود التأمين للولايات الخمسين</string>

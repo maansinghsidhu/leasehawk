@@ -12,7 +12,7 @@
     <string name="nav_inspector">Inspektur</string>
     <string name="nav_pro_sync">Pro &amp; Sinkronisasi</string>
     <string name="hero_headline">Temukan jebakan sewa tersembunyi dan sewa bulanan sebenarnya sebelum menandatangani.</string>
-    <string name="hero_body">Pindai PDF atau foto sewa, atau tempel teks sewa. Tanpa wajib login, tanpa iklan, 100% offline.</string>
+    <string name="hero_body" formatted="false">Pindai PDF atau foto sewa, atau tempel teks sewa. Tanpa wajib login, tanpa iklan, 100% offline.</string>
     <string name="cta_new_audit">Pindai, Unggah PDF, atau Tempel Sewa</string>
     <string name="cta_sample_lease">Muat Contoh Sewa</string>
     <string name="cta_state_caps">Batas Deposit 50 Negara Bagian</string>

@@ -12,7 +12,7 @@
     <string name="nav_inspector">Inspector</string>
     <string name="nav_pro_sync">Pro y Sincronización</string>
     <string name="hero_headline">Detecte cláusulas ocultas y el alquiler mensual real antes de firmar.</string>
-    <string name="hero_body">Escanee un PDF o foto de alquiler, o pegue el texto del contrato. Sin inicio de sesión obligatorio, sin anuncios, 100% sin conexión.</string>
+    <string name="hero_body" formatted="false">Escanee un PDF o foto de alquiler, o pegue el texto del contrato. Sin inicio de sesión obligatorio, sin anuncios, 100% sin conexión.</string>
     <string name="cta_new_audit">Escanear, Subir PDF o Pegar Contrato</string>
     <string name="cta_sample_lease">Cargar Contrato de Ejemplo</string>
     <string name="cta_state_caps">Límites de Depósito Estatales</string>

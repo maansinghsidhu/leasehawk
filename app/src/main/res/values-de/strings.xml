@@ -12,7 +12,7 @@
     <string name="nav_inspector">Prüfer</string>
     <string name="nav_pro_sync">Pro &amp; Sync</string>
     <string name="hero_headline">Versteckte Mietfallen und echte Monatsmiete vor der Unterschrift erkennen.</string>
-    <string name="hero_body">Miet-PDF oder -Foto scannen oder Text einfügen. Kein Login-Zwang, keine Werbung, 100% offline.</string>
+    <string name="hero_body" formatted="false">Miet-PDF oder -Foto scannen oder Text einfügen. Kein Login-Zwang, keine Werbung, 100% offline.</string>
     <string name="cta_new_audit">Scannen, PDF hochladen oder einfügen</string>
     <string name="cta_sample_lease">Beispielvertrag laden</string>
     <string name="cta_state_caps">Bundesstaatl. Kautionslimits</string>

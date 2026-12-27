@@ -12,7 +12,7 @@
     <string name="nav_inspector">インスペクター</string>
     <string name="nav_pro_sync">Pro と同期</string>
     <string name="hero_headline">署名前に隠れたリース条項と真の月額家賃を発見します。</string>
-    <string name="hero_body">賃貸PDFや写真をスキャンするか、契約書テキストを貼り付けます。ログイン不要、広告なし、完全オフライン。</string>
+    <string name="hero_body" formatted="false">賃貸PDFや写真をスキャンするか、契約書テキストを貼り付けます。ログイン不要、広告なし、完全オフライン。</string>
     <string name="cta_new_audit">スキャン、PDFアップロード、または貼り付け</string>
     <string name="cta_sample_lease">サンプル契約書を読み込む</string>
     <string name="cta_state_caps">50州の敷金上限チェッカー</string>

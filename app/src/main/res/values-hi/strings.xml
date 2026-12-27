@@ -12,7 +12,7 @@
     <string name="nav_inspector">निरीक्षक</string>
     <string name="nav_pro_sync">प्रो और सिंक</string>
     <string name="hero_headline">हस्ताक्षर करने से पहले छिपे हुए लीज जाल और सच्चे मासिक किराए का पता लगाएं।</string>
-    <string name="hero_body">रेंटल पीडीएफ या फोटो स्कैन करें, या लीज टेक्स्ट पेस्ट करें। कोई लॉगिन दीवार नहीं, कोई विज्ञापन नहीं, 100% ऑफ़लाइन।</string>
+    <string name="hero_body" formatted="false">रेंटल पीडीएफ या फोटो स्कैन करें, या लीज टेक्स्ट पेस्ट करें। कोई लॉगिन दीवार नहीं, कोई विज्ञापन नहीं, 100% ऑफ़लाइन।</string>
     <string name="cta_new_audit">स्कैन करें, पीडीएफ अपलोड करें या पेस्ट करें</string>
     <string name="cta_sample_lease">नमूना लीज लोड करें</string>
     <string name="cta_state_caps">50-राज्य जमा कैप चेकर</string>

@@ -12,7 +12,7 @@
     <string name="nav_inspector">Inspector</string>
     <string name="nav_pro_sync">Pro &amp; Sync</string>
     <string name="hero_headline">Spot hidden lease traps and true monthly rent before you sign.</string>
-    <string name="hero_body">Scan a rental PDF or photo, or paste lease text. Zero login wall, zero ads, 100% offline.</string>
+    <string name="hero_body" formatted="false">Scan a rental PDF or photo, or paste lease text. Zero login wall, zero ads, 100% offline.</string>
     <string name="cta_new_audit">Scan, Upload PDF, or Paste Lease</string>
     <string name="cta_sample_lease">Load Sample Lease</string>
     <string name="cta_state_caps">50-State Deposit Caps</string>

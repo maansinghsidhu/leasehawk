@@ -17,6 +17,7 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 
 data class ExtractedLeasePayload(
     val extractedText: String,
@@ -59,7 +60,7 @@ class LeaseDocumentExtractor(private val context: Context) {
 
     private fun extractFromTextUri(uri: Uri): ExtractedLeasePayload {
         val raw = context.contentResolver.openInputStream(uri)?.use { stream ->
-            stream.readNBytes(LeaseImportSanitizer.MAX_IMPORT_BYTES).toString(Charsets.UTF_8)
+            readBoundedBytes(stream, LeaseImportSanitizer.MAX_IMPORT_BYTES).toString(Charsets.UTF_8)
         }.orEmpty()
         require(raw.isNotBlank()) { "Shared text document was empty." }
         return ExtractedLeasePayload(
@@ -71,7 +72,7 @@ class LeaseDocumentExtractor(private val context: Context) {
 
     private suspend fun extractFromImageUri(uri: Uri): ExtractedLeasePayload {
         val bytes = context.contentResolver.openInputStream(uri)?.use {
-            it.readNBytes(LeaseImportSanitizer.MAX_PDF_BYTES)
+            readBoundedBytes(it, LeaseImportSanitizer.MAX_PDF_BYTES)
         } ?: error("Unable to open selected image.")
         val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
             ?: error("Unsupported image file format.")
@@ -91,7 +92,7 @@ class LeaseDocumentExtractor(private val context: Context) {
         val tempFile = File.createTempFile("leasehawk_import_", ".pdf", context.cacheDir)
         try {
             val bytes = context.contentResolver.openInputStream(uri)?.use {
-                it.readNBytes(LeaseImportSanitizer.MAX_PDF_BYTES)
+                readBoundedBytes(it, LeaseImportSanitizer.MAX_PDF_BYTES)
             } ?: error("Unable to read selected PDF.")
             require(bytes.isNotEmpty()) { "Selected PDF is empty." }
             tempFile.writeBytes(bytes)
@@ -173,5 +174,18 @@ class LeaseDocumentExtractor(private val context: Context) {
             bitmap.compress(Bitmap.CompressFormat.JPEG, 78, baos)
             baos.toByteArray()
         }
+    }
+
+    private fun readBoundedBytes(stream: InputStream, maxBytes: Int): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        var remaining = maxBytes
+        while (remaining > 0) {
+            val read = stream.read(buffer, 0, minOf(buffer.size, remaining))
+            if (read <= 0) break
+            out.write(buffer, 0, read)
+            remaining -= read
+        }
+        return out.toByteArray()
     }
 }

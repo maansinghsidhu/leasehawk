@@ -12,7 +12,7 @@
     <string name="nav_inspector">Ispettore</string>
     <string name="nav_pro_sync">Pro e Sincronizzazione</string>
     <string name="hero_headline">Individua clausole nascoste e vero affitto mensile prima di firmare.</string>
-    <string name="hero_body">Scansiona un PDF o foto, o incolla il testo. Nessun login obbligatorio, zero pubblicità, 100% offline.</string>
+    <string name="hero_body" formatted="false">Scansiona un PDF o foto, o incolla il testo. Nessun login obbligatorio, zero pubblicità, 100% offline.</string>
     <string name="cta_new_audit">Scansiona, Carica PDF o Incolla</string>
     <string name="cta_sample_lease">Carica Contratto di Esempio</string>
     <string name="cta_state_caps">Limiti di Deposito Statali</string>

@@ -12,7 +12,7 @@
     <string name="nav_inspector">Inspetor</string>
     <string name="nav_pro_sync">Pro e Sincronização</string>
     <string name="hero_headline">Identifique armadilhas ocultas e o aluguel mensal real antes de assinar.</string>
-    <string name="hero_body">Escaneie um PDF ou foto de aluguel, ou cole o texto do contrato. Sem login obrigatório, sem anúncios, 100% offline.</string>
+    <string name="hero_body" formatted="false">Escaneie um PDF ou foto de aluguel, ou cole o texto do contrato. Sem login obrigatório, sem anúncios, 100% offline.</string>
     <string name="cta_new_audit">Escanear, Enviar PDF ou Colar Contrato</string>
     <string name="cta_sample_lease">Carregar Contrato de Exemplo</string>
     <string name="cta_state_caps">Limites de Depósito Estaduais</string>

@@ -12,7 +12,7 @@
     <string name="nav_inspector">İnceleyici</string>
     <string name="nav_pro_sync">Pro ve Senkronizasyon</string>
     <string name="hero_headline">İmzalamadan önce gizli kira tuzaklarını ve gerçek aylık kirayı tespit edin.</string>
-    <string name="hero_body">Kira PDF si veya fotoğrafını tarayın ya da metin yapıştırın. Zorunlu giriş yok, reklamsız, %100 çevrimdışı.</string>
+    <string name="hero_body" formatted="false">Kira PDF si veya fotoğrafını tarayın ya da metin yapıştırın. Zorunlu giriş yok, reklamsız, %100 çevrimdışı.</string>
     <string name="cta_new_audit">Tara, PDF Yükle veya Kira Yapıştır</string>
     <string name="cta_sample_lease">Örnek Kira Sözleşmesi Yükle</string>
     <string name="cta_state_caps">50 Eyalet Depozito Sınırları</string>

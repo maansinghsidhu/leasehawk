@@ -12,7 +12,7 @@
     <string name="nav_inspector">Inspecteur</string>
     <string name="nav_pro_sync">Pro et Synchro</string>
     <string name="hero_headline">Repérez les pièges cachés et le vrai loyer mensuel avant de signer.</string>
-    <string name="hero_body">Scannez un PDF ou une photo de bail, ou collez le texte. Sans connexion obligatoire, sans publicité, 100% hors ligne.</string>
+    <string name="hero_body" formatted="false">Scannez un PDF ou une photo de bail, ou collez le texte. Sans connexion obligatoire, sans publicité, 100% hors ligne.</string>
     <string name="cta_new_audit">Scanner, Importer un PDF ou Coller</string>
     <string name="cta_sample_lease">Charger un Exemple de Bail</string>
     <string name="cta_state_caps">Plafonds de Dépôt par État</string>
