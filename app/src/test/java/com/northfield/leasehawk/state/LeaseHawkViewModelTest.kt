@@ -224,6 +224,7 @@ class FakeCloudSyncRepository : CloudSyncRepository {
     override fun refreshAuthState() = Unit
     override suspend fun signInWithGoogle(activity: Activity) = Unit
     override suspend fun signOut() = Unit
-    override suspend fun syncBundlesToCloud(bundles: List<LeaseAnalysisBundle>): Result<Int> =
-        Result.success(bundles.size)
+    override suspend fun syncBundlesToCloud(bundles: List<LeaseAnalysisBundle>): Result<Int> {
+        return Result.success(bundles.size)
+    }
 }

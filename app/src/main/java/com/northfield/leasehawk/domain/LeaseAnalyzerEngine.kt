@@ -278,6 +278,7 @@ object LeaseAnalyzerEngine {
         val excerpt = findSentence(doc.rawText, "deposit") ?: "Security deposit $${doc.securityDepositCents / 100}."
         if (capMonths != null && ratio > capMonths + 0.01) {
             val capCents = (doc.baseRentCents * capMonths).roundToLong()
+            val impactCents = (doc.securityDepositCents - capCents) / doc.leaseTermMonths.coerceAtLeast(1)
             return LeaseClause(
                 id = "${doc.id}_deposit_cap",
                 leaseId = doc.id,
@@ -287,8 +288,7 @@ object LeaseAnalyzerEngine {
                 verbatimExcerpt = excerpt,
                 plainEnglishSummary = "Deposit is ${"%.2f".format(ratio)}x rent, exceeding " +
                     "${stateRule.stateName}'s ${capMonths}x statutory cap.",
-                estimatedMonthlyImpactCents =
-                    (doc.securityDepositCents - capCents) / doc.leaseTermMonths.coerceAtLeast(1),
+                estimatedMonthlyImpactCents = impactCents,
                 statutoryReference = stateRule.statuteSummary,
                 suggestedRedline = "Cap security deposit at $${capCents / 100} (${capMonths}x rent).",
             )

@@ -107,8 +107,9 @@ object LeaseImportSanitizer {
         }
     }
 
-    fun encodeBackupJson(payload: LeaseBackupPayload): String =
-        jsonCodec.encodeToString(LeaseBackupPayload.serializer(), payload)
+    fun encodeBackupJson(payload: LeaseBackupPayload): String {
+        return jsonCodec.encodeToString(LeaseBackupPayload.serializer(), payload)
+    }
 
     fun decodeBoundedBackupJson(rawJson: String): Result<LeaseBackupPayload> {
         if (rawJson.toByteArray(Charsets.UTF_8).size > MAX_IMPORT_BYTES) {
