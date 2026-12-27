@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">エディトリアル賃貸フォリオ</string>
-    <string name="widget_name">契約更新カウントダウン</string>
-    <string name="widget_description">自動更新のオプトアウト期限までの残り日数を表示します。</string>
-    <string name="shortcut_paste_short">契約書をスキャン</string>
-    <string name="shortcut_paste_long">賃貸契約書のスキャンまたは貼り付け</string>
+    <string name="app_subtitle">編集版リースフォリオ</string>
+    <string name="app_subtitle_pro">編集版リースフォリオ · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">無料</string>
+
+    <string name="widget_name">賃貸更新カウントダウン</string>
+    <string name="widget_description">自動更新オプトアウト期限までの残り日数を表示します。</string>
+    <string name="widget_header">LEASEHAWK · 通知カウントダウン</string>
+    <string name="widget_empty_title">リースがスキャンされていません</string>
+    <string name="widget_empty_subtitle">タップして賃貸契約を監査します</string>
+    <string name="widget_days_left_opt_out">オプトアウトまで残り %1$d 日</string>
+    <string name="widget_rent_risk_line">実質家賃 %1$s/月 · リスク %2$d/100</string>
+    <string name="widget_deadline_line">期限: %1$s</string>
+
+    <string name="shortcut_paste_short">リースをスキャン</string>
+    <string name="shortcut_paste_long">賃貸リースをスキャンまたは貼り付け</string>
     <string name="shortcut_calc_short">実質家賃</string>
-    <string name="shortcut_calc_long">実質家賃計算機を開く</string>
+    <string name="shortcut_calc_long">実質家賃計算ツールを開く</string>
+
     <string name="nav_folio">フォリオ</string>
     <string name="nav_inspector">インスペクター</string>
-    <string name="nav_pro_sync">Pro と同期</string>
-    <string name="hero_headline">署名前に隠れたリース条項と真の月額家賃を発見します。</string>
-    <string name="hero_body" formatted="false">賃貸PDFや写真をスキャンするか、契約書テキストを貼り付けます。ログイン不要、広告なし、完全オフライン。</string>
-    <string name="cta_new_audit">スキャン、PDFアップロード、または貼り付け</string>
-    <string name="cta_sample_lease">サンプル契約書を読み込む</string>
-    <string name="cta_state_caps">50州の敷金上限チェッカー</string>
+    <string name="nav_pro_sync">Pro &amp; 同期</string>
+
+    <string name="hero_overline" formatted="false">エディトリアルリースデスク · 100%オフライン</string>
+    <string name="hero_headline">署名する前に、隠されたリースの罠と実質月額家賃を見抜く。</string>
+    <string name="hero_body" formatted="false">リースのPDFや写真をスキャンするか、テキストを貼り付けます。ログインウォールなし、広告なし、100%オフライン。</string>
+    <string name="hero_body_detailed">リースのPDFや写真をスキャンするか、リーステキストを貼り付けます。アカウント登録不要、広告なし — すべての財務計算と50州の法定敷金上限があなたのスマホ上で直接実行されます。</string>
+
+    <string name="cta_new_audit">スキャン、PDFアップロード、またはリース貼付け</string>
+    <string name="cta_sample_lease">サンプルリースを読み込む</string>
+    <string name="cta_state_caps">50州の敷金上限</string>
+
     <string name="metric_effective_rent">実質月額家賃</string>
     <string name="metric_risk_index">リースリスク指数</string>
-    <string name="metric_notice_deadline">更新拒絶期限</string>
-    <string name="metric_deposit_ratio">敷金比率</string>
+    <string name="metric_notice_deadline">更新オプトアウト期限</string>
+    <string name="metric_deposit_ratio">敷金倍率</string>
+
+    <string name="canvas_base_rent_label">基本家賃</string>
+    <string name="canvas_effective_rent_overline">実質月額家賃</string>
+    <string name="canvas_rent_per_month">%1$s/月</string>
+    <string name="canvas_base_plus_fees_pct">基本 %1$s + 手数料 %2$s (+%3$s%%)</string>
+    <string name="risk_label_high">高リスクの罠</string>
+    <string name="risk_label_caution">要注意</string>
+    <string name="risk_label_balanced">バランスの取れたリース</string>
+    <string name="risk_gauge_cd">リースリスク指数 100点中 %1$d点、%2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">検査中: %1$s</string>
+    <string name="canvas_toggle_fees_hint">必須手数料をタップして実質家賃に含める/除外する:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (1回のみ)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/月</string>
+
     <string name="filter_all">すべて</string>
     <string name="filter_critical">重大</string>
     <string name="filter_warning">警告</string>
     <string name="filter_info">情報</string>
+
+    <string name="loading_clauses">オフラインでリース条項を監査中...</string>
+    <string name="error_open_lease_title">リース documento を開けませんでした</string>
+    <string name="action_try_again">もう一度試す</string>
+    <string name="search_clauses_placeholder">条項、手数料、または条件を検索...</string>
+    <string name="search_clauses_cd">条項を検索</string>
+    <string name="empty_filtered_clauses">現在のフィルターに一致する条項はありません。</string>
+    <string name="action_new_audit">新しい監査</string>
+    <string name="action_compare">比較</string>
+    <string name="action_state_rules_short">%1$sの規則</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">更新オプトアウト期限</string>
+    <string name="deadline_days_left">残り %1$d 日 (%2$s)</string>
+    <string name="deposit_ratio_overline">敷金倍率</string>
+    <string name="deposit_ratio_value">家賃の %1$s 倍</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">ブックマーク済み</string>
+    <string name="inspector_folio_header">フォリオインスペクター · %1$s</string>
+    <string name="cd_delete_folio">リースフォリオを削除</string>
+    <string name="btn_run_gemini_ai">Gemini AI監査を実行</string>
+    <string name="btn_ai_audit_pro_gate">AI監査 (Pro)</string>
+    <string name="btn_csv_checklist">CSVチェックリスト</string>
+    <string name="btn_pdf_dossier">PDF資料</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">情報提供目的のリース監査のみであり、法的助言ではありません。署名前に、適格な弁護士と法定上限やAIによる赤字修正を確認してください。</string>
+
+    <string name="dialog_delete_title">リースフォリオを削除しますか？</string>
+    <string name="dialog_delete_body">%1$s とその余白メモをこのデバイスから削除しますか？</string>
+    <string name="action_delete">削除</string>
+    <string name="action_cancel">キャンセル</string>
+
+    <string name="clause_excerpt_overline">リース抜粋</string>
+    <string name="clause_quoted_excerpt">「%1$s」</string>
+    <string name="clause_plain_meaning">平易な言葉による意味</string>
+    <string name="cd_remove_bookmark">ブックマークを削除</string>
+    <string name="cd_bookmark_clause">条項をブックマーク</string>
+    <string name="clause_statute_note">法令ノート: %1$s</string>
+    <string name="clause_redline_overline">提案されたカウンターオファーの赤字修正</string>
+    <string name="clause_margin_note_label">あなたの余白メモ</string>
+    <string name="clause_margin_note_placeholder">例：賃貸エージェントにバレーパーキング料の削除を依頼する</string>
+    <string name="btn_save_margin_note">余白メモを保存</string>
+
+    <string name="ai_card_overline_live">GEMINI 2.5 FLASH マルチモーダル監査</string>
+    <string name="ai_card_overline_fallback">PRO条項監査 &amp; 交渉ブリーフ</string>
+    <string name="ai_card_email_title">大家へのカウンターオファーメール下書き</string>
+
+    <string name="sheet_new_audit_title">新規リースフォリオ監査</string>
+    <string name="btn_import_pdf_image">PDF / 画像をインポート</string>
+    <string name="btn_scan_photo">写真をスキャン</string>
+    <string name="btn_use_sample_lease">サンプルリースを使用</string>
+    <string name="default_property_name">マイレンタルフォリオ</string>
+    <string name="btn_analyze_offline">オフラインでリースを分析</string>
+    <string name="field_property_label">物件 / ユニット</string>
+    <string name="field_property_placeholder">オークリッジ #4B</string>
+    <string name="field_state_label">州</string>
+    <string name="field_lease_text_label">リーステキストまたは条項を貼り付け</string>
+    <string name="field_lease_text_placeholder">基本家賃: $2,200/月、敷金: $4,400、バレーゴミ収集 $45/月...</string>
+
+    <string name="sheet_compare_title">複数リース比較マトリックス</string>
+    <string name="sheet_compare_empty">実質月額費用を比較するために、少なくとも1つのリースをスキャンしてください。</string>
+    <string name="compare_risk_label">リスク %1$d/100</string>
+    <string name="compare_effective_line">実質: %1$s/月 (基本 %2$s) · 敷金 %3$s倍</string>
+    <string name="btn_close">閉じる</string>
+
+    <string name="sheet_state_rules_title">50州の法定敷金 &amp; 通知規則</string>
+    <string name="field_filter_state_placeholder">州をフィルター (例: CA, ニューヨーク, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · 返金期限: %3$d日</string>
+
     <string name="pro_upgrade_title">LeaseHawk Pro</string>
     <string name="pro_monthly_label">Pro 月額 ($4.99/月)</string>
     <string name="pro_yearly_label">Pro 年額 ($29.99/年)</string>
-    <string name="pro_lifetime_label">Pro 永続版 ($49.99)</string>
+    <string name="pro_lifetime_label">Pro 買い切り ($49.99)</string>
     <string name="restore_purchases">Google Play の購入を復元</string>
     <string name="privacy_policy_label">プライバシーポリシー</string>
+    <string name="privacy_policy_org">プライバシーポリシー · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · アクティブ</string>
+    <string name="pro_hero_overline_free">LEASEHAWK 無料 · オフライン階層</string>
+    <string name="pro_hero_title_active">Gemini 2.5 Flash AI監査、ブランド付きPDF資料 &amp; 暗号化クラウド同期がアンロックされました</string>
+    <string name="pro_hero_title_free">マルチモーダルGemini AI赤字修正 &amp; ブランド付きPDFエビデンス資料のためにアップグレード</string>
+    <string name="pro_hero_subcopy">コアOCRスキャン、実質月額家賃計算ツール、50州の敷金上限、およびCSVチェックリストは、永久に無料かつオフラインのままご利用いただけます。</string>
+
+    <string name="billing_plans_title">Google Play 請求プラン</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">アクティブ</string>
+    <string name="billing_action_choose">選択</string>
+    <string name="billing_pending_notice">Google Playの支払いの確認待ちです。</string>
+    <string name="qa_preview_title">QA / テスト Pro プレビュー切り替え</string>
+    <string name="qa_preview_subtitle">Google Playのテストカードが利用できない場合に、Pro AI監査とPDF資料をオフラインでプレビューします。</string>
+
+    <string name="cloud_sync_title">オプションの暗号化クラウドバックアップ</string>
+    <string name="cloud_sync_default_tenant">入居者</string>
+    <string name="cloud_sync_signed_in_as">%1$s としてサインイン中</string>
+    <string name="cloud_sync_sign_in_prompt">複数デバイスまたはルームメイトとの同期が必要な場合のみGoogleでサインインしてください。</string>
+    <string name="cloud_sync_in_progress">同期中...</string>
+    <string name="cloud_sync_now">今すぐフォリオを同期</string>
+    <string name="cloud_sync_sign_out">サインアウト</string>
+    <string name="cloud_sync_continue_google">Googleで続行 (オプション)</string>
+
+    <string name="prefs_title">エディトリアル外観 &amp; デフォルト</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="prefs_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="prefs_dynamic_color_subtitle">エディトリアルインクのコントラストを維持するためデフォルトでオフ</string>
+    <string name="prefs_default_jurisdiction">デフォルト管轄区域: %1$s (タップして変更)</string>
 </resources>

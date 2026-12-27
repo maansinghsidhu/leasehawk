@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">Folio Sewa Editorial</string>
-    <string name="widget_name">Hitung Mundur Pembaruan Sewa</string>
-    <string name="widget_description">Menunjukkan sisa hari sebelum batas waktu penolakan perpanjangan otomatis.</string>
+    <string name="app_subtitle">Folio Sewa Redaksi</string>
+    <string name="app_subtitle_pro">Folio Sewa Redaksi · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">GRATIS</string>
+
+    <string name="widget_name">Hitung Mundur Pembaharuan Sewa</string>
+    <string name="widget_description">Menampilkan sisa hari sebelum batas waktu pembatalan perpanjangan otomatis sewa Anda.</string>
+    <string name="widget_header">LEASEHAWK · HITUNG MUNDUR PEMBERITAHUAN</string>
+    <string name="widget_empty_title">Belum ada sewa yang dipindai</string>
+    <string name="widget_empty_subtitle">Ketuk untuk mengaudit perjanjian sewa Anda</string>
+    <string name="widget_days_left_opt_out">%1$d hari lagi untuk membatalkan</string>
+    <string name="widget_rent_risk_line">Sewa Asli %1$s/bln · Risiko %2$d/100</string>
+    <string name="widget_deadline_line">Batas Waktu: %1$s</string>
+
     <string name="shortcut_paste_short">Pindai Sewa</string>
-    <string name="shortcut_paste_long">Pindai atau Tempel Kontrak Sewa</string>
-    <string name="shortcut_calc_short">Sewa Nyata</string>
+    <string name="shortcut_paste_long">Pindai atau Tempel Sewa Properti</string>
+    <string name="shortcut_calc_short">Sewa Asli</string>
     <string name="shortcut_calc_long">Buka Kalkulator Sewa Efektif</string>
+
     <string name="nav_folio">Folio</string>
     <string name="nav_inspector">Inspektur</string>
     <string name="nav_pro_sync">Pro &amp; Sinkronisasi</string>
-    <string name="hero_headline">Temukan jebakan sewa tersembunyi dan sewa bulanan sebenarnya sebelum menandatangani.</string>
-    <string name="hero_body" formatted="false">Pindai PDF atau foto sewa, atau tempel teks sewa. Tanpa wajib login, tanpa iklan, 100% offline.</string>
+
+    <string name="hero_overline" formatted="false">MEJA SEWA REDAKSI · 100% OFFLINE</string>
+    <string name="hero_headline">Temukan jebakan sewa tersembunyi dan sewa bulanan sebenarnya sebelum Anda menandatangani.</string>
+    <string name="hero_body" formatted="false">Pindai PDF atau foto sewa, atau tempel teks sewa. Tanpa dinding masuk, tanpa iklan, 100% offline.</string>
+    <string name="hero_body_detailed">Pindai PDF atau foto sewa, atau tempel teks sewa. Tanpa dinding akun, tanpa iklan — semua perhitungan keuangan &amp; batasan deposit undang-undang 50 negara bagian berjalan langsung di ponsel Anda.</string>
+
     <string name="cta_new_audit">Pindai, Unggah PDF, atau Tempel Sewa</string>
     <string name="cta_sample_lease">Muat Contoh Sewa</string>
     <string name="cta_state_caps">Batas Deposit 50 Negara Bagian</string>
+
     <string name="metric_effective_rent">Sewa Bulanan Efektif</string>
     <string name="metric_risk_index">Indeks Risiko Sewa</string>
-    <string name="metric_notice_deadline">Batas Waktu Pemberitahuan</string>
+    <string name="metric_notice_deadline">Batas Waktu Pembatalan Perpanjangan</string>
     <string name="metric_deposit_ratio">Rasio Deposit</string>
+
+    <string name="canvas_base_rent_label">Sewa Dasar</string>
+    <string name="canvas_effective_rent_overline">SEWA BULANAN EFEKTIF</string>
+    <string name="canvas_rent_per_month">%1$s/bln</string>
+    <string name="canvas_base_plus_fees_pct">Dasar %1$s + biaya %2$s (+%3$s%%)</string>
+    <string name="risk_label_high">Risiko Jebakan Tinggi</string>
+    <string name="risk_label_caution">Perlu Perhatian</string>
+    <string name="risk_label_balanced">Sewa Seimbang</string>
+    <string name="risk_gauge_cd">Indeks Risiko Sewa %1$d dari 100, %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">Memeriksa: %1$s</string>
+    <string name="canvas_toggle_fees_hint">Ketuk biaya wajib untuk menyertakan/mengecualikan dari sewa sebenarnya:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (1x)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/bln</string>
+
     <string name="filter_all">Semua</string>
     <string name="filter_critical">Kritis</string>
     <string name="filter_warning">Peringatan</string>
     <string name="filter_info">Info</string>
+
+    <string name="loading_clauses">Mengaudit klausul sewa secara offline...</string>
+    <string name="error_open_lease_title">Tidak dapat membuka dokumen sewa</string>
+    <string name="action_try_again">Coba Lagi</string>
+    <string name="search_clauses_placeholder">Cari klausul, biaya, atau ketentuan...</string>
+    <string name="search_clauses_cd">Cari klausul</string>
+    <string name="empty_filtered_clauses">Tidak ada klausul yang cocok dengan filter saat ini.</string>
+    <string name="action_new_audit">Audit Baru</string>
+    <string name="action_compare">Bandingkan</string>
+    <string name="action_state_rules_short">Peraturan %1$s</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">BATAS WAKTU PEMBATALAN PERPANJANGAN</string>
+    <string name="deadline_days_left">%1$d hari lagi (%2$s)</string>
+    <string name="deposit_ratio_overline">RASIO DEPOSIT</string>
+    <string name="deposit_ratio_value">%1$sx sewa</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">Ditandai</string>
+    <string name="inspector_folio_header">INSPEKTUR FOLIO · %1$s</string>
+    <string name="cd_delete_folio">Hapus folio sewa</string>
+    <string name="btn_run_gemini_ai">Jalankan Audit AI Gemini</string>
+    <string name="btn_ai_audit_pro_gate">Audit AI (Pro)</string>
+    <string name="btn_csv_checklist">Daftar Periksa CSV</string>
+    <string name="btn_pdf_dossier">Dossier PDF</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">Audit sewa informatif saja — bukan nasihat hukum. Verifikasi batasan undang-undang dan redline AI dengan pengacara berkualifikasi sebelum menandatangani.</string>
+
+    <string name="dialog_delete_title">Hapus Folio Sewa?</string>
+    <string name="dialog_delete_body">Hapus %1$s dan catatan marginnya dari perangkat ini?</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+
+    <string name="clause_excerpt_overline">KUTIPAN SEWA</string>
+    <string name="clause_quoted_excerpt">“%1$s”</string>
+    <string name="clause_plain_meaning">Makna Bahasa Sederhana</string>
+    <string name="cd_remove_bookmark">Hapus penanda</string>
+    <string name="cd_bookmark_clause">Tandai klausul</string>
+    <string name="clause_statute_note">Catatan Undang-Undang: %1$s</string>
+    <string name="clause_redline_overline">USULAN REDLINE COUNTER-OFFER</string>
+    <string name="clause_margin_note_label">Catatan Margin Anda</string>
+    <string name="clause_margin_note_placeholder">mis., Minta agen leasing untuk menghapus biaya valet</string>
+    <string name="btn_save_margin_note">Simpan Catatan Margin</string>
+
+    <string name="ai_card_overline_live">AUDIT MULTIMODAL GEMINI 2.5 FLASH</string>
+    <string name="ai_card_overline_fallback">AUDIT KLAUSUL PRO &amp; RINGKASAN NEGOSIASI</string>
+    <string name="ai_card_email_title">Draf Email Balasan Penawaran Pemilik Properti</string>
+
+    <string name="sheet_new_audit_title">Audit Folio Sewa Baru</string>
+    <string name="btn_import_pdf_image">Impor PDF / Gambar</string>
+    <string name="btn_scan_photo">Pindai Foto</string>
+    <string name="btn_use_sample_lease">Gunakan Contoh Sewa</string>
+    <string name="default_property_name">Folio Sewa Saya</string>
+    <string name="btn_analyze_offline">Analisis Sewa Secara Offline</string>
+    <string name="field_property_label">Properti / Unit</string>
+    <string name="field_property_placeholder">Oakridge #4B</string>
+    <string name="field_state_label">Negara Bagian</string>
+    <string name="field_lease_text_label">Tempel Teks atau Klausul Sewa</string>
+    <string name="field_lease_text_placeholder">Sewa Dasar: $2.200/bln, Deposit Keamanan: $4.400, Sampah Valet $45/bln...</string>
+
+    <string name="sheet_compare_title">Matriks Perbandingan Multi-Sewa</string>
+    <string name="sheet_compare_empty">Pindai setidaknya satu sewa untuk membandingkan biaya bulanan efektif.</string>
+    <string name="compare_risk_label">Risiko %1$d/100</string>
+    <string name="compare_effective_line">Efektif: %1$s/bln (Dasar %2$s) · Deposit %3$sx</string>
+    <string name="btn_close">Tutup</string>
+
+    <string name="sheet_state_rules_title">Peraturan Deposit &amp; Pemberitahuan 50 Negara Bagian</string>
+    <string name="field_filter_state_placeholder">Filter negara bagian (mis. CA, New York, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · Pengembalian: %3$d hr</string>
+
     <string name="pro_upgrade_title">LeaseHawk Pro</string>
-    <string name="pro_monthly_label">Pro Bulanan ($4.99/bln)</string>
-    <string name="pro_yearly_label">Pro Tahunan ($29.99/thn)</string>
-    <string name="pro_lifetime_label">Pro Seumur Hidup ($49.99)</string>
+    <string name="pro_monthly_label">Pro Bulanan ($4,99/bln)</string>
+    <string name="pro_yearly_label">Pro Tahunan ($29,99/thn)</string>
+    <string name="pro_lifetime_label">Pro Seumur Hidup ($49,99)</string>
     <string name="restore_purchases">Pulihkan Pembelian Google Play</string>
     <string name="privacy_policy_label">Kebijakan Privasi</string>
+    <string name="privacy_policy_org">Kebijakan Privasi · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · AKTIF</string>
+    <string name="pro_hero_overline_free">LEASEHAWK GRATIS · TINGKAT OFFLINE</string>
+    <string name="pro_hero_title_active">Audit AI Gemini 2.5 Flash, Dossier PDF Bermerek &amp; Sinkronisasi Cloud Terenkripsi Terbuka</string>
+    <string name="pro_hero_title_free">Tingkatkan untuk Redline AI Gemini Multimodal &amp; Dossier Bukti PDF Bermerek</string>
+    <string name="pro_hero_subcopy">Pemindaian OCR inti, kalkulator Sewa Bulanan Efektif, batas deposit 50 negara bagian, dan daftar periksa CSV tetap gratis dan offline selamanya.</string>
+
+    <string name="billing_plans_title">Paket Penagihan Google Play</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">Aktif</string>
+    <string name="billing_action_choose">Pilih</string>
+    <string name="billing_pending_notice">Pembayaran Google Play tertunda konfirmasi.</string>
+    <string name="qa_preview_title">Alih Pratinjau QA / Tes Pro</string>
+    <string name="qa_preview_subtitle">Mempratinjau Audit AI Pro &amp; Dossier PDF secara offline saat kartu uji Penagihan Play tidak tersedia.</string>
+
+    <string name="cloud_sync_title">Cadangan Cloud Terenkripsi Opsional</string>
+    <string name="cloud_sync_default_tenant">Penyewa</string>
+    <string name="cloud_sync_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="cloud_sync_sign_in_prompt">Masuk dengan Google hanya jika Anda menginginkan sinkronisasi banyak perangkat atau teman sekamar.</string>
+    <string name="cloud_sync_in_progress">Menyelaraskan...</string>
+    <string name="cloud_sync_now">Sinkronkan Folio Sekarang</string>
+    <string name="cloud_sync_sign_out">Keluar</string>
+    <string name="cloud_sync_continue_google">Lanjutkan dengan Google (Opsional)</string>
+
+    <string name="prefs_title">Tampilan Redaksi &amp; Standar</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="prefs_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="prefs_dynamic_color_subtitle">Nonaktif secara default untuk menjaga kontras Tinta Redaksi</string>
+    <string name="prefs_default_jurisdiction">Yurisdiksi Default: %1$s (Ketuk untuk Mengubah)</string>
 </resources>

@@ -27,6 +27,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.northfield.leasehawk.MainActivity
+import com.northfield.leasehawk.R
 import com.northfield.leasehawk.data.db.LeaseDatabase
 import com.northfield.leasehawk.data.db.RoomLeaseRepository
 import com.northfield.leasehawk.domain.LeaseImportSanitizer
@@ -60,12 +61,12 @@ class LeaseRenewalWidget : GlanceAppWidget() {
         }
 
         provideContent {
-            WidgetContent(snapshot)
+            WidgetContent(context = context, snapshot = snapshot)
         }
     }
 
     @Composable
-    private fun WidgetContent(snapshot: WidgetLeaseSnapshot?) {
+    private fun WidgetContent(context: Context, snapshot: WidgetLeaseSnapshot?) {
         val bg = ColorProvider(Color(0xFFFAF7F2))
         val ink = ColorProvider(Color(0xFF17191C))
         val accent = ColorProvider(Color(0xFFB45309))
@@ -80,17 +81,17 @@ class LeaseRenewalWidget : GlanceAppWidget() {
             verticalAlignment = Alignment.Top,
         ) {
             Text(
-                text = "LEASEHAWK · NOTICE COUNTDOWN",
+                text = context.getString(R.string.widget_header),
                 style = TextStyle(color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold),
             )
             Spacer(modifier = GlanceModifier.height(4.dp))
             if (snapshot == null) {
                 Text(
-                    text = "No lease scanned yet",
+                    text = context.getString(R.string.widget_empty_title),
                     style = TextStyle(color = ink, fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 )
                 Text(
-                    text = "Tap to audit your rental agreement",
+                    text = context.getString(R.string.widget_empty_subtitle),
                     style = TextStyle(color = muted, fontSize = 12.sp),
                 )
             } else {
@@ -102,17 +103,21 @@ class LeaseRenewalWidget : GlanceAppWidget() {
                 Spacer(modifier = GlanceModifier.height(6.dp))
                 Row(modifier = GlanceModifier.fillMaxWidth()) {
                     Text(
-                        text = "${snapshot.daysLeft.coerceAtLeast(0)}d left to opt out",
+                        text = context.getString(R.string.widget_days_left_opt_out, snapshot.daysLeft.coerceAtLeast(0)),
                         style = TextStyle(color = accent, fontSize = 16.sp, fontWeight = FontWeight.Bold),
                     )
                 }
                 Spacer(modifier = GlanceModifier.height(4.dp))
                 Text(
-                    text = "True Rent ${snapshot.effectiveMonthlyRent}/mo · Risk ${snapshot.riskIndex}/100",
+                    text = context.getString(
+                        R.string.widget_rent_risk_line,
+                        snapshot.effectiveMonthlyRent,
+                        snapshot.riskIndex,
+                    ),
                     style = TextStyle(color = muted, fontSize = 12.sp),
                 )
                 Text(
-                    text = "Deadline: ${snapshot.deadlineIso}",
+                    text = context.getString(R.string.widget_deadline_line, snapshot.deadlineIso),
                     style = TextStyle(color = muted, fontSize = 11.sp),
                 )
             }

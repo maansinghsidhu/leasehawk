@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">社论式租赁皮夹</string>
-    <string name="widget_name">租赁续约倒计时</string>
-    <string name="widget_description">显示距离自动续约拒绝期限的剩余天数。</string>
-    <string name="shortcut_paste_short">扫描合同</string>
-    <string name="shortcut_paste_long">扫描或粘贴租房合同</string>
+    <string name="app_subtitle">编辑版租约集锦</string>
+    <string name="app_subtitle_pro">编辑版租约集锦 · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">免费</string>
+
+    <string name="widget_name">租约续签倒计时</string>
+    <string name="widget_description">显示距离租约自动续签退订截止日期剩余的天数。</string>
+    <string name="widget_header">LEASEHAWK · 通知倒计时</string>
+    <string name="widget_empty_title">尚未扫描租约</string>
+    <string name="widget_empty_subtitle">点击以审计您的租赁协议</string>
+    <string name="widget_days_left_opt_out">距退订还剩 %1$d 天</string>
+    <string name="widget_rent_risk_line">真实租金 %1$s/月 · 风险 %2$d/100</string>
+    <string name="widget_deadline_line">截止日期: %1$s</string>
+
+    <string name="shortcut_paste_short">扫描租约</string>
+    <string name="shortcut_paste_long">扫描或粘贴租赁合同</string>
     <string name="shortcut_calc_short">真实租金</string>
-    <string name="shortcut_calc_long">打开实际租金计算器</string>
-    <string name="nav_folio">皮夹</string>
-    <string name="nav_inspector">审核员</string>
-    <string name="nav_pro_sync">专业版与同步</string>
-    <string name="hero_headline">在签署前发现隐藏的租赁条款陷阱与真实月租金。</string>
-    <string name="hero_body" formatted="false">扫描租赁PDF或照片，或粘贴合同文本。无强制登录，无广告，100%离线运行。</string>
-    <string name="cta_new_audit">扫描、上传PDF或粘贴合同</string>
-    <string name="cta_sample_lease">加载示例合同</string>
-    <string name="cta_state_caps">50州押金上限查询</string>
-    <string name="metric_effective_rent">实际月租金</string>
-    <string name="metric_risk_index">租赁风险指数</string>
-    <string name="metric_notice_deadline">续约拒绝截止日</string>
-    <string name="metric_deposit_ratio">押金比例</string>
+    <string name="shortcut_calc_long">打开有效租金计算器</string>
+
+    <string name="nav_folio">集锦</string>
+    <string name="nav_inspector">检查器</string>
+    <string name="nav_pro_sync">Pro 与同步</string>
+
+    <string name="hero_overline" formatted="false">编辑版租约工作台 · 100% 离线</string>
+    <string name="hero_headline">在签署前发现隐藏的租约陷阱和真实月租金。</string>
+    <string name="hero_body" formatted="false">扫描租约 PDF 或照片，或粘贴租约文本。零登录墙，零广告，100% 离线。</string>
+    <string name="hero_body_detailed">扫描租约 PDF 或照片，或粘贴租约文本。零账户墙，零广告 — 所有财务计算和 50 州法定押金上限均在您的手机上直接运行。</string>
+
+    <string name="cta_new_audit">扫描、上传 PDF 或粘贴租约</string>
+    <string name="cta_sample_lease">加载示例租约</string>
+    <string name="cta_state_caps">50 州押金上限</string>
+
+    <string name="metric_effective_rent">实际有效月租金</string>
+    <string name="metric_risk_index">租约风险指数</string>
+    <string name="metric_notice_deadline">续签退订截止日期</string>
+    <string name="metric_deposit_ratio">押金倍数比率</string>
+
+    <string name="canvas_base_rent_label">基础租金</string>
+    <string name="canvas_effective_rent_overline">实际有效月租金</string>
+    <string name="canvas_rent_per_month">%1$s/月</string>
+    <string name="canvas_base_plus_fees_pct">基础 %1$s + 费用 %2$s (+%3$s%%)</string>
+    <string name="risk_label_high">高陷阱风险</string>
+    <string name="risk_label_caution">建议谨慎</string>
+    <string name="risk_label_balanced">平衡的租约</string>
+    <string name="risk_gauge_cd">租约风险指数 %1$d（满分 100），%2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">正在检查: %1$s</string>
+    <string name="canvas_toggle_fees_hint">点击强制费用以将其计入或排除出真实租金：</string>
+    <string name="fee_chip_one_time">%1$s %2$s（一次性）</string>
+    <string name="fee_chip_monthly">%1$s %2$s/月</string>
+
     <string name="filter_all">全部</string>
     <string name="filter_critical">严重</string>
     <string name="filter_warning">警告</string>
     <string name="filter_info">提示</string>
-    <string name="pro_upgrade_title">LeaseHawk 专业版</string>
-    <string name="pro_monthly_label">专业版月付 ($4.99/月)</string>
-    <string name="pro_yearly_label">专业版年付 ($29.99/年)</string>
-    <string name="pro_lifetime_label">专业版永久买断 ($49.99)</string>
+
+    <string name="loading_clauses">正在离线审计租约条款...</string>
+    <string name="error_open_lease_title">无法打开租约文档</string>
+    <string name="action_try_again">重试</string>
+    <string name="search_clauses_placeholder">搜索条款、费用或条件...</string>
+    <string name="search_clauses_cd">搜索条款</string>
+    <string name="empty_filtered_clauses">没有符合当前筛选条件的条款。</string>
+    <string name="action_new_audit">新建审计</string>
+    <string name="action_compare">对比</string>
+    <string name="action_state_rules_short">%1$s 州规则</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">续签退订截止日期</string>
+    <string name="deadline_days_left">剩余 %1$d 天 (%2$s)</string>
+    <string name="deposit_ratio_overline">押金倍数比率</string>
+    <string name="deposit_ratio_value">%1$s 倍租金</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">已加入书签</string>
+    <string name="inspector_folio_header">集锦检查器 · %1$s</string>
+    <string name="cd_delete_folio">删除租约集锦</string>
+    <string name="btn_run_gemini_ai">运行 Gemini AI 审计</string>
+    <string name="btn_ai_audit_pro_gate">AI 审计 (Pro)</string>
+    <string name="btn_csv_checklist">CSV 检查清单</string>
+    <string name="btn_pdf_dossier">PDF 报告卷宗</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">仅供信息参考的租约审计 — 不构成法律意见。签署前请与合格的律师一起核实法定上限和 AI 修改建议。</string>
+
+    <string name="dialog_delete_title">删除租约集锦？</string>
+    <string name="dialog_delete_body">是否从本设备中移除 %1$s 及其边栏批注？</string>
+    <string name="action_delete">删除</string>
+    <string name="action_cancel">取消</string>
+
+    <string name="clause_excerpt_overline">租约摘录</string>
+    <string name="clause_quoted_excerpt">“%1$s”</string>
+    <string name="clause_plain_meaning">大白话含义</string>
+    <string name="cd_remove_bookmark">移除书签</string>
+    <string name="cd_bookmark_clause">为条款添加书签</string>
+    <string name="clause_statute_note">法规说明: %1$s</string>
+    <string name="clause_redline_overline">建议的讨价还价修改案</string>
+    <string name="clause_margin_note_label">您的边栏批注</string>
+    <string name="clause_margin_note_placeholder">例如：要求租赁经办人取消代客泊车费</string>
+    <string name="btn_save_margin_note">保存边栏批注</string>
+
+    <string name="ai_card_overline_live">GEMINI 2.5 FLASH 多模态审计</string>
+    <string name="ai_card_overline_fallback">PRO 条款审计与谈判简报</string>
+    <string name="ai_card_email_title">房东还价邮件草稿</string>
+
+    <string name="sheet_new_audit_title">新建租约集锦审计</string>
+    <string name="btn_import_pdf_image">导入 PDF / 图片</string>
+    <string name="btn_scan_photo">扫描照片</string>
+    <string name="btn_use_sample_lease">使用示例租约</string>
+    <string name="default_property_name">我的租赁集锦</string>
+    <string name="btn_analyze_offline">离线分析租约</string>
+    <string name="field_property_label">房产 / 单元</string>
+    <string name="field_property_placeholder">橡树岭 #4B</string>
+    <string name="field_state_label">州</string>
+    <string name="field_lease_text_label">粘贴租约文本或条款</string>
+    <string name="field_lease_text_placeholder">基础租金: $2,200/月, 押金: $4,400, 代客垃圾处理 $45/月...</string>
+
+    <string name="sheet_compare_title">多租约对比矩阵</string>
+    <string name="sheet_compare_empty">请至少扫描一份租约以对比实际有效月费用。</string>
+    <string name="compare_risk_label">风险 %1$d/100</string>
+    <string name="compare_effective_line">有效: %1$s/月 (基础 %2$s) · 押金 %3$s倍</string>
+    <string name="btn_close">关闭</string>
+
+    <string name="sheet_state_rules_title">50 州法定押金与通知规则</string>
+    <string name="field_filter_state_placeholder">筛选州（例如 CA, 纽约, TX）</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · 退还期限: %3$d天</string>
+
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro 月付 ($4.99/月)</string>
+    <string name="pro_yearly_label">Pro 年付 ($29.99/年)</string>
+    <string name="pro_lifetime_label">Pro 终身买断 ($49.99)</string>
     <string name="restore_purchases">恢复 Google Play 购买</string>
     <string name="privacy_policy_label">隐私政策</string>
+    <string name="privacy_policy_org">隐私政策 · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · 已激活</string>
+    <string name="pro_hero_overline_free">LEASEHAWK 免费版 · 离线层级</string>
+    <string name="pro_hero_title_active">Gemini 2.5 Flash AI 审计、品牌 PDF 报告卷宗及加密云同步已解锁</string>
+    <string name="pro_hero_title_free">升级以获得多模态 Gemini AI 修改建议及品牌 PDF 证据卷宗</string>
+    <string name="pro_hero_subcopy">核心 OCR 扫描、实际有效月租金计算器、50 州押金上限以及 CSV 检查清单永久免费且完全离线。</string>
+
+    <string name="billing_plans_title">Google Play 计费方案</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">已激活</string>
+    <string name="billing_action_choose">选择</string>
+    <string name="billing_pending_notice">有一笔 Google Play 支付正在等待确认。</string>
+    <string name="qa_preview_title">QA / 测试 Pro 预览开关</string>
+    <string name="qa_preview_subtitle">在无法使用 Google Play 测试卡时，离线预览 Pro AI 审计与 PDF 报告卷宗。</string>
+
+    <string name="cloud_sync_title">可选的加密云备份</string>
+    <string name="cloud_sync_default_tenant">承租人</string>
+    <string name="cloud_sync_signed_in_as">已登录为 %1$s</string>
+    <string name="cloud_sync_sign_in_prompt">仅在需要多设备同步或室友同步时使用 Google 登录。</string>
+    <string name="cloud_sync_in_progress">正在同步...</string>
+    <string name="cloud_sync_now">立即同步集锦</string>
+    <string name="cloud_sync_sign_out">退出登录</string>
+    <string name="cloud_sync_continue_google">继续使用 Google 登录（可选）</string>
+
+    <string name="prefs_title">编辑版外观与默认设置</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="prefs_dynamic_color_title">Material You 动态色彩</string>
+    <string name="prefs_dynamic_color_subtitle">默认关闭以保持编辑版墨水对比度</string>
+    <string name="prefs_default_jurisdiction">默认管辖区域: %1$s（点击更改）</string>
 </resources>

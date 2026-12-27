@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">Editoriales Mietvertrags-Folio</string>
-    <string name="widget_name">Mietverlängerungs-Countdown</string>
-    <string name="widget_description">Zeigt die verbleibenden Tage bis zur Frist für den automatischen Verlängerungsausschluss an.</string>
+    <string name="app_subtitle">Redaktionales Mietvertrags-Folianten</string>
+    <string name="app_subtitle_pro">Redaktionales Mietvertrags-Folianten · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">GRATIS</string>
+
+    <string name="widget_name">Mietvertrags-Frist Countdown</string>
+    <string name="widget_description">Zeigt die verbleibenden Tage bis zur Frist für den Widerspruch gegen die automatische Verlängerung.</string>
+    <string name="widget_header">LEASEHAWK · FRIST-COUNTDOWN</string>
+    <string name="widget_empty_title">Noch kein Mietvertrag gescannt</string>
+    <string name="widget_empty_subtitle">Tippen, um Ihren Mietvertrag zu prüfen</string>
+    <string name="widget_days_left_opt_out">Noch %1$dd bis zum Widerspruch</string>
+    <string name="widget_rent_risk_line">Echte Miete %1$s/Mo. · Risiko %2$d/100</string>
+    <string name="widget_deadline_line">Frist: %1$s</string>
+
     <string name="shortcut_paste_short">Mietvertrag scannen</string>
     <string name="shortcut_paste_long">Mietvertrag scannen oder einfügen</string>
     <string name="shortcut_calc_short">Echte Miete</string>
-    <string name="shortcut_calc_long">Effektivmiet-Rechner öffnen</string>
-    <string name="nav_folio">Folio</string>
+    <string name="shortcut_calc_long">Effektivmiete-Rechner öffnen</string>
+
+    <string name="nav_folio">Foliant</string>
     <string name="nav_inspector">Prüfer</string>
     <string name="nav_pro_sync">Pro &amp; Sync</string>
-    <string name="hero_headline">Versteckte Mietfallen und echte Monatsmiete vor der Unterschrift erkennen.</string>
-    <string name="hero_body" formatted="false">Miet-PDF oder -Foto scannen oder Text einfügen. Kein Login-Zwang, keine Werbung, 100% offline.</string>
+
+    <string name="hero_overline" formatted="false">REDAKTIONELLES MIETBÜRO · 100 % OFFLINE</string>
+    <string name="hero_headline">Entdecken Sie versteckte Mietfallen und die echte Monatsmiete vor der Unterschrift.</string>
+    <string name="hero_body" formatted="false">Scannen Sie ein PDF oder Foto oder fügen Sie den Vertragstext ein. Kein Login, keine Werbung, 100 % offline.</string>
+    <string name="hero_body_detailed">Scannen Sie ein PDF oder Foto oder fügen Sie den Vertragstext ein. Keine Konto-Zwangssperre, keine Werbung — alle Finanzberechnungen und gesetzlichen Obergrenzen laufen direkt auf Ihrem Smartphone.</string>
+
     <string name="cta_new_audit">Scannen, PDF hochladen oder einfügen</string>
-    <string name="cta_sample_lease">Beispielvertrag laden</string>
-    <string name="cta_state_caps">Bundesstaatl. Kautionslimits</string>
+    <string name="cta_sample_lease">Beispiel-Mietvertrag laden</string>
+    <string name="cta_state_caps">Kaution-Obergrenzen (50 Staaten)</string>
+
     <string name="metric_effective_rent">Effektive Monatsmiete</string>
     <string name="metric_risk_index">Mietrisiko-Index</string>
-    <string name="metric_notice_deadline">Kündigungsfrist-Stichtag</string>
+    <string name="metric_notice_deadline">Frist für Verlängerungswiderspruch</string>
     <string name="metric_deposit_ratio">Kautionsverhältnis</string>
+
+    <string name="canvas_base_rent_label">Grundmiete</string>
+    <string name="canvas_effective_rent_overline">EFFEKTIVE MONATSMIETE</string>
+    <string name="canvas_rent_per_month">%1$s/Mo.</string>
+    <string name="canvas_base_plus_fees_pct">Grundmiete %1$s + %2$s Gebühren (+%3$s%%)</string>
+    <string name="risk_label_high">Hohes Klauselrisiko</string>
+    <string name="risk_label_caution">Vorsicht geboten</string>
+    <string name="risk_label_balanced">Ausgewogener Vertrag</string>
+    <string name="risk_gauge_cd">Mietrisiko-Index %1$d von 100, %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">Wird geprüft: %1$s</string>
+    <string name="canvas_toggle_fees_hint">Pflichtgebühren antippen, um sie in die echte Miete einzubeziehen/auszuschließen:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (einmalig)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/Mo.</string>
+
     <string name="filter_all">Alle</string>
     <string name="filter_critical">Kritisch</string>
     <string name="filter_warning">Warnung</string>
     <string name="filter_info">Info</string>
+
+    <string name="loading_clauses">Mietvertragsklauseln werden offline geprüft...</string>
+    <string name="error_open_lease_title">Mietdokument konnte nicht geöffnet werden</string>
+    <string name="action_try_again">Erneut versuchen</string>
+    <string name="search_clauses_placeholder">Klauseln, Gebühren oder Begriffe suchen...</string>
+    <string name="search_clauses_cd">Klauseln suchen</string>
+    <string name="empty_filtered_clauses">Keine Klauseln entsprechen dem Filter.</string>
+    <string name="action_new_audit">Neue Prüfung</string>
+    <string name="action_compare">Vergleichen</string>
+    <string name="action_state_rules_short">%1$s Regeln</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">FRIST FÜR VERLÄNGERUNGSWIDERSPRUCH</string>
+    <string name="deadline_days_left">%1$dd verbleibend (%2$s)</string>
+    <string name="deposit_ratio_overline">KAUTIONSVERHÄLTNIS</string>
+    <string name="deposit_ratio_value">%1$sx Miete</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">Lesezeichen gesetzt</string>
+    <string name="inspector_folio_header">FOLIANTEN-INSPEKTOR · %1$s</string>
+    <string name="cd_delete_folio">Mietfolianten löschen</string>
+    <string name="btn_run_gemini_ai">Gemini KI-Prüfung starten</string>
+    <string name="btn_ai_audit_pro_gate">KI-Prüfung (Pro)</string>
+    <string name="btn_csv_checklist">CSV-Checkliste</string>
+    <string name="btn_pdf_dossier">PDF-Dossier</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">Rein informative Mietprüfung — keine Rechtsberatung. Überprüfen Sie gesetzliche Obergrenzen und KI-Gegenvorschläge vor der Unterschrift mit einem qualifizierten Anwalt.</string>
+
+    <string name="dialog_delete_title">Mietfolianten löschen?</string>
+    <string name="dialog_delete_body">%1$s und alle Notizen von diesem Gerät entfernen?</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_cancel">Abbrechen</string>
+
+    <string name="clause_excerpt_overline">VERTRAGSAUSZUG</string>
+    <string name="clause_quoted_excerpt">„%1$s“</string>
+    <string name="clause_plain_meaning">Bedeutung in Klartext</string>
+    <string name="cd_remove_bookmark">Lesezeichen entfernen</string>
+    <string name="cd_bookmark_clause">Lesezeichen für Klausel setzen</string>
+    <string name="clause_statute_note">Gesetzlicher Hinweis: %1$s</string>
+    <string name="clause_redline_overline">EMPFOHLENER GEGENVORSCHLAG</string>
+    <string name="clause_margin_note_label">Ihre Notiz</string>
+    <string name="clause_margin_note_placeholder">z. B. Vermieter bitten, Parkgebühr zu streichen</string>
+    <string name="btn_save_margin_note">Notiz speichern</string>
+
+    <string name="ai_card_overline_live">GEMINI 2.5 FLASH MULTIMODALE PRÜFUNG</string>
+    <string name="ai_card_overline_fallback">PRO-KLAUSELPRÜFUNG &amp; VERHANDLUNGSBRIEF</string>
+    <string name="ai_card_email_title">Entwurf für Vermieter-Gegenvorschlag</string>
+
+    <string name="sheet_new_audit_title">Neue Mietfolianten-Prüfung</string>
+    <string name="btn_import_pdf_image">PDF / Bild importieren</string>
+    <string name="btn_scan_photo">Foto scannen</string>
+    <string name="btn_use_sample_lease">Beispiel-Mietvertrag verwenden</string>
+    <string name="default_property_name">Mein Mietfoliant</string>
+    <string name="btn_analyze_offline">Mietvertrag offline analysieren</string>
+    <string name="field_property_label">Immobilie / Einheit</string>
+    <string name="field_property_placeholder">Oakridge #4B</string>
+    <string name="field_state_label">Bundesstaat</string>
+    <string name="field_lease_text_label">Vertragstext oder Klauseln einfügen</string>
+    <string name="field_lease_text_placeholder">Grundmiete: $2.200/Mo., Kaution: $4.400, Parken $45/Mo....</string>
+
+    <string name="sheet_compare_title">Multi-Mietvertrag Vergliechsmatrix</string>
+    <string name="sheet_compare_empty">Scannen Sie mindestens einen Mietvertrag, um Effektivkosten zu vergleichen.</string>
+    <string name="compare_risk_label">Risiko %1$d/100</string>
+    <string name="compare_effective_line">Effektiv: %1$s/Mo. (Basis %2$s) · Kaution %3$sx</string>
+    <string name="btn_close">Schließen</string>
+
+    <string name="sheet_state_rules_title">Gesetzliche Kautions- &amp; Fristenregeln (50 Staaten)</string>
+    <string name="field_filter_state_placeholder">Bundesstaat filtern (z.B. CA, NY, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · Rückgabe: %3$dd</string>
+
     <string name="pro_upgrade_title">LeaseHawk Pro</string>
     <string name="pro_monthly_label">Pro Monatlich (4,99 $/Mo.)</string>
     <string name="pro_yearly_label">Pro Jährlich (29,99 $/Jahr)</string>
     <string name="pro_lifetime_label">Pro Auf Lebenszeit (49,99 $)</string>
-    <string name="restore_purchases">Google Play-Käufe wiederherstellen</string>
+    <string name="restore_purchases">Google Play Käufe wiederherstellen</string>
     <string name="privacy_policy_label">Datenschutzrichtlinie</string>
+    <string name="privacy_policy_org">Datenschutzrichtlinie · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · AKTIV</string>
+    <string name="pro_hero_overline_free">LEASEHAWK GRATIS · OFFLINE-STUFE</string>
+    <string name="pro_hero_title_active">Gemini 2.5 Flash KI-Prüfungen, PDF-Dossiers &amp; verschlüsselte Cloud-Synchronisierung freigeschaltet</string>
+    <string name="pro_hero_title_free">Upgrade für multimodale Gemini KI-Prüfungen &amp; PDF-Nachweisdossiers</string>
+    <string name="pro_hero_subcopy">Grundlegendes OCR-Scannen, Effektivmiete-Rechner, Kautionsgrenzen und CSV-Checklisten bleiben für immer kostenlos und offline.</string>
+
+    <string name="billing_plans_title">Google Play Abrechnungspläne</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">Aktiv</string>
+    <string name="billing_action_choose">Auswählen</string>
+    <string name="billing_pending_notice">Eine Google Play Zahlung wartet auf Bestätigung.</string>
+    <string name="qa_preview_title">QA / Test Pro-Vorschau Umschalter</string>
+    <string name="qa_preview_subtitle">Testet Pro KI-Prüfung &amp; PDF-Dossier offline, wenn Google Play Testkarten nicht verfügbar sind.</string>
+
+    <string name="cloud_sync_title">Optionales verschlüsseltes Cloud-Backup</string>
+    <string name="cloud_sync_default_tenant">Mieter</string>
+    <string name="cloud_sync_signed_in_as">Angemeldet als %1$s</string>
+    <string name="cloud_sync_sign_in_prompt">Nur mit Google anmelden, wenn Sie Multi-Device- oder Mitbewohner-Sync wünschen.</string>
+    <string name="cloud_sync_in_progress">Wird synchronisiert...</string>
+    <string name="cloud_sync_now">Folianten jetzt synchronisieren</string>
+    <string name="cloud_sync_sign_out">Abmelden</string>
+    <string name="cloud_sync_continue_google">Mit Google fortfahren (Optional)</string>
+
+    <string name="prefs_title">Redaktionelles Erscheinungsbild &amp; Standards</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="prefs_dynamic_color_title">Material You Dynamische Farbe</string>
+    <string name="prefs_dynamic_color_subtitle">Standardmäßig aus, um redaktionellen Tintenkontrast zu wahren</string>
+    <string name="prefs_default_jurisdiction">Standard-Gerichtsstand: %1$s (Zum Ändern tippen)</string>
 </resources>

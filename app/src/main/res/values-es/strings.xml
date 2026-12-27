@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">Folio de Contrato Editorial</string>
-    <string name="widget_name">Cuenta Regresiva de Renovación</string>
-    <string name="widget_description">Muestra los días restantes antes de su fecha límite de exclusión de renovación automática.</string>
-    <string name="shortcut_paste_short">Escanear Contrato</string>
-    <string name="shortcut_paste_long">Escanear o Pegar Contrato de Alquiler</string>
-    <string name="shortcut_calc_short">Alquiler Real</string>
-    <string name="shortcut_calc_long">Abrir Calculadora de Alquiler Efectivo</string>
+    <string name="app_subtitle">Folio de Arrendamiento Editorial</string>
+    <string name="app_subtitle_pro">Folio de Arrendamiento Editorial · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">GRATIS</string>
+
+    <string name="widget_name">Cuenta regresiva de renovación</string>
+    <string name="widget_description">Muestra los días restantes antes de la fecha límite para rechazar la renovación automática.</string>
+    <string name="widget_header">LEASEHAWK · CUENTA REGRESIVA DE AVISO</string>
+    <string name="widget_empty_title">Ningún contrato escaneado</string>
+    <string name="widget_empty_subtitle">Toca para auditar tu contrato de alquiler</string>
+    <string name="widget_days_left_opt_out">%1$dd restantes para rechazar</string>
+    <string name="widget_rent_risk_line">Alquiler real %1$s/mes · Riesgo %2$d/100</string>
+    <string name="widget_deadline_line">Fecha límite: %1$s</string>
+
+    <string name="shortcut_paste_short">Escanear</string>
+    <string name="shortcut_paste_long">Escanear o pegar contrato</string>
+    <string name="shortcut_calc_short">Alquiler real</string>
+    <string name="shortcut_calc_long">Abrir calculadora de alquiler efectivo</string>
+
     <string name="nav_folio">Folio</string>
     <string name="nav_inspector">Inspector</string>
     <string name="nav_pro_sync">Pro y Sincronización</string>
-    <string name="hero_headline">Detecte cláusulas ocultas y el alquiler mensual real antes de firmar.</string>
-    <string name="hero_body" formatted="false">Escanee un PDF o foto de alquiler, o pegue el texto del contrato. Sin inicio de sesión obligatorio, sin anuncios, 100% sin conexión.</string>
-    <string name="cta_new_audit">Escanear, Subir PDF o Pegar Contrato</string>
-    <string name="cta_sample_lease">Cargar Contrato de Ejemplo</string>
-    <string name="cta_state_caps">Límites de Depósito Estatales</string>
-    <string name="metric_effective_rent">Alquiler Mensual Efectivo</string>
-    <string name="metric_risk_index">Índice de Riesgo del Contrato</string>
-    <string name="metric_notice_deadline">Fecha Límite de Aviso</string>
-    <string name="metric_deposit_ratio">Proporción de Depósito</string>
+
+    <string name="hero_overline" formatted="false">ESCRITORIO EDITORIAL · 100% SIN CONEXIÓN</string>
+    <string name="hero_headline">Detecta cláusulas abusivas y alquiler real antes de firmar.</string>
+    <string name="hero_body" formatted="false">Escanea un PDF o foto, o pega el texto. Sin registros, sin anuncios, 100% sin conexión.</string>
+    <string name="hero_body_detailed">Escanea un PDF o foto, o pega el texto. Sin cuentas ni anuncios; todo el cálculo financiero y los límites legales estatales operan directamente en tu teléfono.</string>
+
+    <string name="cta_new_audit">Escanear, subir PDF o pegar</string>
+    <string name="cta_sample_lease">Cargar contrato de prueba</string>
+    <string name="cta_state_caps">Límites de depósitos estatales</string>
+
+    <string name="metric_effective_rent">Alquiler mensual efectivo</string>
+    <string name="metric_risk_index">Índice de riesgo del contrato</string>
+    <string name="metric_notice_deadline">Límite para rechazar renovación</string>
+    <string name="metric_deposit_ratio">Proporción de depósito</string>
+
+    <string name="canvas_base_rent_label">Alquiler base</string>
+    <string name="canvas_effective_rent_overline">ALQUILER MENSUAL EFECTIVO</string>
+    <string name="canvas_rent_per_month">%1$s/mes</string>
+    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s cargos (+%3$s%%)</string>
+    <string name="risk_label_high">Alto riesgo de cláusulas</string>
+    <string name="risk_label_caution">Precaución aconsejada</string>
+    <string name="risk_label_balanced">Contrato equilibrado</string>
+    <string name="risk_gauge_cd">Índice de riesgo del contrato %1$d de 100, %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">Inspeccionando: %1$s</string>
+    <string name="canvas_toggle_fees_hint">Toca cargos obligatorios para incluir o excluir del alquiler real:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (1 vez)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/mes</string>
+
     <string name="filter_all">Todos</string>
     <string name="filter_critical">Crítico</string>
     <string name="filter_warning">Advertencia</string>
     <string name="filter_info">Información</string>
+
+    <string name="loading_clauses">Auditando cláusulas sin conexión...</string>
+    <string name="error_open_lease_title">No se pudo abrir el documento</string>
+    <string name="action_try_again">Reintentar</string>
+    <string name="search_clauses_placeholder">Buscar cláusulas, cargos o términos...</string>
+    <string name="search_clauses_cd">Buscar cláusulas</string>
+    <string name="empty_filtered_clauses">Ninguna cláusula coincide con el filtro.</string>
+    <string name="action_new_audit">Nueva auditoría</string>
+    <string name="action_compare">Comparar</string>
+    <string name="action_state_rules_short">Reglas de %1$s</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">LÍMITE DE RENUNCIA DE RENOVACIÓN</string>
+    <string name="deadline_days_left">%1$dd restantes (%2$s)</string>
+    <string name="deposit_ratio_overline">PROPORCIÓN DE DEPÓSITO</string>
+    <string name="deposit_ratio_value">%1$sx alquiler</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">Marcado</string>
+    <string name="inspector_folio_header">INSPECTOR DE FOLIO · %1$s</string>
+    <string name="cd_delete_folio">Eliminar folio de contrato</string>
+    <string name="btn_run_gemini_ai">Ejecutar auditoría de IA Gemini</string>
+    <string name="btn_ai_audit_pro_gate">Auditoría IA (Pro)</string>
+    <string name="btn_csv_checklist">Lista de verificación CSV</string>
+    <string name="btn_pdf_dossier">Dosier PDF</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">Auditoría informativa de arrendamiento solamente — no constituye asesoramiento legal. Verifique los límites legales y las objeciones de IA con un abogado calificado antes de firmar.</string>
+
+    <string name="dialog_delete_title">¿Eliminar folio de contrato?</string>
+    <string name="dialog_delete_body">¿Eliminar %1$s y sus notas al margen de este dispositivo?</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_cancel">Cancelar</string>
+
+    <string name="clause_excerpt_overline">EXTRACTO DEL CONTRATO</string>
+    <string name="clause_quoted_excerpt">“%1$s”</string>
+    <string name="clause_plain_meaning">Significado en lenguaje claro</string>
+    <string name="cd_remove_bookmark">Quitar marcador</string>
+    <string name="cd_bookmark_clause">Marcar cláusula</string>
+    <string name="clause_statute_note">Nota legal: %1$s</string>
+    <string name="clause_redline_overline">CONTRAOFERTA SUGERIDA</string>
+    <string name="clause_margin_note_label">Tu nota al margen</string>
+    <string name="clause_margin_note_placeholder">ej., Pedir al agente eliminar cargo de valet</string>
+    <string name="btn_save_margin_note">Guardar nota al margen</string>
+
+    <string name="ai_card_overline_live">AUDITORÍA MULTIMODAL GEMINI 2.5 FLASH</string>
+    <string name="ai_card_overline_fallback">AUDITORÍA PRO Y BREVE DE NEGOCIACIÓN</string>
+    <string name="ai_card_email_title">Borrador de correo de contraoferta al propietario</string>
+
+    <string name="sheet_new_audit_title">Nueva auditoría de folio</string>
+    <string name="btn_import_pdf_image">Importar PDF / Imagen</string>
+    <string name="btn_scan_photo">Escanear foto</string>
+    <string name="btn_use_sample_lease">Usar contrato de prueba</string>
+    <string name="default_property_name">Mi folio de alquiler</string>
+    <string name="btn_analyze_offline">Analizar contrato sin conexión</string>
+    <string name="field_property_label">Propiedad / Unidad</string>
+    <string name="field_property_placeholder">Oakridge #4B</string>
+    <string name="field_state_label">Estado</string>
+    <string name="field_lease_text_label">Pegar texto o cláusulas</string>
+    <string name="field_lease_text_placeholder">Alquiler base: $2,200/mes, Depósito: $4,400, Valet $45/mes...</string>
+
+    <string name="sheet_compare_title">Matriz de comparación de contratos</string>
+    <string name="sheet_compare_empty">Escanea al menos un contrato para comparar costos mensuales efectivos.</string>
+    <string name="compare_risk_label">Riesgo %1$d/100</string>
+    <string name="compare_effective_line">Efectivo: %1$s/mes (Base %2$s) · Depósito %3$sx</string>
+    <string name="btn_close">Cerrar</string>
+
+    <string name="sheet_state_rules_title">Reglas estatales de depósito y plazos (50 estados)</string>
+    <string name="field_filter_state_placeholder">Filtrar estado (ej. CA, NY, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · Devolución: %3$dd</string>
+
     <string name="pro_upgrade_title">LeaseHawk Pro</string>
     <string name="pro_monthly_label">Pro Mensual ($4.99/mes)</string>
     <string name="pro_yearly_label">Pro Anual ($29.99/año)</string>
     <string name="pro_lifetime_label">Pro Vitalicio ($49.99)</string>
-    <string name="restore_purchases">Restaurar Compras de Google Play</string>
+    <string name="restore_purchases">Restaurar compras de Google Play</string>
     <string name="privacy_policy_label">Política de Privacidad</string>
+    <string name="privacy_policy_org">Política de Privacidad · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · ACTIVO</string>
+    <string name="pro_hero_overline_free">LEASEHAWK GRATIS · NIVEL SIN CONEXIÓN</string>
+    <string name="pro_hero_title_active">Auditorías de IA Gemini 2.5 Flash, dosieres PDF y sincronización en la nube encriptada desbloqueados</string>
+    <string name="pro_hero_title_free">Actualiza para revisiones multimodales de IA Gemini y dosieres PDF de evidencia</string>
+    <string name="pro_hero_subcopy">El escaneo OCR básico, la calculadora de alquiler efectivo, los límites de depósito y las listas de verificación CSV siguen siendo gratuitos para siempre.</string>
+
+    <string name="billing_plans_title">Planes de facturación de Google Play</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">Activo</string>
+    <string name="billing_action_choose">Elegir</string>
+    <string name="billing_pending_notice">Un pago de Google Play está pendiente de confirmación.</string>
+    <string name="qa_preview_title">Selector de prueba Pro para control de calidad</string>
+    <string name="qa_preview_subtitle">Permite probar la auditoría Pro y el dosier PDF sin conexión cuando las tarjetas de prueba no están disponibles.</string>
+
+    <string name="cloud_sync_title">Copia de seguridad en la nube opcional y encriptada</string>
+    <string name="cloud_sync_default_tenant">Inquilino</string>
+    <string name="cloud_sync_signed_in_as">Conectado como %1$s</string>
+    <string name="cloud_sync_sign_in_prompt">Inicia sesión con Google solo si deseas sincronización multidispositivo o con compañeros.</string>
+    <string name="cloud_sync_in_progress">Sincronizando...</string>
+    <string name="cloud_sync_now">Sincronizar folios ahora</string>
+    <string name="cloud_sync_sign_out">Cerrar sesión</string>
+    <string name="cloud_sync_continue_google">Continuar con Google (Opcional)</string>
+
+    <string name="prefs_title">Apariencia y valores predeterminados</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="prefs_dynamic_color_title">Color dinámico Material You</string>
+    <string name="prefs_dynamic_color_subtitle">Desactivado por defecto para mantener el contraste editorial</string>
+    <string name="prefs_default_jurisdiction">Jurisdicción predeterminada: %1$s (Toca para cambiar)</string>
 </resources>

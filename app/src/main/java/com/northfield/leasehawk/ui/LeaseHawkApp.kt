@@ -30,10 +30,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.northfield.leasehawk.R
 import com.northfield.leasehawk.domain.AppTier
 import com.northfield.leasehawk.ui.screens.CompareLeasesSheet
 import com.northfield.leasehawk.ui.screens.LeaseWorkspaceScreen
@@ -107,9 +109,9 @@ private fun LeaseHawkTopBar(appTier: AppTier) {
     TopAppBar(
         title = {
             Column {
-                Text(text = "LeaseHawk", style = MaterialTheme.typography.headlineSmall)
+                Text(text = stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    text = if (isPro) "Editorial Lease Folio · PRO" else "Editorial Lease Folio",
+                    text = stringResource(if (isPro) R.string.app_subtitle_pro else R.string.app_subtitle),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -126,7 +128,7 @@ private fun LeaseHawkTopBar(appTier: AppTier) {
                 modifier = Modifier.padding(end = 12.dp),
             ) {
                 Text(
-                    text = if (isPro) "PRO" else "FREE",
+                    text = stringResource(if (isPro) R.string.tier_badge_pro else R.string.tier_badge_free),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (isPro) {
                         MaterialTheme.colorScheme.onPrimaryContainer
@@ -146,26 +148,29 @@ private fun LeaseHawkBottomNav(
     destination: WorkspaceDestination,
     onSelectDestination: (WorkspaceDestination) -> Unit,
 ) {
+    val folioLabel = stringResource(R.string.nav_folio)
+    val inspectorLabel = stringResource(R.string.nav_inspector)
+    val proSyncLabel = stringResource(R.string.nav_pro_sync)
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         NavigationBarItem(
             selected = destination == WorkspaceDestination.FOLIO,
             onClick = { onSelectDestination(WorkspaceDestination.FOLIO) },
-            icon = { Icon(Icons.Default.AccountBalance, contentDescription = "Folio") },
-            label = { Text("Folio") },
+            icon = { Icon(Icons.Default.AccountBalance, contentDescription = folioLabel) },
+            label = { Text(folioLabel) },
             modifier = Modifier.testTag("nav_folio"),
         )
         NavigationBarItem(
             selected = destination == WorkspaceDestination.INSPECTOR,
             onClick = { onSelectDestination(WorkspaceDestination.INSPECTOR) },
-            icon = { Icon(Icons.Default.Gavel, contentDescription = "Inspector") },
-            label = { Text("Inspector") },
+            icon = { Icon(Icons.Default.Gavel, contentDescription = inspectorLabel) },
+            label = { Text(inspectorLabel) },
             modifier = Modifier.testTag("nav_inspector"),
         )
         NavigationBarItem(
             selected = destination == WorkspaceDestination.PRO_SYNC,
             onClick = { onSelectDestination(WorkspaceDestination.PRO_SYNC) },
-            icon = { Icon(Icons.Default.WorkspacePremium, contentDescription = "Pro & Sync") },
-            label = { Text("Pro & Sync") },
+            icon = { Icon(Icons.Default.WorkspacePremium, contentDescription = proSyncLabel) },
+            label = { Text(proSyncLabel) },
             modifier = Modifier.testTag("nav_pro_sync"),
         )
     }
