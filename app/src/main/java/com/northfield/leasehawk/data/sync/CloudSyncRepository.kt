@@ -161,9 +161,8 @@ class FirebaseCloudSyncRepository(
         }
     }
 
-    override suspend fun syncBundlesToCloud(
-        bundles: List<LeaseAnalysisBundle>,
-    ): Result<Int> = withContext(Dispatchers.IO) {
+    override suspend fun syncBundlesToCloud(bundles: List<LeaseAnalysisBundle>): Result<Int> {
+        return withContext(Dispatchers.IO) {
             if (!isFirebaseReady()) {
                 return@withContext Result.failure(
                     IllegalStateException("Cloud backend unprovisioned in this build."),
@@ -242,4 +241,5 @@ class FirebaseCloudSyncRepository(
                 }
             }
         }
+    }
 }
