@@ -2,7 +2,10 @@ package com.northfield.leasehawk.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -15,6 +18,7 @@ import com.northfield.leasehawk.state.FakeEntitlementRepository
 import com.northfield.leasehawk.state.FakeLeaseRepository
 import com.northfield.leasehawk.state.FakePreferencesRepository
 import com.northfield.leasehawk.ui.state.LeaseHawkViewModel
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -54,7 +58,9 @@ class LeaseHawkUiTest {
         // Empty state renders primary CTA and sample button without login wall
         composeRule.onNodeWithTag("btn_new_scan").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_load_sample_oakridge").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("canvas_risk_true_cost").fetchSemanticsNodes().isNotEmpty()
+        }
 
         // Canvas metrics appear immediately after loading sample
         composeRule.onNodeWithTag("canvas_risk_true_cost").assertIsDisplayed()
@@ -72,8 +78,11 @@ class LeaseHawkUiTest {
         // Save margin note in inspector
         composeRule.onNodeWithTag("input_margin_note").performScrollTo().performTextInput("Request CA deposit cap")
         composeRule.onNodeWithTag("btn_save_margin_note").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithText("Margin note saved to folio.").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("Margin note saved to folio.").assertIsDisplayed()
+        assertEquals("Request CA deposit cap", vm.uiState.value.selectedClause?.userMarginNote)
     }
 
     @Test
@@ -89,15 +98,25 @@ class LeaseHawkUiTest {
         }
 
         composeRule.onNodeWithTag("btn_load_sample_oakridge").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("canvas_risk_true_cost").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("nav_pro_sync").performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodes(hasText("LEASEHAWK PRO · ACTIVE")).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("nav_inspector").performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("btn_run_ai_audit").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("btn_run_ai_audit").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("card_ai_audit_result").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("card_ai_audit_result").performScrollTo().assertIsDisplayed()
     }
 }
