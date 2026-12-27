@@ -215,19 +215,24 @@ class RoomLeaseRepository(private val dao: LeaseDao) : LeaseRepository {
         dao.deleteLeaseById(leaseId)
     }
 
-    override suspend fun toggleFeeIncluded(leaseId: String, feeId: String, included: Boolean) =
-        withContext(Dispatchers.IO) {
-            dao.setFeeIncluded(leaseId, feeId, included)
-        }
+    override suspend fun toggleFeeIncluded(
+        leaseId: String,
+        feeId: String,
+        included: Boolean,
+    ) = withContext(Dispatchers.IO) {
+        dao.setFeeIncluded(leaseId, feeId, included)
+    }
 
     override suspend fun updateMarginNote(clauseId: String, note: String) = withContext(Dispatchers.IO) {
         dao.updateClauseNote(clauseId, note.take(1000))
     }
 
-    override suspend fun toggleClauseBookmark(clauseId: String, bookmarked: Boolean) =
-        withContext(Dispatchers.IO) {
-            dao.setClauseBookmarked(clauseId, bookmarked)
-        }
+    override suspend fun toggleClauseBookmark(
+        clauseId: String,
+        bookmarked: Boolean,
+    ) = withContext(Dispatchers.IO) {
+        dao.setClauseBookmarked(clauseId, bookmarked)
+    }
 
     override suspend fun saveAiAudit(leaseId: String, aiJson: String) = withContext(Dispatchers.IO) {
         dao.saveAiAuditJson(leaseId, aiJson, System.currentTimeMillis())

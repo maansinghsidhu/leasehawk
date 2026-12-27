@@ -53,7 +53,7 @@ class FirebaseCloudSyncRepository(
 
     private fun getTenantAuth(): FirebaseAuth {
         return FirebaseAuth.getInstance().apply {
-            tenantId = BuildConfig.FIREBASE_TENANT_ID
+            setTenantId(BuildConfig.FIREBASE_TENANT_ID)
         }
     }
 
@@ -161,8 +161,9 @@ class FirebaseCloudSyncRepository(
         }
     }
 
-    override suspend fun syncBundlesToCloud(bundles: List<LeaseAnalysisBundle>): Result<Int> =
-        withContext(Dispatchers.IO) {
+    override suspend fun syncBundlesToCloud(
+        bundles: List<LeaseAnalysisBundle>,
+    ): Result<Int> = withContext(Dispatchers.IO) {
             if (!isFirebaseReady()) {
                 return@withContext Result.failure(
                     IllegalStateException("Cloud backend unprovisioned in this build."),
