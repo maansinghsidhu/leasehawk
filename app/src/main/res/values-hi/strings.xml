@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">संपादकीय लीज फोलियो</string>
+    <string name="widget_name">लीज नवीनीकरण काउंटडाउन</string>
+    <string name="widget_description">स्वचालित नवीनीकरण ऑप्ट-आउट समय सीमा से पहले शेष दिन दिखाता है।</string>
+    <string name="shortcut_paste_short">लीज स्कैन करें</string>
+    <string name="shortcut_paste_long">रेंटल लीज स्कैन करें या पेस्ट करें</string>
+    <string name="shortcut_calc_short">वास्तविक किराया</string>
+    <string name="shortcut_calc_long">प्रभावी किराया कैलकुलेटर खोलें</string>
+    <string name="nav_folio">फोलियो</string>
+    <string name="nav_inspector">निरीक्षक</string>
+    <string name="nav_pro_sync">प्रो और सिंक</string>
+    <string name="hero_headline">हस्ताक्षर करने से पहले छिपे हुए लीज जाल और सच्चे मासिक किराए का पता लगाएं।</string>
+    <string name="hero_body" formatted="false">रेंटल पीडीएफ या फोटो स्कैन करें, या लीज टेक्स्ट पेस्ट करें। कोई लॉगिन दीवार नहीं, कोई विज्ञापन नहीं, 100% ऑफ़लाइन।</string>
+    <string name="cta_new_audit">स्कैन करें, पीडीएफ अपलोड करें या पेस्ट करें</string>
+    <string name="cta_sample_lease">नमूना लीज लोड करें</string>
+    <string name="cta_state_caps">50-राज्य जमा कैप चेकर</string>
+    <string name="metric_effective_rent">प्रभावी मासिक किराया</string>
+    <string name="metric_risk_index">लीज जोखिम सूचकांक</string>
+    <string name="metric_notice_deadline">नवीनीकरण सूचना समय सीमा</string>
+    <string name="metric_deposit_ratio">जमा अनुपात</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_critical">गंभीर</string>
+    <string name="filter_warning">चेतावनी</string>
+    <string name="filter_info">जानकारी</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">प्रो मासिक ($4.99/माह)</string>
+    <string name="pro_yearly_label">प्रो वार्षिक ($29.99/वर्ष)</string>
+    <string name="pro_lifetime_label">प्रो लाइफटाइम ($49.99)</string>
+    <string name="restore_purchases">Google Play खरीदारी पुनर्स्थापित करें</string>
+    <string name="privacy_policy_label">गोपनीयता नीति</string>
+</resources>

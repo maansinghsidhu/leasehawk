@@ -1,0 +1,9 @@
+LeaseHawk adalah folio audit kontrak sewa profesional yang dirancang untuk penyewa yang menuntut transparansi mutlak sebelum menandatangani perjanjian.
+
+Fitur Utama:
+• 100% Offline OCR & Pemindaian PDF: Analisis kontrak sewa dengan aman di perangkat Anda tanpa wajib login.
+• Kalkulator Sewa Bulanan Efektif: Amortisasi deposit jaminan dan biaya hewan peliharaan ke dalam biaya hunian Anda.
+• Pengukur Risiko Interaktif: Visualisasikan paparan keuangan Anda dengan umpan balik haptik.
+• Pemeriksa Batas Deposit 50 Negara Bagian: Verifikasi kepatuhan deposit jaminan secara instan.
+• Widget Hitung Mundur Glance: Lacak hari tersisa sebelum batas waktu perpanjangan di layar utama.
+• LeaseHawk Pro & Sinkronisasi Cloud: Buka audit klausul AI Gemini Flash dan laporan PDF.

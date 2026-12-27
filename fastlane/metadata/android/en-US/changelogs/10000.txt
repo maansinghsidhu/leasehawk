@@ -1,0 +1,1 @@
+v1.0.0 initial release: Editorial lease clause audit, offline PDF/OCR scanner, effective monthly rent calculator, risk margin gauge, 50-state deposit caps, and Glance renewal widget.

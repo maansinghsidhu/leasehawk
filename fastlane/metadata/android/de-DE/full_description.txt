@@ -1,0 +1,9 @@
+LeaseHawk ist ein professionelles Mietvertrags-Prüffolio für Mieter, die vor der Unterschrift absolute Klarheit fordern. Vermeiden Sie versteckte Nebenkostenfallen und automatische Verlängerungsklauseln.
+
+Hauptmerkmale:
+• 100% Offline-OCR & PDF-Scan: Analysieren Sie Mietverträge sicher auf Ihrem Gerät ohne Login-Zwang.
+• Effektivmiet-Rechner: Amortisieren Sie Kautionen, Haustiergebühren und Nebenkosten in Ihre echte Monatsmiete.
+• Interaktive Risikobarometer: Visualisieren Sie Ihre finanzielle Belastung mit haptischem Feedback.
+• Kautionslimit-Prüfer: Überprüfen Sie sofort die Einhaltung gesetzlicher Kautionsgrenzen.
+• Jetpack Glance Countdown-Widget: Behalten Sie die Frist für den Verlängerungsausschluss im Blick.
+• LeaseHawk Pro & Cloud-Sync: Schalten Sie KI-gestützte Klauselprüfungen und PDF-Dossiers frei.

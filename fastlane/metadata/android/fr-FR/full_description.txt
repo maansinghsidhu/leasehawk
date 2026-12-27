@@ -1,0 +1,9 @@
+LeaseHawk est un folio professionnel d’audit de baux de location conçu pour les locataires exigeant une clarté absolue avant signature. Évitez les frais cachés et les clauses de renouvellement.
+
+Fonctionnalités Clés:
+• OCR & PDF 100% Hors Ligne: Analysez vos baux en toute sécurité sur votre appareil sans connexion obligatoire.
+• Calculateur de Loyer Effectif: Amortissez les dépôts de garantie et frais annexes dans votre coût réel.
+• Jauge de Risque Interactive: Visualisez votre exposition financière avec retour haptique.
+• Vérificateur de Plafonds de Dépôt: Vérifiez instantanément la conformité légale de votre dépôt de garantie.
+• Widget Glance de Compte à Rebours: Suivez les jours restants avant l’échéance de non-renouvellement.
+• LeaseHawk Pro & Synchro: Débloquez l’audit IA Gemini Flash et les dossiers PDF personnalisés.

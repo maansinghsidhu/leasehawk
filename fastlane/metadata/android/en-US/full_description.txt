@@ -1,0 +1,9 @@
+LeaseHawk is a professional editorial lease auditing folio designed for tenants, renters, and property analysts who demand absolute clarity before signing a rental agreement. Never get caught by surprise utility fees, inflated move-in costs, or automatic renewal trap clauses.
+
+Key Features:
+• 100% Offline On-Device OCR & PDF Scan: Extract and analyze rental leases securely on your device with zero data collection and zero login wall.
+• Effective Monthly Rent Calculator: Automatically amortize security deposits, mandatory trash valets, pet rents, and amenity fees into your true monthly occupancy cost.
+• Interactive Risk Margin Gauge & True-Cost Stack Bar: Scrub through every clause and penalty fee to visualize your financial exposure with haptic feedback.
+• 50-State Deposit Cap Checker: Instantly verify whether your requested security deposit complies with state statutory limits.
+• Jetpack Glance Renewal Countdown Widget: Keep track of exact days remaining before your lease auto-renewal opt-out deadline directly on your home screen.
+• LeaseHawk Pro & Cloud Sync: Unlock Gemini 2.5 Flash AI-powered redline clause suggestions, branded PDF audit dossiers, and optional encrypted multi-device backup via Google Credential Manager and Firebase.

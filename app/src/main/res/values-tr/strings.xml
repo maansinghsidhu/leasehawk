@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">Editoryal Kira Folyosu</string>
+    <string name="widget_name">Kira Yenileme Geri Sayımı</string>
+    <string name="widget_description">Otomatik yenileme iptal süresi sonuna kalan günleri gösterir.</string>
+    <string name="shortcut_paste_short">Kira Tara</string>
+    <string name="shortcut_paste_long">Kira Sözleşmesini Tara veya Yapıştır</string>
+    <string name="shortcut_calc_short">Gerçek Kira</string>
+    <string name="shortcut_calc_long">Etkili Kira Hesaplayıcısını Aç</string>
+    <string name="nav_folio">Folyosu</string>
+    <string name="nav_inspector">İnceleyici</string>
+    <string name="nav_pro_sync">Pro ve Senkronizasyon</string>
+    <string name="hero_headline">İmzalamadan önce gizli kira tuzaklarını ve gerçek aylık kirayı tespit edin.</string>
+    <string name="hero_body" formatted="false">Kira PDF si veya fotoğrafını tarayın ya da metin yapıştırın. Zorunlu giriş yok, reklamsız, %100 çevrimdışı.</string>
+    <string name="cta_new_audit">Tara, PDF Yükle veya Kira Yapıştır</string>
+    <string name="cta_sample_lease">Örnek Kira Sözleşmesi Yükle</string>
+    <string name="cta_state_caps">50 Eyalet Depozito Sınırları</string>
+    <string name="metric_effective_rent">Etkili Aylık Kira</string>
+    <string name="metric_risk_index">Kira Risk Endeksi</string>
+    <string name="metric_notice_deadline">Bildirim Son Tarihi</string>
+    <string name="metric_deposit_ratio">Depozito Oranı</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_critical">Kritik</string>
+    <string name="filter_warning">Uyarı</string>
+    <string name="filter_info">Bilgi</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro Aylık ($4.99/ay)</string>
+    <string name="pro_yearly_label">Pro Yıllık ($29.99/yıl)</string>
+    <string name="pro_lifetime_label">Pro Ömür Boyu ($49.99)</string>
+    <string name="restore_purchases">Google Play Satın Alımlarını Geri Yükle</string>
+    <string name="privacy_policy_label">Gizlilik Politikası</string>
+</resources>

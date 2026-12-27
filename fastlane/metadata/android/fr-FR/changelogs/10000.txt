@@ -1,0 +1,1 @@
+Version initiale v1.0.0: Audit de baux, scanner hors ligne, calcul de loyer effectif et widget Glance.

@@ -1,0 +1,9 @@
+LeaseHawk es un folio de auditoría de contratos de alquiler profesional diseñado para inquilinos que exigen claridad antes de firmar. Evite tarifas sorpresa o cláusulas de renovación automática.
+
+Características Principales:
+• Escáner PDF y OCR 100% Sin Conexión: Analice contratos de forma segura en su dispositivo sin muros de inicio de sesión.
+• Calculadora de Alquiler Mensual Efectivo: Amortice depósitos, tarifas de valet de basura y cuotas de mascotas en su costo real de ocupación.
+• Medidor de Riesgo Interactivo: Visualice su exposición financiera con retroalimentación háptica.
+• Verificador de Límites de Depósito Estatales: Compruebe al instante si su depósito cumple con los límites legales.
+• Widget de Cuenta Regresiva Glance: Monitoree los días restantes para la fecha límite de exclusión de renovación.
+• LeaseHawk Pro y Sincronización: Desbloquee auditorías impulsadas por Gemini Flash AI y expedientes PDF en marca.

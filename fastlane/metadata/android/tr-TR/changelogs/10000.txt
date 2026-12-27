@@ -1,0 +1,1 @@
+v1.0.0 ilk sürüm: Kira sözleşmesi denetimi, çevrimdışı tarayıcı, etkili kira hesaplayıcı ve Glance widgetı.

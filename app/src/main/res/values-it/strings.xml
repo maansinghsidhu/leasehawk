@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">Folio di Contratto Editoriale</string>
+    <string name="widget_name">Conto alla Rovescia Rinnovo</string>
+    <string name="widget_description">Mostra i giorni rimanenti prima della scadenza per il rinnovo automatico.</string>
+    <string name="shortcut_paste_short">Scansiona Contratto</string>
+    <string name="shortcut_paste_long">Scansiona o Incolla Contratto di Affitto</string>
+    <string name="shortcut_calc_short">Affitto Reale</string>
+    <string name="shortcut_calc_long">Apri Calcolatore Affitto Effettivo</string>
+    <string name="nav_folio">Folio</string>
+    <string name="nav_inspector">Ispettore</string>
+    <string name="nav_pro_sync">Pro e Sincronizzazione</string>
+    <string name="hero_headline">Individua clausole nascoste e vero affitto mensile prima di firmare.</string>
+    <string name="hero_body" formatted="false">Scansiona un PDF o foto, o incolla il testo. Nessun login obbligatorio, zero pubblicità, 100% offline.</string>
+    <string name="cta_new_audit">Scansiona, Carica PDF o Incolla</string>
+    <string name="cta_sample_lease">Carica Contratto di Esempio</string>
+    <string name="cta_state_caps">Limiti di Deposito Statali</string>
+    <string name="metric_effective_rent">Affitto Mensile Effettivo</string>
+    <string name="metric_risk_index">Indice di Rischio Contratto</string>
+    <string name="metric_notice_deadline">Scadenza Termine Preavviso</string>
+    <string name="metric_deposit_ratio">Rapporto di Deposito</string>
+    <string name="filter_all">Tutti</string>
+    <string name="filter_critical">Critico</string>
+    <string name="filter_warning">Avviso</string>
+    <string name="filter_info">Info</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro Mensile ($4.99/mese)</string>
+    <string name="pro_yearly_label">Pro Annuale ($29.99/anno)</string>
+    <string name="pro_lifetime_label">Pro A Vita ($49.99)</string>
+    <string name="restore_purchases">Ripristina Acquisti Google Play</string>
+    <string name="privacy_policy_label">Informativa sulla Privacy</string>
+</resources>

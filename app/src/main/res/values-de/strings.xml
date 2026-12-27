@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeaseHawk</string>
+    <string name="app_subtitle">Editoriales Mietvertrags-Folio</string>
+    <string name="widget_name">Mietverlängerungs-Countdown</string>
+    <string name="widget_description">Zeigt die verbleibenden Tage bis zur Frist für den automatischen Verlängerungsausschluss an.</string>
+    <string name="shortcut_paste_short">Mietvertrag scannen</string>
+    <string name="shortcut_paste_long">Mietvertrag scannen oder einfügen</string>
+    <string name="shortcut_calc_short">Echte Miete</string>
+    <string name="shortcut_calc_long">Effektivmiet-Rechner öffnen</string>
+    <string name="nav_folio">Folio</string>
+    <string name="nav_inspector">Prüfer</string>
+    <string name="nav_pro_sync">Pro &amp; Sync</string>
+    <string name="hero_headline">Versteckte Mietfallen und echte Monatsmiete vor der Unterschrift erkennen.</string>
+    <string name="hero_body" formatted="false">Miet-PDF oder -Foto scannen oder Text einfügen. Kein Login-Zwang, keine Werbung, 100% offline.</string>
+    <string name="cta_new_audit">Scannen, PDF hochladen oder einfügen</string>
+    <string name="cta_sample_lease">Beispielvertrag laden</string>
+    <string name="cta_state_caps">Bundesstaatl. Kautionslimits</string>
+    <string name="metric_effective_rent">Effektive Monatsmiete</string>
+    <string name="metric_risk_index">Mietrisiko-Index</string>
+    <string name="metric_notice_deadline">Kündigungsfrist-Stichtag</string>
+    <string name="metric_deposit_ratio">Kautionsverhältnis</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_critical">Kritisch</string>
+    <string name="filter_warning">Warnung</string>
+    <string name="filter_info">Info</string>
+    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+    <string name="pro_monthly_label">Pro Monatlich (4,99 $/Mo.)</string>
+    <string name="pro_yearly_label">Pro Jährlich (29,99 $/Jahr)</string>
+    <string name="pro_lifetime_label">Pro Auf Lebenszeit (49,99 $)</string>
+    <string name="restore_purchases">Google Play-Käufe wiederherstellen</string>
+    <string name="privacy_policy_label">Datenschutzrichtlinie</string>
+</resources>

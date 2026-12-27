@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="paste_lease"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_paste_short"
+        android:shortcutLongLabel="@string/shortcut_paste_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.leasehawk"
+            android:targetClass="com.northfield.leasehawk.MainActivity">
+            <extra
+                android:name="shortcut_action"
+                android:value="paste_text" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sample_calculator"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_calc_short"
+        android:shortcutLongLabel="@string/shortcut_calc_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.leasehawk"
+            android:targetClass="com.northfield.leasehawk.MainActivity">
+            <extra
+                android:name="shortcut_action"
+                android:value="sample_calculator" />
+        </intent>
+    </shortcut>
+</shortcuts>
