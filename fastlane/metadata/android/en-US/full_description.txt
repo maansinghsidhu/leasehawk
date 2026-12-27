@@ -7,3 +7,5 @@ Key Features:
 • 50-State Deposit Cap Checker: Instantly verify whether your requested security deposit complies with state statutory limits.
 • Jetpack Glance Renewal Countdown Widget: Keep track of exact days remaining before your lease auto-renewal opt-out deadline directly on your home screen.
 • LeaseHawk Pro & Cloud Sync: Unlock Gemini 2.5 Flash AI-powered redline clause suggestions, branded PDF audit dossiers, and optional encrypted multi-device backup via Google Credential Manager and Firebase.
+
+Disclaimer: LeaseHawk provides informational lease cost calculations and clause summaries only and does not constitute legal advice. Always verify statutory rules and AI-generated drafts with a qualified attorney.

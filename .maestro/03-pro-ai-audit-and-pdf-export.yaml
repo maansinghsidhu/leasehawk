@@ -1,0 +1,41 @@
+appId: com.northfield.leasehawk
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "btn_load_sample_oakridge"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_risk_true_cost"
+    timeout: 10000
+- tapOn:
+    id: "nav_pro_sync"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_pro_preview"
+- tapOn:
+    id: "nav_inspector"
+- extendedWaitUntil:
+    visible: "Run Gemini AI Audit"
+    timeout: 8000
+- tapOn:
+    id: "btn_run_ai_audit"
+- extendedWaitUntil:
+    visible:
+      id: "card_ai_audit_result"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: "card_ai_audit_result"
+    direction: DOWN
+- takeScreenshot: "maestro-artifacts/03-pro-ai-audit"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_pdf"
+    direction: UP
+- tapOn:
+    id: "btn_export_pdf"
+- pressKey: back

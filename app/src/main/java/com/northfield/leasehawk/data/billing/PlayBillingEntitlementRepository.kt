@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.leasehawk.BuildConfig
 import com.northfield.leasehawk.data.prefs.PreferencesRepository
 import com.northfield.leasehawk.domain.AppTier
 import kotlinx.coroutines.CoroutineScope
@@ -112,13 +113,14 @@ class PlayBillingEntitlementRepository(
     override val proPreviewEnabled: Flow<Boolean> = combine(
         preferencesRepository.observePreferences(),
         _billingState,
-    ) { prefs, _ -> prefs.proPreviewEnabled }
+    ) { prefs, _ -> BuildConfig.DEBUG && prefs.proPreviewEnabled }
 
     override val currentTier: Flow<AppTier> = combine(
         _billingState,
         preferencesRepository.observePreferences(),
     ) { billing, prefs ->
-        if (billing.hasLivePlayPurchase || prefs.proPreviewEnabled) AppTier.PRO else AppTier.FREE
+        val debugPreview = BuildConfig.DEBUG && prefs.proPreviewEnabled
+        if (billing.hasLivePlayPurchase || debugPreview) AppTier.PRO else AppTier.FREE
     }
 
     private val billingClient: BillingClient = BillingClient.newBuilder(context.applicationContext)
@@ -316,7 +318,8 @@ class PlayBillingEntitlementRepository(
                 .setProductType(BillingClient.ProductType.SUBS)
                 .build(),
         ) { subsResult, subsPurchases ->
-            if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
+            val subsOk = subsResult.responseCode == BillingClient.BillingResponseCode.OK
+            if (subsOk) {
                 collected += subsPurchases
             }
             billingClient.queryPurchasesAsync(
@@ -324,10 +327,13 @@ class PlayBillingEntitlementRepository(
                     .setProductType(BillingClient.ProductType.INAPP)
                     .build(),
             ) { inAppResult, inAppPurchases ->
-                if (inAppResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val inAppOk = inAppResult.responseCode == BillingClient.BillingResponseCode.OK
+                if (inAppOk) {
                     collected += inAppPurchases
                 }
-                handlePurchaseList(collected)
+                if (subsOk && inAppOk) {
+                    handlePurchaseList(collected)
+                }
             }
         }
     }

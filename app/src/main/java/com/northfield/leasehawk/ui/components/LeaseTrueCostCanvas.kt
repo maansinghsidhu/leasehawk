@@ -19,8 +19,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -168,15 +171,17 @@ private fun RiskMarginArcGauge(
 ) {
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val inkColor = MaterialTheme.colorScheme.onSurface
-    Box(
-        modifier = Modifier
-            .size(width = 118.dp, height = 82.dp)
-            .semantics {
-                contentDescription = "Lease Risk Index $riskIndex out of 100, $riskLabel"
-            },
-        contentAlignment = Alignment.BottomCenter,
+    Column(
+        modifier = Modifier.widthIn(min = 112.dp, max = 148.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Canvas(modifier = Modifier.size(width = 118.dp, height = 74.dp)) {
+        Canvas(
+            modifier = Modifier
+                .size(width = 112.dp, height = 64.dp)
+                .semantics {
+                    contentDescription = "Lease Risk Index $riskIndex out of 100, $riskLabel"
+                },
+        ) {
             val strokeW = 10.dp.toPx()
             val arcSize = Size(size.width - strokeW, size.width - strokeW)
             val topLeft = Offset(strokeW / 2f, strokeW / 2f)
@@ -210,27 +215,25 @@ private fun RiskMarginArcGauge(
             drawLine(color = inkColor, start = center, end = tip, strokeWidth = 2.5.dp.toPx(), cap = StrokeCap.Round)
             drawCircle(color = inkColor, radius = 4.dp.toPx(), center = center)
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = "$riskIndex/100",
-                style = MaterialTheme.typography.titleSmall.merge(TabularNumericStyle),
-                fontWeight = FontWeight.Bold,
-                color = riskColor,
-                modifier = Modifier.testTag("metric_risk_index"),
-            )
-            Text(
-                text = riskLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        Text(
+            text = "$riskIndex/100",
+            style = MaterialTheme.typography.titleSmall.merge(TabularNumericStyle),
+            fontWeight = FontWeight.Bold,
+            color = riskColor,
+            modifier = Modifier.testTag("metric_risk_index"),
+        )
+        Text(
+            text = riskLabel,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 @Composable
 private fun InteractiveCostStackBar(segments: List<CostSegment>) {
     val haptic = LocalHapticFeedback.current
-    var scrubbedIndex by remember(segments) { mutableIntStateOf(0) }
+    var scrubbedIndex by rememberSaveable(segments.size) { mutableIntStateOf(0) }
     val activeSegment = segments.getOrNull(scrubbedIndex.coerceIn(0, (segments.size - 1).coerceAtLeast(0)))
     val totalSegmentCents = segments.sumOf { it.amountCents }.coerceAtLeast(1L)
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -241,10 +244,10 @@ private fun InteractiveCostStackBar(segments: List<CostSegment>) {
         MaterialTheme.colorScheme.tertiary,
     )
 
-    Canvas(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(28.dp)
+            .heightIn(min = 48.dp)
             .pointerInput(segments) {
                 detectTapGestures { offset ->
                     val ratio = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
@@ -265,25 +268,32 @@ private fun InteractiveCostStackBar(segments: List<CostSegment>) {
                     }
                 }
             },
+        contentAlignment = Alignment.Center,
     ) {
-        val barHeight = size.height
-        drawRoundRect(
-            color = trackColor,
-            cornerRadius = CornerRadius(8.dp.toPx(), 8.dp.toPx()),
-            size = size,
-        )
-        var currentX = 0f
-        segments.forEachIndexed { index, seg ->
-            val segWidth = (seg.amountCents.toFloat() / totalSegmentCents.toFloat()) * size.width
-            val color = if (index == 0) palette[0] else palette[((index - 1) % 3) + 1]
-            val inset = if (index == scrubbedIndex) 0f else 2.dp.toPx()
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(28.dp),
+        ) {
+            val barHeight = size.height
             drawRoundRect(
-                color = color,
-                topLeft = Offset(currentX, inset),
-                size = Size((segWidth - 2.dp.toPx()).coerceAtLeast(6f), barHeight - inset * 2),
-                cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
+                color = trackColor,
+                cornerRadius = CornerRadius(8.dp.toPx(), 8.dp.toPx()),
+                size = size,
             )
-            currentX += segWidth
+            var currentX = 0f
+            segments.forEachIndexed { index, seg ->
+                val segWidth = (seg.amountCents.toFloat() / totalSegmentCents.toFloat()) * size.width
+                val color = if (index == 0) palette[0] else palette[((index - 1) % 3) + 1]
+                val inset = if (index == scrubbedIndex) 0f else 2.dp.toPx()
+                drawRoundRect(
+                    color = color,
+                    topLeft = Offset(currentX, inset),
+                    size = Size((segWidth - 2.dp.toPx()).coerceAtLeast(6f), barHeight - inset * 2),
+                    cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
+                )
+                currentX += segWidth
+            }
         }
     }
 

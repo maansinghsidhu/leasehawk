@@ -1,0 +1,40 @@
+appId: com.northfield.leasehawk
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "btn_load_sample_oakridge"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_risk_true_cost"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "filter_critical"
+    direction: DOWN
+- tapOn:
+    id: "filter_critical"
+- scrollUntilVisible:
+    element:
+      id: "clause_row_0"
+    direction: DOWN
+- tapOn:
+    id: "clause_row_0"
+- extendedWaitUntil:
+    visible:
+      id: "input_margin_note"
+    timeout: 8000
+- tapOn:
+    id: "input_margin_note"
+- inputText: "Cap CA deposit at 1x rent"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_margin_note"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_margin_note"
+- extendedWaitUntil:
+    visible: "Margin note saved to folio."
+    timeout: 6000
+- takeScreenshot: "maestro-artifacts/02-clause-inspector-note"

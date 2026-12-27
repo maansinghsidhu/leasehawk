@@ -105,6 +105,8 @@ object LeaseImportSanitizer {
                 appendLine("   Margin Note: ${clause.userMarginNote}")
             }
         }
+        appendLine()
+        appendLine("Note: Informational lease audit only — not legal advice. Verify with a qualified attorney.")
     }
 
     fun encodeBackupJson(payload: LeaseBackupPayload): String {

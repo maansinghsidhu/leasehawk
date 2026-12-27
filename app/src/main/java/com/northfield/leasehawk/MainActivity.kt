@@ -54,6 +54,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState != null) {
+            pendingCaptureStateCode = savedInstanceState.getString(KEY_CAPTURE_STATE, "CA")
+            pendingPickStateCode = savedInstanceState.getString(KEY_PICK_STATE, "CA")
+        }
 
         val container = (application as LeaseHawkApplication).container
         viewModel = ViewModelProvider(
@@ -124,6 +128,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_CAPTURE_STATE, pendingCaptureStateCode)
+        outState.putString(KEY_PICK_STATE, pendingPickStateCode)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -166,5 +176,10 @@ class MainActivity : ComponentActivity() {
         } else {
             intent.getParcelableExtra(key)
         }
+    }
+
+    private companion object {
+        const val KEY_CAPTURE_STATE = "pending_capture_state"
+        const val KEY_PICK_STATE = "pending_pick_state"
     }
 }

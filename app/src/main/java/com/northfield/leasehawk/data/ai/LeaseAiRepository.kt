@@ -15,6 +15,7 @@ import com.northfield.leasehawk.domain.LeaseAnalysisBundle
 import com.northfield.leasehawk.domain.LeaseImportSanitizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 
 interface LeaseAiRepository {
@@ -97,17 +98,19 @@ class FirebaseLeaseAiRepository(private val context: Context) : LeaseAiRepositor
                 appendLine(bundle.document.rawText.take(18_000))
             }
 
-            val response = model.generateContent(
-                content {
-                    pageImagesJpeg.take(3).forEach { jpeg ->
-                        val bitmap = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size)
-                        if (bitmap != null) {
-                            image(bitmap)
+            val response = withTimeout(8_000L) {
+                model.generateContent(
+                    content {
+                        pageImagesJpeg.take(3).forEach { jpeg ->
+                            val bitmap = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size)
+                            if (bitmap != null) {
+                                image(bitmap)
+                            }
                         }
-                    }
-                    text(promptText)
-                },
-            )
+                        text(promptText)
+                    },
+                )
+            }
 
             val rawJson = response.text?.trim().orEmpty()
             require(rawJson.isNotEmpty()) { "Empty AI response" }
