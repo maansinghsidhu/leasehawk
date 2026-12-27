@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">기본 임대료</string>
     <string name="canvas_effective_rent_overline">실질 월 임대료</string>
     <string name="canvas_rent_per_month">%1$s/월</string>
-    <string name="canvas_base_plus_fees_pct">기본 %1$s + 수수료 %2$s (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">기본 %1$s + 수수료 %2$s (+%3$s%%)</string>
     <string name="risk_label_high">높은 독소 위험</string>
     <string name="risk_label_caution">주의 권장</string>
     <string name="risk_label_balanced">균형 잡힌 임대차</string>

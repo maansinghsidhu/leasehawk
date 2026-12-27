@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">基础租金</string>
     <string name="canvas_effective_rent_overline">实际有效月租金</string>
     <string name="canvas_rent_per_month">%1$s/月</string>
-    <string name="canvas_base_plus_fees_pct">基础 %1$s + 费用 %2$s (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">基础 %1$s + 费用 %2$s (+%3$s%%)</string>
     <string name="risk_label_high">高陷阱风险</string>
     <string name="risk_label_caution">建议谨慎</string>
     <string name="risk_label_balanced">平衡的租约</string>

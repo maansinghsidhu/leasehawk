@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">Alquiler base</string>
     <string name="canvas_effective_rent_overline">ALQUILER MENSUAL EFECTIVO</string>
     <string name="canvas_rent_per_month">%1$s/mes</string>
-    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s cargos (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s cargos (+%3$s%%)</string>
     <string name="risk_label_high">Alto riesgo de cláusulas</string>
     <string name="risk_label_caution">Precaución aconsejada</string>
     <string name="risk_label_balanced">Contrato equilibrado</string>

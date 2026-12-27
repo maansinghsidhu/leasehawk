@@ -152,7 +152,7 @@ private fun EffectiveRentAndGaugeHeader(summary: LeaseFinancialSummary) {
                     R.string.canvas_base_plus_fees_pct,
                     LeaseImportSanitizer.formatDollars(summary.baseRentCents),
                     LeaseImportSanitizer.formatDollars(summary.hiddenFeeMonthlyDeltaCents),
-                    summary.hiddenFeePremiumPct,
+                    summary.hiddenFeePremiumPct.toString(),
                 ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,

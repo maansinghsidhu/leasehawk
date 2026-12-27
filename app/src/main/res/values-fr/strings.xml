@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">Loyer de base</string>
     <string name="canvas_effective_rent_overline">LOYER MENSUEL EFFECTIF</string>
     <string name="canvas_rent_per_month">%1$s/mois</string>
-    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s frais (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s frais (+%3$s%%)</string>
     <string name="risk_label_high">Risque de clauses élevé</string>
     <string name="risk_label_caution">Prudence conseillée</string>
     <string name="risk_label_balanced">Bail équilibré</string>

@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">Base Rent</string>
     <string name="canvas_effective_rent_overline">EFFECTIVE MONTHLY RENT</string>
     <string name="canvas_rent_per_month">%1$s/mo</string>
-    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s fees (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s fees (+%3$s%%)</string>
     <string name="risk_label_high">High Trap Risk</string>
     <string name="risk_label_caution">Caution Advised</string>
     <string name="risk_label_balanced">Balanced Lease</string>

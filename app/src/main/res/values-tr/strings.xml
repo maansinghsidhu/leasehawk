@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">Baz Kira</string>
     <string name="canvas_effective_rent_overline">EFEKTİF AYLIK KİRA</string>
     <string name="canvas_rent_per_month">%1$s/ay</string>
-    <string name="canvas_base_plus_fees_pct">Baz %1$s + %2$s ücret (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">Baz %1$s + %2$s ücret (+%3$s%%)</string>
     <string name="risk_label_high">Yüksek Tuzak Riski</string>
     <string name="risk_label_caution">Dikkat Önerilir</string>
     <string name="risk_label_balanced">Dengeli Kira</string>

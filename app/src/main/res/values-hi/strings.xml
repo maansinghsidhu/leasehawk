@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">मूल किराया</string>
     <string name="canvas_effective_rent_overline">प्रभावी मासिक किराया</string>
     <string name="canvas_rent_per_month">%1$s/माह</string>
-    <string name="canvas_base_plus_fees_pct">मूल %1$s + %2$s शुल्क (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">मूल %1$s + %2$s शुल्क (+%3$s%%)</string>
     <string name="risk_label_high">उच्च जोखिम</string>
     <string name="risk_label_caution">सावधानी की सलाह</string>
     <string name="risk_label_balanced">संतुलित पट्टा</string>

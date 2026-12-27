@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">الإيجار الأساسي</string>
     <string name="canvas_effective_rent_overline">الإيجار الشهري الفعلي</string>
     <string name="canvas_rent_per_month">%1$s/شهرياً</string>
-    <string name="canvas_base_plus_fees_pct">الأساسي %1$s + رسوم %2$s (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">الأساسي %1$s + رسوم %2$s (+%3$s%%)</string>
     <string name="risk_label_high">مخاطر فخ عالية</string>
     <string name="risk_label_caution">يُصح بالحيطة</string>
     <string name="risk_label_balanced">عقد متوازن</string>

@@ -41,7 +41,7 @@
     <string name="canvas_base_rent_label">Sewa Dasar</string>
     <string name="canvas_effective_rent_overline">SEWA BULANAN EFEKTIF</string>
     <string name="canvas_rent_per_month">%1$s/bln</string>
-    <string name="canvas_base_plus_fees_pct">Dasar %1$s + biaya %2$s (+%3$d%%)</string>
+    <string name="canvas_base_plus_fees_pct">Dasar %1$s + biaya %2$s (+%3$s%%)</string>
     <string name="risk_label_high">Risiko Jebakan Tinggi</string>
     <string name="risk_label_caution">Perlu Perhatian</string>
     <string name="risk_label_balanced">Sewa Seimbang</string>
