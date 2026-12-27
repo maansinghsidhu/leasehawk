@@ -172,14 +172,16 @@ private fun RiskMarginArcGauge(
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val inkColor = MaterialTheme.colorScheme.onSurface
     Column(
-        modifier = Modifier
-            .widthIn(min = 112.dp, max = 148.dp)
-            .semantics(mergeDescendants = true) {
-                contentDescription = "Lease Risk Index $riskIndex out of 100, $riskLabel"
-            },
+        modifier = Modifier.widthIn(min = 112.dp, max = 148.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Canvas(modifier = Modifier.size(width = 112.dp, height = 64.dp)) {
+        Canvas(
+            modifier = Modifier
+                .size(width = 112.dp, height = 64.dp)
+                .semantics {
+                    contentDescription = "Lease Risk Index $riskIndex out of 100, $riskLabel"
+                },
+        ) {
             val strokeW = 10.dp.toPx()
             val arcSize = Size(size.width - strokeW, size.width - strokeW)
             val topLeft = Offset(strokeW / 2f, strokeW / 2f)
