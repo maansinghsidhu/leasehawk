@@ -25,10 +25,6 @@ object LeaseAnalyzerEngine {
         """(?i)(?:early\s+termination|break\s+lease|liquidated\s+damages)""" +
             """[^.\n]{0,90}?(\d+(?:\.\d+)?)\s*months?\s*(?:of\s+)?rent""",
     )
-    private val lateFeeFlatRegex = Regex(
-        """(?i)late\s+fee[^.\n]{0,80}?\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)""",
-    )
-    private val lateFeePctRegex = Regex("""(?i)late\s+fee[^.\n]{0,60}?(\d{1,2})\s*%""")
 
     private val feeDefinitions = listOf(
         FeePattern(
@@ -129,7 +125,7 @@ object LeaseAnalyzerEngine {
             updatedAtEpochMs = nowEpochMs,
         )
 
-        val clauses = extractClauses(document, fees, normalizedState)
+        val clauses = LeaseClauseDetector.detectAll(document, fees, normalizedState)
         val summary = computeFinancialSummary(document, fees, clauses, normalizedState, leaseStartDate)
         return LeaseAnalysisBundle(
             document = document,
@@ -236,12 +232,11 @@ object LeaseAnalyzerEngine {
     }
 
     private fun extractFees(rawText: String): List<MandatoryFeeItem> {
-        val found = mutableListOf<MandatoryFeeItem>()
-        for (pattern in feeDefinitions) {
-            val match = pattern.regex.find(rawText) ?: continue
-            val cents = parseDollarToCents(match.groupValues[1]) ?: continue
-            if (cents > 0L) {
-                found += MandatoryFeeItem(
+        return feeDefinitions.mapNotNull { pattern ->
+            val match = pattern.regex.find(rawText)
+            val cents = match?.let { parseDollarToCents(it.groupValues[1]) }
+            if (match != null && cents != null && cents > 0L) {
+                MandatoryFeeItem(
                     id = pattern.id,
                     name = pattern.label,
                     monthlyAmountCents = cents,
@@ -249,12 +244,75 @@ object LeaseAnalyzerEngine {
                     isIncludedInEffectiveRent = true,
                     sourceExcerpt = match.value.trim(),
                 )
+            } else {
+                null
             }
         }
-        return found
     }
 
-    private fun extractClauses(
+    internal fun extractCents(regex: Regex, text: String): Long? {
+        val raw = regex.find(text)?.groupValues?.getOrNull(1) ?: return null
+        return parseDollarToCents(raw)
+    }
+
+    private fun parseDollarToCents(raw: String): Long? {
+        val normalized = raw.replace(",", "").trim()
+        val value = normalized.toDoubleOrNull() ?: return null
+        return (value * 100.0).roundToLong()
+    }
+
+    fun sampleLeases(): List<SampleLeaseTemplate> = listOf(
+        SampleLeaseTemplate(
+            propertyName = "Oakridge Commons #4B",
+            stateCode = "CA",
+            rawText = """
+                RESIDENTIAL LEASE AGREEMENT - OAKRIDGE COMMONS #4B
+                Base Rent: $2,450.00 per month for a 12-month lease term.
+                Security Deposit: $4,900.00 due prior to move-in.
+                Mandatory Fees: Valet trash $45.00/mo, Amenity fee $65.00/mo, Pest control $18.00/mo,
+                Assigned parking $125.00/mo, Move-in administrative fee $350.00 non-refundable.
+                Notice & Renewal: This agreement shall automatically renew for an additional 12-month term
+                unless Tenant delivers 60 days prior written notice of non-renewal.
+                Early Termination: Liquidated damages of 2 months rent required to break lease early.
+                Repairs: Tenant accepts premises as-is and pays first $150 of plumbing and HVAC repairs.
+                Entry: Landlord may enter at any time without prior notice for inspection or marketing.
+                Late Fee: A $150.00 late fee applies on the 2nd of the month plus 10% compounding penalty.
+            """.trimIndent(),
+        ),
+        SampleLeaseTemplate(
+            propertyName = "Harborview Lofts #1208",
+            stateCode = "NY",
+            rawText = """
+                HARBORVIEW LOFTS LEASE CONTRACT
+                Monthly Rent: $3,200.00 for a 12-month term.
+                Security Deposit: $3,200.00 held in segregated New York bank account.
+                Mandatory Fees: Technology package $55.00/mo, Pet rent $50.00/mo, Move-in fee $250.00.
+                Notice: Tenant must provide 45 days prior written notice before lease expiration.
+                Disputes: Tenant waives trial by jury and agrees to binding arbitration.
+            """.trimIndent(),
+        ),
+        SampleLeaseTemplate(
+            propertyName = "Cedar Creek Duplex",
+            stateCode = "TX",
+            rawText = """
+                CEDAR CREEK RESIDENTIAL LEASE
+                Base Rent: $1,850.00 per month for a 12-month lease.
+                Security Deposit: $1,850.00 refundable within 30 days.
+                Mandatory Fees: Utility admin fee $12.00/mo.
+                Notice: 30 days prior written notice required before move-out.
+                Repairs: Landlord maintains roof and HVAC; 24-hour advance notice required for entry.
+            """.trimIndent(),
+        ),
+    )
+}
+
+private object LeaseClauseDetector {
+    private val lateFeeFlatRegex = Regex(
+        """(?i)late\s+fee[^.\n]{0,80}?\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)""",
+    )
+    private val lateFeePctRegex = Regex("""(?i)late\s+fee[^.\n]{0,60}?(\d{1,2})\s*%""")
+
+    fun detectAll(
         doc: LeaseDocument,
         fees: List<MandatoryFeeItem>,
         stateRule: StateLeaseRule,
@@ -426,7 +484,7 @@ object LeaseAnalyzerEngine {
     }
 
     private fun detectLateFeeClause(doc: LeaseDocument): LeaseClause? {
-        val flatLateCents = extractCents(lateFeeFlatRegex, doc.rawText)
+        val flatLateCents = LeaseAnalyzerEngine.extractCents(lateFeeFlatRegex, doc.rawText)
         val pctLate = lateFeePctRegex.find(doc.rawText)?.groupValues?.getOrNull(1)?.toIntOrNull()
         val hasHighFlat = flatLateCents != null && flatLateCents >= 10_000L
         val hasHighPct = pctLate != null && pctLate >= 8
@@ -471,61 +529,6 @@ object LeaseAnalyzerEngine {
             ?.trim()
             ?.take(220)
     }
-
-    private fun extractCents(regex: Regex, text: String): Long? {
-        val raw = regex.find(text)?.groupValues?.getOrNull(1) ?: return null
-        return parseDollarToCents(raw)
-    }
-
-    private fun parseDollarToCents(raw: String): Long? {
-        val normalized = raw.replace(",", "").trim()
-        val value = normalized.toDoubleOrNull() ?: return null
-        return (value * 100.0).roundToLong()
-    }
-
-    fun sampleLeases(): List<SampleLeaseTemplate> = listOf(
-        SampleLeaseTemplate(
-            propertyName = "Oakridge Commons #4B",
-            stateCode = "CA",
-            rawText = """
-                RESIDENTIAL LEASE AGREEMENT - OAKRIDGE COMMONS #4B
-                Base Rent: $2,450.00 per month for a 12-month lease term.
-                Security Deposit: $4,900.00 due prior to move-in.
-                Mandatory Fees: Valet trash $45.00/mo, Amenity fee $65.00/mo, Pest control $18.00/mo,
-                Assigned parking $125.00/mo, Move-in administrative fee $350.00 non-refundable.
-                Notice & Renewal: This agreement shall automatically renew for an additional 12-month term
-                unless Tenant delivers 60 days prior written notice of non-renewal.
-                Early Termination: Liquidated damages of 2 months rent required to break lease early.
-                Repairs: Tenant accepts premises as-is and pays first $150 of plumbing and HVAC repairs.
-                Entry: Landlord may enter at any time without prior notice for inspection or marketing.
-                Late Fee: A $150.00 late fee applies on the 2nd of the month plus 10% compounding penalty.
-            """.trimIndent(),
-        ),
-        SampleLeaseTemplate(
-            propertyName = "Harborview Lofts #1208",
-            stateCode = "NY",
-            rawText = """
-                HARBORVIEW LOFTS LEASE CONTRACT
-                Monthly Rent: $3,200.00 for a 12-month term.
-                Security Deposit: $3,200.00 held in segregated New York bank account.
-                Mandatory Fees: Technology package $55.00/mo, Pet rent $50.00/mo, Move-in fee $250.00.
-                Notice: Tenant must provide 45 days prior written notice before lease expiration.
-                Disputes: Tenant waives trial by jury and agrees to binding arbitration.
-            """.trimIndent(),
-        ),
-        SampleLeaseTemplate(
-            propertyName = "Cedar Creek Duplex",
-            stateCode = "TX",
-            rawText = """
-                CEDAR CREEK RESIDENTIAL LEASE
-                Base Rent: $1,850.00 per month for a 12-month lease.
-                Security Deposit: $1,850.00 refundable within 30 days.
-                Mandatory Fees: Utility admin fee $12.00/mo.
-                Notice: 30 days prior written notice required before move-out.
-                Repairs: Landlord maintains roof and HVAC; 24-hour advance notice required for entry.
-            """.trimIndent(),
-        ),
-    )
 }
 
 data class SampleLeaseTemplate(

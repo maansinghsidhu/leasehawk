@@ -370,7 +370,7 @@ private fun RedFlagRailPane(
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
-        modifier = modifier,
+        modifier = modifier.testTag("rail_list"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
