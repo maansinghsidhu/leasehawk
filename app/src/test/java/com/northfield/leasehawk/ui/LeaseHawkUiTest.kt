@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import com.northfield.leasehawk.domain.AppTier
 import com.northfield.leasehawk.state.FakeAiRepository
 import com.northfield.leasehawk.state.FakeCloudSyncRepository
 import com.northfield.leasehawk.state.FakeEntitlementRepository
@@ -23,8 +24,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp")
 class LeaseHawkUiTest {
 
     @get:Rule
@@ -61,6 +64,7 @@ class LeaseHawkUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("canvas_risk_true_cost").fetchSemanticsNodes().isNotEmpty()
         }
+        vm.dismissSnackbar()
 
         // Canvas metrics appear immediately after loading sample
         composeRule.onNodeWithTag("canvas_risk_true_cost").assertIsDisplayed()
@@ -79,7 +83,8 @@ class LeaseHawkUiTest {
         composeRule.onNodeWithTag("input_margin_note").performScrollTo().performTextInput("Request CA deposit cap")
         composeRule.onNodeWithTag("btn_save_margin_note").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithText("Margin note saved to folio.").fetchSemanticsNodes().isNotEmpty()
+            vm.uiState.value.selectedClause?.userMarginNote == "Request CA deposit cap" &&
+                composeRule.onAllNodesWithText("Margin note saved to folio.").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Margin note saved to folio.").assertIsDisplayed()
         assertEquals("Request CA deposit cap", vm.uiState.value.selectedClause?.userMarginNote)
@@ -101,13 +106,16 @@ class LeaseHawkUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("canvas_risk_true_cost").fetchSemanticsNodes().isNotEmpty()
         }
+        vm.dismissSnackbar()
+
         composeRule.onNodeWithTag("nav_pro_sync").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodes(hasText("LEASEHAWK PRO · ACTIVE")).fetchSemanticsNodes().isNotEmpty()
+            vm.uiState.value.appTier == AppTier.PRO &&
+                composeRule.onAllNodes(hasText("LEASEHAWK PRO · ACTIVE")).fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("nav_inspector").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {

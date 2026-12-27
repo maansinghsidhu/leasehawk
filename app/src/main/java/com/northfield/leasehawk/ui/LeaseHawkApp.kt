@@ -59,6 +59,7 @@ fun LeaseHawkApp(
     LaunchedEffect(state.snackbarMessage) {
         val msg = state.snackbarMessage
         if (!msg.isNullOrBlank()) {
+            snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(msg)
             viewModel.dismissSnackbar()
         }
