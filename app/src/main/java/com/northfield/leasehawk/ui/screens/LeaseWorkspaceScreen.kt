@@ -1074,8 +1074,9 @@ fun CompareLeasesSheet(
                             Spacer(modifier = Modifier.height(4.dp))
                             val eff = LeaseImportSanitizer.formatDollars(bundle.summary.effectiveMonthlyCostCents)
                             val base = LeaseImportSanitizer.formatDollars(bundle.summary.baseRentCents)
+                            val ratio = bundle.summary.depositToRentRatio
                             Text(
-                                text = "Effective: $eff/mo (Base $base) · Deposit ${bundle.summary.depositToRentRatio}x",
+                                text = "Effective: $eff/mo (Base $base) · Deposit ${ratio}x",
                                 style = MaterialTheme.typography.bodySmall.merge(TabularNumericStyle),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
