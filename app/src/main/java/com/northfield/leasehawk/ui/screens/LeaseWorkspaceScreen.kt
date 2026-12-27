@@ -690,79 +690,15 @@ private fun ClauseInspectorPane(
         modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        ) {
-            Column(modifier = Modifier.padding(14.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(
-                                R.string.inspector_folio_header,
-                                bundle.stateRule.stateName.uppercase(),
-                            ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(text = bundle.document.propertyName, style = MaterialTheme.typography.titleLarge)
-                    }
-                    IconButton(onClick = { confirmDelete = true }) {
-                        Icon(
-                            imageVector = Icons.Default.DeleteOutline,
-                            contentDescription = stringResource(R.string.cd_delete_folio),
-                            tint = MaterialTheme.colorScheme.error,
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(
-                        onClick = onRunAiAudit,
-                        enabled = !isAiRunning,
-                        modifier = Modifier.testTag("btn_run_ai_audit"),
-                    ) {
-                        Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            stringResource(
-                                if (appTier == AppTier.PRO) {
-                                    R.string.btn_run_gemini_ai
-                                } else {
-                                    R.string.btn_ai_audit_pro_gate
-                                },
-                            ),
-                        )
-                    }
-                    OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("btn_export_csv")) {
-                        Icon(Icons.Default.TableView, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_csv_checklist))
-                    }
-                    OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("btn_export_pdf")) {
-                        Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            stringResource(
-                                if (appTier == AppTier.PRO) R.string.btn_pdf_dossier else R.string.btn_pdf_pro_gate,
-                            ),
-                        )
-                    }
-                }
-                if (isAiRunning) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                }
-            }
-        }
+        InspectorActionCard(
+            bundle = bundle,
+            isAiRunning = isAiRunning,
+            appTier = appTier,
+            onRunAiAudit = onRunAiAudit,
+            onExportCsv = onExportCsv,
+            onExportPdf = onExportPdf,
+            onRequestDelete = { confirmDelete = true },
+        )
 
         if (aiAudit != null) {
             AiAuditResultCard(aiAudit = aiAudit)
@@ -780,6 +716,92 @@ private fun ClauseInspectorPane(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun InspectorActionCard(
+    bundle: LeaseAnalysisBundle,
+    isAiRunning: Boolean,
+    appTier: AppTier,
+    onRunAiAudit: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+    onRequestDelete: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(
+                            R.string.inspector_folio_header,
+                            bundle.stateRule.stateName.uppercase(),
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(text = bundle.document.propertyName, style = MaterialTheme.typography.titleLarge)
+                }
+                IconButton(onClick = onRequestDelete) {
+                    Icon(
+                        imageVector = Icons.Default.DeleteOutline,
+                        contentDescription = stringResource(R.string.cd_delete_folio),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = onRunAiAudit,
+                    enabled = !isAiRunning,
+                    modifier = Modifier.testTag("btn_run_ai_audit"),
+                ) {
+                    Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        stringResource(
+                            if (appTier == AppTier.PRO) {
+                                R.string.btn_run_gemini_ai
+                            } else {
+                                R.string.btn_ai_audit_pro_gate
+                            },
+                        ),
+                    )
+                }
+                OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("btn_export_csv")) {
+                    Icon(Icons.Default.TableView, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.btn_csv_checklist))
+                }
+                OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("btn_export_pdf")) {
+                    Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        stringResource(
+                            if (appTier == AppTier.PRO) R.string.btn_pdf_dossier else R.string.btn_pdf_pro_gate,
+                        ),
+                    )
+                }
+            }
+            if (isAiRunning) {
+                Spacer(modifier = Modifier.height(10.dp))
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            }
+        }
     }
 }
 
