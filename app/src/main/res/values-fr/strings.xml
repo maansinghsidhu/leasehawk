@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">Folio de Bail Éditorial</string>
-    <string name="widget_name">Compte à Rebours de Renouvellement</string>
-    <string name="widget_description">Affiche les jours restants avant la date limite de non-renouvellement automatique.</string>
-    <string name="shortcut_paste_short">Scanner le Bail</string>
-    <string name="shortcut_paste_long">Scanner ou Coller le Bail de Location</string>
-    <string name="shortcut_calc_short">Loyer Réel</string>
-    <string name="shortcut_calc_long">Ouvrir la Calculatrice de Loyer Effectif</string>
-    <string name="nav_folio">Folio</string>
+    <string name="app_subtitle">Foliot de bail éditorial</string>
+    <string name="app_subtitle_pro">Foliot de bail éditorial · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">GRATUIT</string>
+
+    <string name="widget_name">Compte à rebours du bail</string>
+    <string name="widget_description">Affiche les jours restants avant la date limite de refus de reconduction tacite.</string>
+    <string name="widget_header">LEASEHAWK · COMPTE À REBOURS DU PRÉAVIS</string>
+    <string name="widget_empty_title">Aucun bail numérisé</string>
+    <string name="widget_empty_subtitle">Appuyez pour auditer votre contrat de location</string>
+    <string name="widget_days_left_opt_out">%1$dd restants pour refuser</string>
+    <string name="widget_rent_risk_line">Loyer réel %1$s/mois · Risque %2$d/100</string>
+    <string name="widget_deadline_line">Date limite : %1$s</string>
+
+    <string name="shortcut_paste_short">Numériser</string>
+    <string name="shortcut_paste_long">Numériser ou coller un bail</string>
+    <string name="shortcut_calc_short">Loyer réel</string>
+    <string name="shortcut_calc_long">Ouvrir le calculateur de loyer effectif</string>
+
+    <string name="nav_folio">Foliot</string>
     <string name="nav_inspector">Inspecteur</string>
-    <string name="nav_pro_sync">Pro et Synchro</string>
-    <string name="hero_headline">Repérez les pièges cachés et le vrai loyer mensuel avant de signer.</string>
-    <string name="hero_body" formatted="false">Scannez un PDF ou une photo de bail, ou collez le texte. Sans connexion obligatoire, sans publicité, 100% hors ligne.</string>
-    <string name="cta_new_audit">Scanner, Importer un PDF ou Coller</string>
-    <string name="cta_sample_lease">Charger un Exemple de Bail</string>
-    <string name="cta_state_caps">Plafonds de Dépôt par État</string>
-    <string name="metric_effective_rent">Loyer Mensuel Effectif</string>
-    <string name="metric_risk_index">Indice de Risque du Bail</string>
-    <string name="metric_notice_deadline">Date Limite de Préavis</string>
-    <string name="metric_deposit_ratio">Ratio de Dépôt</string>
+    <string name="nav_pro_sync">Pro &amp; Synchro</string>
+
+    <string name="hero_overline" formatted="false">BUREAU ÉDITORIAL · 100 % HORS-LIGNE</string>
+    <string name="hero_headline">Repérez les pièges cachés et le loyer réel avant de signer.</string>
+    <string name="hero_body" formatted="false">Numérisez un PDF ou une photo, ou coller le texte du bail. Zéro connexion, zéro publicité, 100 % hors-ligne.</string>
+    <string name="hero_body_detailed">Numérisez un PDF ou une photo, ou coller le texte du bail. Zéro barrière de compte, zéro publicité — tous les calculs financiers et plafonds légaux s\'exécutent directement sur votre téléphone.</string>
+
+    <string name="cta_new_audit">Numériser, importer un PDF ou coller</string>
+    <string name="cta_sample_lease">Charger un bail d\'exemple</string>
+    <string name="cta_state_caps">Plafonds de dépôt par État</string>
+
+    <string name="metric_effective_rent">Loyer mensuel effectif</string>
+    <string name="metric_risk_index">Indice de risque du bail</string>
+    <string name="metric_notice_deadline">Date limite de non-renouvellement</string>
+    <string name="metric_deposit_ratio">Ratio de dépôt de garantie</string>
+
+    <string name="canvas_base_rent_label">Loyer de base</string>
+    <string name="canvas_effective_rent_overline">LOYER MENSUEL EFFECTIF</string>
+    <string name="canvas_rent_per_month">%1$s/mois</string>
+    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s frais (+%3$d%%)</string>
+    <string name="risk_label_high">Risque de clauses élevé</string>
+    <string name="risk_label_caution">Prudence conseillée</string>
+    <string name="risk_label_balanced">Bail équilibré</string>
+    <string name="risk_gauge_cd">Indice de risque du bail %1$d sur 100, %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">Inspection en cours : %1$s</string>
+    <string name="canvas_toggle_fees_hint">Appuyez sur les frais obligatoires pour les inclure/exclure du loyer réel :</string>
+    <string name="fee_chip_one_time">%1$s %2$s (1x)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/mois</string>
+
     <string name="filter_all">Tous</string>
     <string name="filter_critical">Critique</string>
     <string name="filter_warning">Avertissement</string>
     <string name="filter_info">Info</string>
+
+    <string name="loading_clauses">Audit des clauses hors-ligne...</string>
+    <string name="error_open_lease_title">Impossible d\'ouvrir le document</string>
+    <string name="action_try_again">Réessayer</string>
+    <string name="search_clauses_placeholder">Rechercher des clauses, frais ou termes...</string>
+    <string name="search_clauses_cd">Rechercher des clauses</string>
+    <string name="empty_filtered_clauses">Aucune clause ne correspond au filtre.</string>
+    <string name="action_new_audit">Nouvel audit</string>
+    <string name="action_compare">Comparer</string>
+    <string name="action_state_rules_short">Règles de %1$s</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">DATE LIMITE DE NON-RENOUVELLEMENT</string>
+    <string name="deadline_days_left">%1$dd restants (%2$s)</string>
+    <string name="deposit_ratio_overline">RATIO DE DÉPÔT</string>
+    <string name="deposit_ratio_value">%1$sx loyer</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">Marqué</string>
+    <string name="inspector_folio_header">INSPECTEUR DU FOLIOT · %1$s</string>
+    <string name="cd_delete_folio">Supprimer le foliot de bail</string>
+    <string name="btn_run_gemini_ai">Lancer l\'audit IA Gemini</string>
+    <string name="btn_ai_audit_pro_gate">Audit IA (Pro)</string>
+    <string name="btn_csv_checklist">Liste de contrôle CSV</string>
+    <string name="btn_pdf_dossier">Dossier PDF</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">Audit de bail purement informatif — ne constitue pas un avis juridique. Vérifiez les plafonds réglementaires et contre-propositions avec un avocat qualifié avant de signer.</string>
+
+    <string name="dialog_delete_title">Supprimer le foliot de bail ?</string>
+    <string name="dialog_delete_body">Supprimer %1$s et ses notes marginales de cet appareil ?</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_cancel">Annuler</string>
+
+    <string name="clause_excerpt_overline">EXTRAIT DU BAIL</string>
+    <string name="clause_quoted_excerpt">« %1$s »</string>
+    <string name="clause_plain_meaning">Signification en langage clair</string>
+    <string name="cd_remove_bookmark">Retirer le favori</string>
+    <string name="cd_bookmark_clause">Marquer la clause</string>
+    <string name="clause_statute_note">Note légale : %1$s</string>
+    <string name="clause_redline_overline">CONTRE-PROPOSITION SUGGÉRÉE</string>
+    <string name="clause_margin_note_label">Votre note marginale</string>
+    <string name="clause_margin_note_placeholder">ex., Demander à l\'agence de supprimer les frais de voiturier</string>
+    <string name="btn_save_margin_note">Enregistrer la note</string>
+
+    <string name="ai_card_overline_live">AUDIT MULTIMODAL GEMINI 2.5 FLASH</string>
+    <string name="ai_card_overline_fallback">AUDIT PRO DES CLAUSES &amp; MÉMO DE NÉGOCIATION</string>
+    <string name="ai_card_email_title">Brouillon d\'e-mail de contre-proposition au bailleur</string>
+
+    <string name="sheet_new_audit_title">Nouvel audit de foliot</string>
+    <string name="btn_import_pdf_image">Importer PDF / Image</string>
+    <string name="btn_scan_photo">Numériser une photo</string>
+    <string name="btn_use_sample_lease">Utiliser un bail d\'exemple</string>
+    <string name="default_property_name">Mon foliot de location</string>
+    <string name="btn_analyze_offline">Analyser le bail hors-ligne</string>
+    <string name="field_property_label">Propriété / Unité</string>
+    <string name="field_property_placeholder">Oakridge n° 4B</string>
+    <string name="field_state_label">État</string>
+    <string name="field_lease_text_label">Coller le texte ou les clauses du bail</string>
+    <string name="field_lease_text_placeholder">Loyer de base : 2 200 $/mois, Dépôt : 4 400 $, Valet 45 $/mois...</string>
+
+    <string name="sheet_compare_title">Matrice de comparaison multi-baux</string>
+    <string name="sheet_compare_empty">Numérisez au moins un bail pour comparer les coûts mensuels effectifs.</string>
+    <string name="compare_risk_label">Risque %1$d/100</string>
+    <string name="compare_effective_line">Effectif : %1$s/mois (Base %2$s) · Dépôt %3$sx</string>
+    <string name="btn_close">Fermer</string>
+
+    <string name="sheet_state_rules_title">Règles de dépôt et de préavis (50 États)</string>
+    <string name="field_filter_state_placeholder">Filtrer par État (ex. CA, NY, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · Restitution : %3$dd</string>
+
     <string name="pro_upgrade_title">LeaseHawk Pro</string>
     <string name="pro_monthly_label">Pro Mensuel (4,99 $/mois)</string>
     <string name="pro_yearly_label">Pro Annuel (29,99 $/an)</string>
-    <string name="pro_lifetime_label">Pro À Vie (49,99 $)</string>
-    <string name="restore_purchases">Restaurer les Achats Google Play</string>
-    <string name="privacy_policy_label">Politique de Confidentialité</string>
+    <string name="pro_lifetime_label">Pro À vie (49,99 $)</string>
+    <string name="restore_purchases">Restaurer les achats Google Play</string>
+    <string name="privacy_policy_label">Politique de confidentialité</string>
+    <string name="privacy_policy_org">Politique de confidentialité · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · ACTIF</string>
+    <string name="pro_hero_overline_free">LEASEHAWK GRATUIT · NIVEAU HORS-LIGNE</string>
+    <string name="pro_hero_title_active">Audits IA Gemini 2.5 Flash, dossiers PDF et synchronisation cloud chiffrée débloqués</string>
+    <string name="pro_hero_title_free">Passez à la version Pro pour les révisions IA Gemini et dossiers PDF de preuve</string>
+    <string name="pro_hero_subcopy">La numérisation OCR, le calculateur de loyer effectif, les plafonds de dépôt et listes CSV restent gratuits hors-ligne pour toujours.</string>
+
+    <string name="billing_plans_title">Plans de facturation Google Play</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">Actif</string>
+    <string name="billing_action_choose">Choisir</string>
+    <string name="billing_pending_notice">Un paiement Google Play est en attente de confirmation.</string>
+    <string name="qa_preview_title">Sélecteur de test Pro pour AQ</string>
+    <string name="qa_preview_subtitle">Permet de tester l\'audit Pro et le dossier PDF hors-ligne lorsque les cartes de test ne sont pas disponibles.</string>
+
+    <string name="cloud_sync_title">Sauvegarde cloud chiffrée optionnelle</string>
+    <string name="cloud_sync_default_tenant">Locataire</string>
+    <string name="cloud_sync_signed_in_as">Connecté en tant que %1$s</string>
+    <string name="cloud_sync_sign_in_prompt">Connectez-vous avec Google uniquement si vous souhaitez une synchronisation multi-appareil ou avec des colocataires.</string>
+    <string name="cloud_sync_in_progress">Synchronisation en cours...</string>
+    <string name="cloud_sync_now">Synchroniser les foliots</string>
+    <string name="cloud_sync_sign_out">Se déconnecter</string>
+    <string name="cloud_sync_continue_google">Continuer avec Google (Optionnel)</string>
+
+    <string name="prefs_title">Apparence et préférences éditoriales</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="prefs_dynamic_color_title">Couleur dynamique Material You</string>
+    <string name="prefs_dynamic_color_subtitle">Désactivé par défaut pour préserver le contraste éditorial</string>
+    <string name="prefs_default_jurisdiction">Juridiction par défaut : %1$s (Appuyez pour modifier)</string>
 </resources>

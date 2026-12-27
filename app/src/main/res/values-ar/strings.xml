@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">ملف عقد الإيجار التحريري</string>
-    <string name="widget_name">عد تنازلي لتجديد الإيجار</string>
-    <string name="widget_description">يعرض الأيام المتبقية قبل الموعد النهائي لإلغاء التجديد التلقائي.</string>
-    <string name="shortcut_paste_short">مسح الإيجار ضوئياً</string>
-    <string name="shortcut_paste_long">مسح أو لصق عقد إيجار السكن</string>
+    <string name="app_subtitle">سجل الإيجار التحريري</string>
+    <string name="app_subtitle_pro">سجل الإيجار التحريري · للمحترفين</string>
+    <string name="tier_badge_pro">احترافي</string>
+    <string name="tier_badge_free">مجاني</string>
+
+    <string name="widget_name">العد التنازلي لتجديد الإيجار</string>
+    <string name="widget_description">يعرض الأيام المتبقية قبل الموعد النهائي لإلغاء التجديد التلقائي لعقد الإيجار.</string>
+    <string name="widget_header">ليزهوك · العد التنازلي للإشعار</string>
+    <string name="widget_empty_title">لم يتم مسح أي عقد إيجار بعد</string>
+    <string name="widget_empty_subtitle">انقر لمراجعة اتفاقية الإيجار الخاصة بك</string>
+    <string name="widget_days_left_opt_out">متبقي %1$d يوم للاستبعاد</string>
+    <string name="widget_rent_risk_line">الإيجار الحقيقي %1$s/شهرياً · المخاطرة %2$d/100</string>
+    <string name="widget_deadline_line">الموعد النهائي: %1$s</string>
+
+    <string name="shortcut_paste_short">مسح الإيجار</string>
+    <string name="shortcut_paste_long">مسح أو لصق عقد الإيجار</string>
     <string name="shortcut_calc_short">الإيجار الحقيقي</string>
     <string name="shortcut_calc_long">فتح حاسبة الإيجار الفعلي</string>
-    <string name="nav_folio">الملف</string>
+
+    <string name="nav_folio">السجل</string>
     <string name="nav_inspector">المفتش</string>
-    <string name="nav_pro_sync">المحترف والمزامنة</string>
+    <string name="nav_pro_sync">النسخة الاحترافية والمزامنة</string>
+
+    <string name="hero_overline" formatted="false">مكتب الإيجار التحريري · غير متصل 100%</string>
     <string name="hero_headline">اكتشف فخاخ الإيجار الخفية والإيجار الشهري الحقيقي قبل التوقيع.</string>
-    <string name="hero_body" formatted="false">امحُ ملف PDF أو صورة الإيجار ضوئياً، أو ألصق نص العقد. بدون تسجيل إجباري، بدون إعلانات، دون اتصال 100%.</string>
-    <string name="cta_new_audit">مسح، رفع PDF أو لصق الإيجار</string>
-    <string name="cta_sample_lease">تحميل عينة عقد إيجار</string>
-    <string name="cta_state_caps">حدود التأمين للولايات الخمسين</string>
+    <string name="hero_body" formatted="false">مسح ملف PDF أو صورة لعقد الإيجار، أو لصق نص العقد. بدون تسجيل دخول، بدون إعلانات، غير متصل بالإنترنت 100%.</string>
+    <string name="hero_body_detailed">مسح ملف PDF أو صورة لعقد الإيجار، أو لصق نص العقد. بدون حسابات إجبارية، بدون إعلانات — جميع الحسابات المالية وقيود الودائع القانونية لـ 50 ولاية تعمل مباشرة على هاتفك.</string>
+
+    <string name="cta_new_audit">مسح، تحميل PDF، أو لصق عقد الإيجار</string>
+    <string name="cta_sample_lease">تحميل نموذج عقد الإيجار</string>
+    <string name="cta_state_caps">قيود الودائع لـ 50 ولاية</string>
+
     <string name="metric_effective_rent">الإيجار الشهري الفعلي</string>
-    <string name="metric_risk_index">مؤشر مخاطر العقد</string>
-    <string name="metric_notice_deadline">الموعد النهائي لإشعار الإلغاء</string>
-    <string name="metric_deposit_ratio">نسبة التأمين</string>
+    <string name="metric_risk_index">مؤشر مخاطر الإيجار</string>
+    <string name="metric_notice_deadline">الموعد النهائي لاستبعاد التجديد</string>
+    <string name="metric_deposit_ratio">نسبة الوديعة</string>
+
+    <string name="canvas_base_rent_label">الإيجار الأساسي</string>
+    <string name="canvas_effective_rent_overline">الإيجار الشهري الفعلي</string>
+    <string name="canvas_rent_per_month">%1$s/شهرياً</string>
+    <string name="canvas_base_plus_fees_pct">الأساسي %1$s + رسوم %2$s (+%3$d%%)</string>
+    <string name="risk_label_high">مخاطر فخ عالية</string>
+    <string name="risk_label_caution">يُصح بالحيطة</string>
+    <string name="risk_label_balanced">عقد متوازن</string>
+    <string name="risk_gauge_cd">مؤشر مخاطر الإيجار %1$d من 100، %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">جاري فحص: %1$s</string>
+    <string name="canvas_toggle_fees_hint">انقر على الرسوم الإلزامية لتضمينها/استبعادها من الإيجار الحقيقي:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (مرة واحدة)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/شهرياً</string>
+
     <string name="filter_all">الكل</string>
     <string name="filter_critical">حرج</string>
     <string name="filter_warning">تحذير</string>
     <string name="filter_info">معلومات</string>
-    <string name="pro_upgrade_title">LeaseHawk Pro</string>
-    <string name="pro_monthly_label">المحترف شهري ($4.99/شهر)</string>
-    <string name="pro_yearly_label">المحترف سنوي ($29.99/سنة)</string>
-    <string name="pro_lifetime_label">المحترف مدى الحياة ($49.99)</string>
+
+    <string name="loading_clauses">جاري تدقيق بنود عقد الإيجار دون اتصال...</string>
+    <string name="error_open_lease_title">تعذر فتح مستند الإيجار</string>
+    <string name="action_try_again">إعادة المحاولة</string>
+    <string name="search_clauses_placeholder">بحث عن البنود، الرسوم، أو الشروط...</string>
+    <string name="search_clauses_cd">بحث عن البنود</string>
+    <string name="empty_filtered_clauses">لا توجد بنود تطابق الفلتر الحالي.</string>
+    <string name="action_new_audit">تدقيق جديد</string>
+    <string name="action_compare">مقارنة</string>
+    <string name="action_state_rules_short">قواعد %1$s</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">الموعد النهائي لاستبعاد التجديد</string>
+    <string name="deadline_days_left">متبقي %1$d يوم (%2$s)</string>
+    <string name="deposit_ratio_overline">نسبة الوديعة</string>
+    <string name="deposit_ratio_value">%1$sx من الإيجار</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">محفوظ في العلامات</string>
+    <string name="inspector_folio_header">مفتش السجل · %1$s</string>
+    <string name="cd_delete_folio">حذف سجل الإيجار</string>
+    <string name="btn_run_gemini_ai">تشغيل تدقيق الذكاء الاصطناعي Gemini</string>
+    <string name="btn_ai_audit_pro_gate">تدقيق الذكاء الاصطناعي (للمحترفين)</string>
+    <string name="btn_csv_checklist">قائمة تحقق CSV</string>
+    <string name="btn_pdf_dossier">ملف PDF</string>
+    <string name="btn_pdf_pro_gate">PDF (للمحترفين)</string>
+    <string name="legal_disclaimer_footer">تدقيق إيجار إعلامي فقط — ليس استشارة قانونية. تحقق من الحدود القانونية وتعديلات الذكاء الاصطناعي مع محامٍ مؤهلก่อน التوقيع.</string>
+
+    <string name="dialog_delete_title">حذف سجل الإيجار؟</string>
+    <string name="dialog_delete_body">إزالة %1$s وملاحظاتها الهامشية من هذا الجهاز؟</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_cancel">إلغاء</string>
+
+    <string name="clause_excerpt_overline">مقتطف من عقد الإيجار</string>
+    <string name="clause_quoted_excerpt">“%1$s”</string>
+    <string name="clause_plain_meaning">المعنى باللغة البسيطة</string>
+    <string name="cd_remove_bookmark">إزالة العلامة</string>
+    <string name="cd_bookmark_clause">حفظ البند في العلامات</string>
+    <string name="clause_statute_note">ملاحظة قانونية: %1$s</string>
+    <string name="clause_redline_overline">تعديل العرض المقابل المقترح</string>
+    <string name="clause_margin_note_label">ملاحظتك الهامشية</string>
+    <string name="clause_margin_note_placeholder">مثال، اطلب من وكيل التأجير إلغاء رسوم صف السيارات</string>
+    <string name="btn_save_margin_note">حفظ الملاحظة الهامشية</string>
+
+    <string name="ai_card_overline_live">تدقيق متعدد الوسائط بواسطة GEMINI 2.5 FLASH</string>
+    <string name="ai_card_overline_fallback">تدقيق البنود الاحترافي &amp; ملخص التفاوض</string>
+    <string name="ai_card_email_title">مسودة بريد الكتروني للرد على المالك</string>
+
+    <string name="sheet_new_audit_title">تدقيق سجل إيجار جديد</string>
+    <string name="btn_import_pdf_image">استيراد PDF / صورة</string>
+    <string name="btn_scan_photo">مسح صورة ضوئياً</string>
+    <string name="btn_use_sample_lease">استخدام نموذج عقد إيجار</string>
+    <string name="default_property_name">سجل الإيجار الخاص بي</string>
+    <string name="btn_analyze_offline">تحليل الإيجار دون اتصال</string>
+    <string name="field_property_label">العقار / الوحدة</string>
+    <string name="field_property_placeholder">أوكريدج #4B</string>
+    <string name="field_state_label">الولاية</string>
+    <string name="field_lease_text_label">لصق نص أو بنود عقد الإيجار</string>
+    <string name="field_lease_text_placeholder">الإيجار الأساسي: $2,200/شهرياً، التأمين النقدي: $4,400، رسوم النفايات $45/شهرياً...</string>
+
+    <string name="sheet_compare_title">مصفوفة مقارنة عقود الإيجار المتعددة</string>
+    <string name="sheet_compare_empty">قم برصد عقد إيجار واحد على الأقل للمقارنة بين التكاليف الشهرية الفعلية.</string>
+    <string name="compare_risk_label">المخاطر %1$d/100</string>
+    <string name="compare_effective_line">الفعلي: %1$s/شهرياً (الأساسي %2$s) · الوديعة %3$sx</string>
+    <string name="btn_close">إغلاق</string>
+
+    <string name="sheet_state_rules_title">قواعد الودائع والإشعارات لـ 50 ولاية</string>
+    <string name="field_filter_state_placeholder">تصفية الولاية (مثل CA, New York, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · الاسترداد: %3$d يوم</string>
+
+    <string name="pro_upgrade_title">ليزهوك للمحترفين</string>
+    <string name="pro_monthly_label">اشتراك شهري ($4.99/شهرياً)</string>
+    <string name="pro_yearly_label">اشتراك سنوي ($29.99/سنوياً)</string>
+    <string name="pro_lifetime_label">اشتراك مدى الحياة ($49.99)</string>
     <string name="restore_purchases">استعادة مشتريات Google Play</string>
     <string name="privacy_policy_label">سياسة الخصوصية</string>
+    <string name="privacy_policy_org">سياسة الخصوصية · شركة Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">ليزهوك للمحترفين · نشط</string>
+    <string name="pro_hero_overline_free">ليزهوك المجاني · النسخة غير المتصلة</string>
+    <string name="pro_hero_title_active">تم إلغاء قفل تدقيقات Gemini 2.5 Flash AI، وملفات PDF ذات العلامة التجارية والمزامنة السحابية المشفرة</string>
+    <string name="pro_hero_title_free">قم الترقية للحصول على تعديلات Gemini AI المتعددة الوسائط وملفات أدلة PDF ذات العلامة التجارية</string>
+    <string name="pro_hero_subcopy">تبقى مسح OCR الأساسي، وحاسبة الإيجار الشهري الفعلي، وقيود الودائع لـ 50 ولاية، وقوائم تحقق CSV مجانية وغير متصلة بالإنترنت إلى الأبد.</string>
+
+    <string name="billing_plans_title">خطط فوترة Google Play</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">نشط</string>
+    <string name="billing_action_choose">اختر</string>
+    <string name="billing_pending_notice">عملية دفع عبر Google Play بانتظار التأكيد.</string>
+    <string name="qa_preview_title">مفتاح معاينة الإصدار التجريبي للمحترفين</string>
+    <string name="qa_preview_subtitle">يعرض معاينة غير متصلة لتدقيق الذكاء الاصطناعي وملفات PDF عندما تكون بطاقات اختبار الفوترة غير متوفرة.</string>
+
+    <string name="cloud_sync_title">نسخ احتياطي سحابي مشفر اختياري</string>
+    <string name="cloud_sync_default_tenant">المستأجر</string>
+    <string name="cloud_sync_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="cloud_sync_sign_in_prompt">سجل الدخول باستخدام Google فقط إذا كنت تريد المزامنة عبر أجهزة متعددة أو مع زملاء السكن.</string>
+    <string name="cloud_sync_in_progress">جاري المزامنة...</string>
+    <string name="cloud_sync_now">مزامنة السجلات الآن</string>
+    <string name="cloud_sync_sign_out">تسجيل الخروج</string>
+    <string name="cloud_sync_continue_google">المتابعة باستخدام Google (اختياري)</string>
+
+    <string name="prefs_title">المظهر التحريري والافتراضات</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="prefs_dynamic_color_title">الألوان الديناميكية Material You</string>
+    <string name="prefs_dynamic_color_subtitle">موقفة افتراضياً للحفاظ على تباين الحبر التحريري</string>
+    <string name="prefs_default_jurisdiction">الولاية القضائية الافتراضية: %1$s (انقر للتغيير)</string>
 </resources>

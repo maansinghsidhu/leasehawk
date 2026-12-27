@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">संपादकीय लीज फोलियो</string>
-    <string name="widget_name">लीज नवीनीकरण काउंटडाउन</string>
-    <string name="widget_description">स्वचालित नवीनीकरण ऑप्ट-आउट समय सीमा से पहले शेष दिन दिखाता है।</string>
-    <string name="shortcut_paste_short">लीज स्कैन करें</string>
-    <string name="shortcut_paste_long">रेंटल लीज स्कैन करें या पेस्ट करें</string>
+    <string name="app_subtitle">संपादकीय पट्टे का विवरण</string>
+    <string name="app_subtitle_pro">संपादकीय पट्टे का विवरण · प्रो</string>
+    <string name="tier_badge_pro">प्रो</string>
+    <string name="tier_badge_free">मुफ़्त</string>
+
+    <string name="widget_name">पट्टा नवीनीकरण उलटी गिनती</string>
+    <string name="widget_description">आपके पट्टे के स्वतः-नवीनीकरण अस्वीकरण समय सीमा से पहले के शेष दिन दिखाता है।</string>
+    <string name="widget_header">लीजहॉक · सूचना उलटी गिनती</string>
+    <string name="widget_empty_title">अभी तक कोई पट्टा स्कैन नहीं किया गया</string>
+    <string name="widget_empty_subtitle">अपने किराये के समझौते का ऑडिट करने के लिए टैप करें</string>
+    <string name="widget_days_left_opt_out">अस्वीकार करने के लिए %1$d दिन शेष</string>
+    <string name="widget_rent_risk_line">वास्तविक किराया %1$s/माह · जोखिम %2$d/100</string>
+    <string name="widget_deadline_line">अन्तिम तिथि: %1$s</string>
+
+    <string name="shortcut_paste_short">पट्टा स्कैन करें</string>
+    <string name="shortcut_paste_long">किराये का पट्टा स्कैन या पेस्ट करें</string>
     <string name="shortcut_calc_short">वास्तविक किराया</string>
     <string name="shortcut_calc_long">प्रभावी किराया कैलकुलेटर खोलें</string>
-    <string name="nav_folio">फोलियो</string>
+
+    <string name="nav_folio">विवरण</string>
     <string name="nav_inspector">निरीक्षक</string>
     <string name="nav_pro_sync">प्रो और सिंक</string>
-    <string name="hero_headline">हस्ताक्षर करने से पहले छिपे हुए लीज जाल और सच्चे मासिक किराए का पता लगाएं।</string>
-    <string name="hero_body" formatted="false">रेंटल पीडीएफ या फोटो स्कैन करें, या लीज टेक्स्ट पेस्ट करें। कोई लॉगिन दीवार नहीं, कोई विज्ञापन नहीं, 100% ऑफ़लाइन।</string>
-    <string name="cta_new_audit">स्कैन करें, पीडीएफ अपलोड करें या पेस्ट करें</string>
-    <string name="cta_sample_lease">नमूना लीज लोड करें</string>
-    <string name="cta_state_caps">50-राज्य जमा कैप चेकर</string>
+
+    <string name="hero_overline" formatted="false">संपादकीय पट्टा डेस्क · 100% ऑफ़लाइन</string>
+    <string name="hero_headline">हस्ताक्षर करने से पहले छिपे हुए पट्टे के जोखिम और वास्तविक मासिक किराए का पता लगाएं।</string>
+    <string name="hero_body" formatted="false">किराये की पीडीएफ या फोटो स्कैन करें, या पट्टे का पाठ पेस्ट करें। शून्य लॉगिन वॉल, शून्य विज्ञापन, 100% ऑफ़लाइन।</string>
+    <string name="hero_body_detailed">किराये की पीडीएफ या फोटो स्कैन करें, या पट्टे का पाठ पेस्ट करें। शून्य खाता वॉल, शून्य विज्ञापन — सभी वित्तीय गणना और 50-राज्य वैधानिक जमा सीमाएं सीधे आपके फोन पर चलती हैं।</string>
+
+    <string name="cta_new_audit">स्कैन करें, पीडीएफ अपलोड करें, या पट्टा पेस्ट करें</string>
+    <string name="cta_sample_lease">नमूना पट्टा लोड करें</string>
+    <string name="cta_state_caps">50-राज्य जमा सीमा</string>
+
     <string name="metric_effective_rent">प्रभावी मासिक किराया</string>
-    <string name="metric_risk_index">लीज जोखिम सूचकांक</string>
-    <string name="metric_notice_deadline">नवीनीकरण सूचना समय सीमा</string>
+    <string name="metric_risk_index">पट्टा जोखिम सूचकांक</string>
+    <string name="metric_notice_deadline">नवीनीकरण अस्वीकरण समय सीमा</string>
     <string name="metric_deposit_ratio">जमा अनुपात</string>
+
+    <string name="canvas_base_rent_label">मूल किराया</string>
+    <string name="canvas_effective_rent_overline">प्रभावी मासिक किराया</string>
+    <string name="canvas_rent_per_month">%1$s/माह</string>
+    <string name="canvas_base_plus_fees_pct">मूल %1$s + %2$s शुल्क (+%3$d%%)</string>
+    <string name="risk_label_high">उच्च जोखिम</string>
+    <string name="risk_label_caution">सावधानी की सलाह</string>
+    <string name="risk_label_balanced">संतुलित पट्टा</string>
+    <string name="risk_gauge_cd">पट्टा जोखिम सूचकांक %1$d में से 100, %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">निरीक्षण किया जा रहा है: %1$s</string>
+    <string name="canvas_toggle_fees_hint">वास्तविक किराए में शामिल/बाहर करने के लिए अनिवार्य शुल्कों पर टैप करें:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (एक बार)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/माह</string>
+
     <string name="filter_all">सभी</string>
     <string name="filter_critical">गंभीर</string>
     <string name="filter_warning">चेतावनी</string>
     <string name="filter_info">जानकारी</string>
-    <string name="pro_upgrade_title">LeaseHawk Pro</string>
+
+    <string name="loading_clauses">ऑफ़लाइन पट्टे के खंडों का ऑडिट किया जा रहा है...</string>
+    <string name="error_open_lease_title">पट्टे का दस्तावेज़ नहीं खोला जा सका</string>
+    <string name="action_try_again">पुनः प्रयास करें</string>
+    <string name="search_clauses_placeholder">खंड, शुल्क या शर्तें खोजें...</string>
+    <string name="search_clauses_cd">खंड खोजें</string>
+    <string name="empty_filtered_clauses">वर्तमान फ़िल्टर से कोई खंड मेल नहीं खाता।</string>
+    <string name="action_new_audit">नया ऑडिट</string>
+    <string name="action_compare">तुलना करें</string>
+    <string name="action_state_rules_short">%1$s नियम</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">नवीनीकरण अस्वीकरण समय सीमा</string>
+    <string name="deadline_days_left">%1$d दिन शेष (%2$s)</string>
+    <string name="deposit_ratio_overline">जमा अनुपात</string>
+    <string name="deposit_ratio_value">%1$s गुना किराया</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">बुकमार्क किया गया</string>
+    <string name="inspector_folio_header">फोलियो निरीक्षक · %1$s</string>
+    <string name="cd_delete_folio">पट्टा विवरण हटाएं</string>
+    <string name="btn_run_gemini_ai">जेमिनी एआई ऑडिट चलाएं</string>
+    <string name="btn_ai_audit_pro_gate">एआई ऑडिट (प्रो)</string>
+    <string name="btn_csv_checklist">सीएसवी चेकलिस्ट</string>
+    <string name="btn_pdf_dossier">पीडीएफ डोजियर</string>
+    <string name="btn_pdf_pro_gate">पीडीएफ (प्रो)</string>
+    <string name="legal_disclaimer_footer">केवल सूचनात्मक पट्टा ऑडिट — कानूनी सलाह नहीं। हस्ताक्षर करने से पहले किसी योग्य वकील से वैधानिक सीमाओं और एआई रेडलाइन की पुष्टि करें।</string>
+
+    <string name="dialog_delete_title">पट्टा विवरण हटाएं?</string>
+    <string name="dialog_delete_body">क्या इस डिवाइस से %1$s और इसके मार्जिन नोट्स हटाए जाएं?</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_cancel">रद्द करें</string>
+
+    <string name="clause_excerpt_overline">पट्टे का अंश</string>
+    <string name="clause_quoted_excerpt">“%1$s”</string>
+    <string name="clause_plain_meaning">सरल शब्दों में अर्थ</string>
+    <string name="cd_remove_bookmark">बुकमार्क हटाएं</string>
+    <string name="cd_bookmark_clause">खंड बुकमार्क करें</string>
+    <string name="clause_statute_note">कानून नोट: %1$s</string>
+    <string name="clause_redline_overline">सुझाया गया जवाबी प्रस्ताव रेडलाइन</string>
+    <string name="clause_margin_note_label">आपका मार्जिन नोट</string>
+    <string name="clause_margin_note_placeholder">उदा., वैलत शुल्क हटाने के लिए लीजिंग एजेंट से कहें</string>
+    <string name="btn_save_margin_note">मार्जिन नोट सहेजें</string>
+
+    <string name="ai_card_overline_live">जेमिनी 2.5 फ्लैश मल्टीमोडल ऑडिट</string>
+    <string name="ai_card_overline_fallback">प्रो क्लॉज़ ऑडिट और बातचीत का विवरण</string>
+    <string name="ai_card_email_title">मकान मालिक को जवाबी प्रस्ताव ईमेल ड्राफ्ट</string>
+
+    <string name="sheet_new_audit_title">नया पट्टा विवरण ऑडिट</string>
+    <string name="btn_import_pdf_image">पीडीएफ / छवि आयात करें</string>
+    <string name="btn_scan_photo">फोटो स्कैन करें</string>
+    <string name="btn_use_sample_lease">नमूना पट्टा उपयोग करें</string>
+    <string name="default_property_name">मेरा किराये का विवरण</string>
+    <string name="btn_analyze_offline">ऑफ़लाइन पट्टे का विश्लेषण करें</string>
+    <string name="field_property_label">संपत्ति / यूनिट</string>
+    <string name="field_property_placeholder">ओक्रेज #4बी</string>
+    <string name="field_state_label">राज्य</string>
+    <string name="field_lease_text_label">पट्टे का पाठ या खंड पेस्ट करें</string>
+    <string name="field_lease_text_placeholder">मूल किराया: $2,200/माह, सुरक्षा जमा: $4,400, वैलत कचरा $45/माह...</string>
+
+    <string name="sheet_compare_title">बहु-पट्टा तुलना मैट्रिक्स</string>
+    <string name="sheet_compare_empty">प्रभावी मासिक लागत की तुलना करने के लिए कम से कम एक पट्टा स्कैन करें।</string>
+    <string name="compare_risk_label">जोखिम %1$d/100</string>
+    <string name="compare_effective_line">प्रभावी: %1$s/माह (मूल %2$s) · जमा %3$s गुना</string>
+    <string name="btn_close">बंद करें</string>
+
+    <string name="sheet_state_rules_title">50-राज्य वैधानिक जमा और नोटिस नियम</string>
+    <string name="field_filter_state_placeholder">राज्य फ़िल्टर करें (उदा. सीए, न्यूयॉर्क, टीएक्स)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · वापसी: %3$d दिन</string>
+
+    <string name="pro_upgrade_title">लीजहॉक प्रो</string>
     <string name="pro_monthly_label">प्रो मासिक ($4.99/माह)</string>
     <string name="pro_yearly_label">प्रो वार्षिक ($29.99/वर्ष)</string>
-    <string name="pro_lifetime_label">प्रो लाइफटाइम ($49.99)</string>
+    <string name="pro_lifetime_label">प्रो आजीवन ($49.99)</string>
     <string name="restore_purchases">Google Play खरीदारी पुनर्स्थापित करें</string>
     <string name="privacy_policy_label">गोपनीयता नीति</string>
+    <string name="privacy_policy_org">गोपनीयता नीति · नॉर्थफील्ड सॉफ्टवेयर लिमिटेड</string>
+
+    <string name="pro_hero_overline_active">लीजहॉक प्रो · सक्रिय</string>
+    <string name="pro_hero_overline_free">लीजहॉक मुफ़्त · ऑफ़लाइन टियर</string>
+    <string name="pro_hero_title_active">जेमिनी 2.5 फ्लैश एआई ऑडिट, ब्रांडेड पीडीएफ डोजियर और एन्क्रिप्टेड क्लाउड सिंक अनलॉक</string>
+    <string name="pro_hero_title_free">मल्टीमोडल जेमिनी एआई रेडलाइन और ब्रांडेड पीडीएफ साक्ष्य डोजियर के लिए अपग्रेड करें</string>
+    <string name="pro_hero_subcopy">कोर ओसीआर स्कैनिंग, प्रभावी मासिक किराया कैलकुलेटर, 50-राज्य जमा सीमा, और सीएसवी चेकलिस्ट हमेशा के लिए मुफ़्त और ऑफ़लाइन रहते हैं।</string>
+
+    <string name="billing_plans_title">Google Play बिलिंग योजनाएं</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">सक्रिय</string>
+    <string name="billing_action_choose">चुनें</string>
+    <string name="billing_pending_notice">Google Play भुगतान पुष्टि के लिए लंबित है।</string>
+    <string name="qa_preview_title">क्यूए / परीक्षण प्रो पूर्वावलोकन स्विच</string>
+    <string name="qa_preview_subtitle">जब प्ले बिलिंग परीक्षण कार्ड अनुपलब्ध हों तो प्रो एआई ऑडिट और पीडीएफ डोजियर ऑफ़लाइन पूर्वावलोकन करता है।</string>
+
+    <string name="cloud_sync_title">वैकल्पिक एन्क्रिप्टेड क्लाउड बैकअप</string>
+    <string name="cloud_sync_default_tenant">किरायेदार</string>
+    <string name="cloud_sync_signed_in_as">%1$s के रूप में साइन इन किया गया</string>
+    <string name="cloud_sync_sign_in_prompt">यदि आप बहु-डिवाइस या रूममेट सिंक चाहते हैं तो ही Google से साइन इन करें।</string>
+    <string name="cloud_sync_in_progress">सिंक हो रहा है...</string>
+    <string name="cloud_sync_now">फ़ोलियो अभी सिंक करें</string>
+    <string name="cloud_sync_sign_out">साइन आउट</string>
+    <string name="cloud_sync_continue_google">Google के साथ जारी रखें (वैकल्पिक)</string>
+
+    <string name="prefs_title">संपादकीय उपस्थिति और डिफ़ॉल्ट</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">हल्का</string>
+    <string name="theme_dark">गहरा</string>
+    <string name="prefs_dynamic_color_title">मटेरियल यू डायनेमिक कलर</string>
+    <string name="prefs_dynamic_color_subtitle">संपादकीय इंक कंट्रास्ट बनाए रखने के लिए डिफ़ॉल्ट रूप से बंद</string>
+    <string name="prefs_default_jurisdiction">डिफ़ॉल्ट क्षेत्राधिकार: %1$s (बदलने के लिए टैप करें)</string>
 </resources>

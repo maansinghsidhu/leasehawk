@@ -46,10 +46,12 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.leasehawk.R
 import com.northfield.leasehawk.domain.LeaseFinancialSummary
 import com.northfield.leasehawk.domain.LeaseImportSanitizer
 import com.northfield.leasehawk.domain.MandatoryFeeItem
@@ -71,9 +73,10 @@ fun LeaseTrueCostCanvas(
     onToggleFee: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val segments = remember(summary, fees) {
+    val baseRentLabel = stringResource(R.string.canvas_base_rent_label)
+    val segments = remember(summary, fees, baseRentLabel) {
         buildList {
-            add(CostSegment("Base Rent", summary.baseRentCents, null))
+            add(CostSegment(baseRentLabel, summary.baseRentCents, null))
             fees.filter { it.isIncludedInEffectiveRent }.forEach { fee ->
                 val monthlyImpact = if (fee.isOneTimeMoveIn) fee.monthlyAmountCents / 12 else fee.monthlyAmountCents
                 add(CostSegment(fee.name, monthlyImpact.coerceAtLeast(100L), fee.id))
@@ -117,9 +120,9 @@ private fun EffectiveRentAndGaugeHeader(summary: LeaseFinancialSummary) {
         else -> MaterialTheme.colorScheme.tertiary
     }
     val riskLabel = when {
-        summary.leaseRiskIndex >= 60 -> "High Trap Risk"
-        summary.leaseRiskIndex >= 30 -> "Caution Advised"
-        else -> "Balanced Lease"
+        summary.leaseRiskIndex >= 60 -> stringResource(R.string.risk_label_high)
+        summary.leaseRiskIndex >= 30 -> stringResource(R.string.risk_label_caution)
+        else -> stringResource(R.string.risk_label_balanced)
     }
 
     Row(
@@ -129,7 +132,7 @@ private fun EffectiveRentAndGaugeHeader(summary: LeaseFinancialSummary) {
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "EFFECTIVE MONTHLY RENT",
+                text = stringResource(R.string.canvas_effective_rent_overline),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -138,16 +141,19 @@ private fun EffectiveRentAndGaugeHeader(summary: LeaseFinancialSummary) {
                 label = "effectiveRentRoll",
             ) { priceText ->
                 Text(
-                    text = "$priceText/mo",
+                    text = stringResource(R.string.canvas_rent_per_month, priceText),
                     style = MaterialTheme.typography.headlineMedium.merge(TabularNumericStyle),
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.testTag("metric_effective_rent"),
                 )
             }
             Text(
-                text = "Base ${LeaseImportSanitizer.formatDollars(summary.baseRentCents)} + " +
-                    "${LeaseImportSanitizer.formatDollars(summary.hiddenFeeMonthlyDeltaCents)} fees " +
-                    "(+${summary.hiddenFeePremiumPct}%)",
+                text = stringResource(
+                    R.string.canvas_base_plus_fees_pct,
+                    LeaseImportSanitizer.formatDollars(summary.baseRentCents),
+                    LeaseImportSanitizer.formatDollars(summary.hiddenFeeMonthlyDeltaCents),
+                    summary.hiddenFeePremiumPct,
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -171,6 +177,7 @@ private fun RiskMarginArcGauge(
 ) {
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val inkColor = MaterialTheme.colorScheme.onSurface
+    val gaugeContentDescription = stringResource(R.string.risk_gauge_cd, riskIndex, riskLabel)
     Column(
         modifier = Modifier.widthIn(min = 112.dp, max = 148.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -179,7 +186,7 @@ private fun RiskMarginArcGauge(
             modifier = Modifier
                 .size(width = 112.dp, height = 64.dp)
                 .semantics {
-                    contentDescription = "Lease Risk Index $riskIndex out of 100, $riskLabel"
+                    contentDescription = gaugeContentDescription
                 },
         ) {
             val strokeW = 10.dp.toPx()
@@ -216,7 +223,7 @@ private fun RiskMarginArcGauge(
             drawCircle(color = inkColor, radius = 4.dp.toPx(), center = center)
         }
         Text(
-            text = "$riskIndex/100",
+            text = stringResource(R.string.risk_score_out_of_100, riskIndex),
             style = MaterialTheme.typography.titleSmall.merge(TabularNumericStyle),
             fontWeight = FontWeight.Bold,
             color = riskColor,
@@ -309,14 +316,17 @@ private fun InteractiveCostStackBar(segments: List<CostSegment>) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Inspecting: ${activeSegment.label}",
+                text = stringResource(R.string.canvas_inspecting_segment, activeSegment.label),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = "${LeaseImportSanitizer.formatDollars(activeSegment.amountCents)}/mo",
+                text = stringResource(
+                    R.string.canvas_rent_per_month,
+                    LeaseImportSanitizer.formatDollars(activeSegment.amountCents),
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -332,7 +342,7 @@ private fun MandatoryFeeChipsRow(
 ) {
     val haptic = LocalHapticFeedback.current
     Text(
-        text = "Tap mandatory fees to include/exclude from true rent:",
+        text = stringResource(R.string.canvas_toggle_fees_hint),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -349,10 +359,10 @@ private fun MandatoryFeeChipsRow(
                     onToggleFee(fee.id, !fee.isIncludedInEffectiveRent)
                 },
                 label = {
-                    val suffix = if (fee.isOneTimeMoveIn) " (1x)" else "/mo"
                     val amountText = LeaseImportSanitizer.formatDollars(fee.monthlyAmountCents)
+                    val chipRes = if (fee.isOneTimeMoveIn) R.string.fee_chip_one_time else R.string.fee_chip_monthly
                     Text(
-                        text = "${fee.name} $amountText$suffix",
+                        text = stringResource(chipRes, fee.name, amountText),
                         style = MaterialTheme.typography.labelSmall,
                     )
                 },

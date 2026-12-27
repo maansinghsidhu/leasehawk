@@ -1,33 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LeaseHawk</string>
-    <string name="app_subtitle">Editoryal Kira Folyosu</string>
+    <string name="app_subtitle">Editöryel Kira Föyü</string>
+    <string name="app_subtitle_pro">Editöryel Kira Föyü · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">ÜCRETSİZ</string>
+
     <string name="widget_name">Kira Yenileme Geri Sayımı</string>
-    <string name="widget_description">Otomatik yenileme iptal süresi sonuna kalan günleri gösterir.</string>
+    <string name="widget_description">Kiranızın otomatik yenileme iptal süresi son tarihine kadar kalan günleri gösterir.</string>
+    <string name="widget_header">LEASEHAWK · BİLDİRİM GERİ SAYIMI</string>
+    <string name="widget_empty_title">Henüz taranan kira sözleşmesi yok</string>
+    <string name="widget_empty_subtitle">Kira sözleşmenizi denetlemek için dokunun</string>
+    <string name="widget_days_left_opt_out">İptal için %1$d gün kaldı</string>
+    <string name="widget_rent_risk_line">Gerçek Kira %1$s/ay · Risk %2$d/100</string>
+    <string name="widget_deadline_line">Son Tarih: %1$s</string>
+
     <string name="shortcut_paste_short">Kira Tara</string>
     <string name="shortcut_paste_long">Kira Sözleşmesini Tara veya Yapıştır</string>
     <string name="shortcut_calc_short">Gerçek Kira</string>
-    <string name="shortcut_calc_long">Etkili Kira Hesaplayıcısını Aç</string>
-    <string name="nav_folio">Folyosu</string>
-    <string name="nav_inspector">İnceleyici</string>
-    <string name="nav_pro_sync">Pro ve Senkronizasyon</string>
-    <string name="hero_headline">İmzalamadan önce gizli kira tuzaklarını ve gerçek aylık kirayı tespit edin.</string>
-    <string name="hero_body" formatted="false">Kira PDF si veya fotoğrafını tarayın ya da metin yapıştırın. Zorunlu giriş yok, reklamsız, %100 çevrimdışı.</string>
+    <string name="shortcut_calc_long">Efektif Kira Hesaplayıcısını Aç</string>
+
+    <string name="nav_folio">Föy</string>
+    <string name="nav_inspector">Denetçi</string>
+    <string name="nav_pro_sync">Pro ve Eşitleme</string>
+
+    <string name="hero_overline" formatted="false">EDİTÖRYEL KİRA MASASI · %100 ÇEVRİMDIŞI</string>
+    <string name="hero_headline">İmzalamadan önce gizli kira tuzaklarını ve gerçek aylık kirayı keşfedin.</string>
+    <string name="hero_body" formatted="false">Bir kira PDF\'i veya fotoğrafı tarayın ya da kira metni yapıştırın. Giriş duvarı yok, reklam yok, %100 çevrimdışı.</string>
+    <string name="hero_body_detailed">Bir kira PDF\'i veya fotoğrafı tarayın ya da kira metni yapıştırın. Hesap duvarı yok, reklam yok — tüm finansal hesaplamalar ve 50 eyalet yasal depozito limitleri doğrudan telefonunuzda çalışır.</string>
+
     <string name="cta_new_audit">Tara, PDF Yükle veya Kira Yapıştır</string>
-    <string name="cta_sample_lease">Örnek Kira Sözleşmesi Yükle</string>
+    <string name="cta_sample_lease">Örnek Kira Yükle</string>
     <string name="cta_state_caps">50 Eyalet Depozito Sınırları</string>
-    <string name="metric_effective_rent">Etkili Aylık Kira</string>
+
+    <string name="metric_effective_rent">Efektif Aylık Kira</string>
     <string name="metric_risk_index">Kira Risk Endeksi</string>
-    <string name="metric_notice_deadline">Bildirim Son Tarihi</string>
+    <string name="metric_notice_deadline">Yenileme İptal Son Tarihi</string>
     <string name="metric_deposit_ratio">Depozito Oranı</string>
+
+    <string name="canvas_base_rent_label">Baz Kira</string>
+    <string name="canvas_effective_rent_overline">EFEKTİF AYLIK KİRA</string>
+    <string name="canvas_rent_per_month">%1$s/ay</string>
+    <string name="canvas_base_plus_fees_pct">Baz %1$s + %2$s ücret (+%3$d%%)</string>
+    <string name="risk_label_high">Yüksek Tuzak Riski</string>
+    <string name="risk_label_caution">Dikkat Önerilir</string>
+    <string name="risk_label_balanced">Dengeli Kira</string>
+    <string name="risk_gauge_cd">Kira Risk Endeksi 100 üzerinden %1$d, %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">İncelenen: %1$s</string>
+    <string name="canvas_toggle_fees_hint">Gerçek kiraya dahil etmek/hariç tutmak için zorunlu ücretlere dokunun:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (1 kez)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/ay</string>
+
     <string name="filter_all">Tümü</string>
     <string name="filter_critical">Kritik</string>
     <string name="filter_warning">Uyarı</string>
     <string name="filter_info">Bilgi</string>
+
+    <string name="loading_clauses">Kira maddeleri çevrimdışı denetleniyor...</string>
+    <string name="error_open_lease_title">Kira belgesi açılamadı</string>
+    <string name="action_try_again">Tekrar Dene</string>
+    <string name="search_clauses_placeholder">Maddeleri, ücretleri veya şartları arayın...</string>
+    <string name="search_clauses_cd">Maddeleri ara</string>
+    <string name="empty_filtered_clauses">Mevcut filtreyle eşleşen madde yok.</string>
+    <string name="action_new_audit">Yeni Denetim</string>
+    <string name="action_compare">Karşılaştır</string>
+    <string name="action_state_rules_short">%1$s Kuralları</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">YENİLEME İPTAL SON TARİHİ</string>
+    <string name="deadline_days_left">%1$d gün kaldı (%2$s)</string>
+    <string name="deposit_ratio_overline">DEPOZİTO ORANI</string>
+    <string name="deposit_ratio_value">%1$sx kira</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">Yer işaretlendi</string>
+    <string name="inspector_folio_header">FÖY DENETÇİSİ · %1$s</string>
+    <string name="cd_delete_folio">Kira föyünü sil</string>
+    <string name="btn_run_gemini_ai">Gemini AI Denetimini Çalıştır</string>
+    <string name="btn_ai_audit_pro_gate">AI Denetimi (Pro)</string>
+    <string name="btn_csv_checklist">CSV Kontrol Listesi</string>
+    <string name="btn_pdf_dossier">PDF Dosyası</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">Yalnızca bilgilendirici kira denetimi — yasal tavsiye değildir. İmzalamadan önce yasal sınırları ve AI düzeltmelerini uzman bir avukatla doğrulayın.</string>
+
+    <string name="dialog_delete_title">Kira Föyü Silinsin mi?</string>
+    <string name="dialog_delete_body">%1$s ve kenar notları bu cihazdan kaldırılsın mı?</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_cancel">İptal</string>
+
+    <string name="clause_excerpt_overline">KİRA ALINTISI</string>
+    <string name="clause_quoted_excerpt">“%1$s”</string>
+    <string name="clause_plain_meaning">Sade Türkçe Anlamı</string>
+    <string name="cd_remove_bookmark">Yer işaretini kaldır</string>
+    <string name="cd_bookmark_clause">Maddeyi yer işaretle</string>
+    <string name="clause_statute_note">Yasa Notu: %1$s</string>
+    <string name="clause_redline_overline">ÖNERİLEN KARŞI TEKLİF DÜZELTmesİ</string>
+    <string name="clause_margin_note_label">Kenar Notunuz</string>
+    <string name="clause_margin_note_placeholder">örn., Vale ücretinin kaldırılmasını isteyin</string>
+    <string name="btn_save_margin_note">Kenar Notunu Kaydet</string>
+
+    <string name="ai_card_overline_live">GEMİNİ 2.5 FLASH ÇOK MODLU DENETİM</string>
+    <string name="ai_card_overline_fallback">PRO MADDE DENETİMİ &amp; GÖRÜŞME ÖZETİ</string>
+    <string name="ai_card_email_title">Ev Sahibi Karşı Teklif E-posta Taslağı</string>
+
+    <string name="sheet_new_audit_title">Yeni Kira Föyü Denetimi</string>
+    <string name="btn_import_pdf_image">PDF / Resim İçe Aktar</string>
+    <string name="btn_scan_photo">Fotoğraf Tara</string>
+    <string name="btn_use_sample_lease">Örnek Kira Kullan</string>
+    <string name="default_property_name">Kira Föyüm</string>
+    <string name="btn_analyze_offline">Kirayı Çevrimdışı Analiz Et</string>
+    <string name="field_property_label">Mülk / Birim</string>
+    <string name="field_property_placeholder">Oakridge #4B</string>
+    <string name="field_state_label">Eyalet</string>
+    <string name="field_lease_text_label">Kira Metnini veya Maddelerini Yapıştırın</string>
+    <string name="field_lease_text_placeholder">Baz Kira: $2.200/ay, Güvenlik Depozitosu: $4.400, Vale Çöpü $45/ay...</string>
+
+    <string name="sheet_compare_title">Çoklu Kira Karşılaştırma Matrisi</string>
+    <string name="sheet_compare_empty">Efektif aylık maliyetleri karşılaştırmak için en az bir kira tarayın.</string>
+    <string name="compare_risk_label">Risk %1$d/100</string>
+    <string name="compare_effective_line">Efektif: %1$s/ay (Baz %2$s) · Depozito %3$sx</string>
+    <string name="btn_close">Kapat</string>
+
+    <string name="sheet_state_rules_title">50 Eyalet Yasal Depozito ve Bildirim Kuralları</string>
+    <string name="field_filter_state_placeholder">Eyalet filtrele (örn. CA, New York, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · İade: %3$d gün</string>
+
     <string name="pro_upgrade_title">LeaseHawk Pro</string>
     <string name="pro_monthly_label">Pro Aylık ($4.99/ay)</string>
     <string name="pro_yearly_label">Pro Yıllık ($29.99/yıl)</string>
     <string name="pro_lifetime_label">Pro Ömür Boyu ($49.99)</string>
     <string name="restore_purchases">Google Play Satın Alımlarını Geri Yükle</string>
     <string name="privacy_policy_label">Gizlilik Politikası</string>
+    <string name="privacy_policy_org">Gizlilik Politikası · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · AKTİF</string>
+    <string name="pro_hero_overline_free">LEASEHAWK ÜCRETSİZ · ÇEVRİMDIŞI KATMAN</string>
+    <string name="pro_hero_title_active">Gemini 2.5 Flash AI Denetimleri, Markalı PDF Dosyaları ve Şifreli Bulut Eşitlemesi Kilidi Açıldı</string>
+    <string name="pro_hero_title_free">Çok Modlu Gemini AI Düzeltmeleri ve Markalı PDF Kanıt Dosyaları için Yükseltin</string>
+    <string name="pro_hero_subcopy">Temel OCR tarama, Efektif Aylık Kira hesaplayıcısı, 50 eyalet depozito sınırları ve CSV kontrol listeleri sonsuza kadar ücretsiz ve çevrimdışı kalır.</string>
+
+    <string name="billing_plans_title">Google Play Faturalandırma Planları</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">Aktif</string>
+    <string name="billing_action_choose">Seç</string>
+    <string name="billing_pending_notice">Bir Google Play ödemesi onay bekliyor.</string>
+    <string name="qa_preview_title">QA / Test Pro Önizleme Anahtarı</string>
+    <string name="qa_preview_subtitle">Play Faturalandırma test kartları kullanılamadığında Pro AI Denetimi ve PDF Dosyasını çevrimdışı önizler.</string>
+
+    <string name="cloud_sync_title">İsteğe Bağlı Şifreli Bulut Yedekleme</string>
+    <string name="cloud_sync_default_tenant">Kiracı</string>
+    <string name="cloud_sync_signed_in_as">%1$s olarak oturum açıldı</string>
+    <string name="cloud_sync_sign_in_prompt">Yalnızca çoklu cihaz veya ev arkadaşı eşitlemesi istiyorsanız Google ile oturum açın.</string>
+    <string name="cloud_sync_in_progress">Eşitleniyor...</string>
+    <string name="cloud_sync_now">Föyleri Şimdi Eşitle</string>
+    <string name="cloud_sync_sign_out">Oturumu Kapat</string>
+    <string name="cloud_sync_continue_google">Google ile Devam Et (İsteğe Bağlı)</string>
+
+    <string name="prefs_title">Editöryel Görünüm &amp; Varsayılanlar</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="prefs_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="prefs_dynamic_color_subtitle">Editöryel Mürekkep kontrastını korumak için varsayılan olarak kapalı</string>
+    <string name="prefs_default_jurisdiction">Varsayılan Yargı Bölgesi: %1$s (Değiştirmek için Dokunun)</string>
 </resources>

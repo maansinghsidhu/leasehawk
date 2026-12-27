@@ -2,32 +2,166 @@
 <resources>
     <string name="app_name">LeaseHawk</string>
     <string name="app_subtitle">Editorial Lease Folio</string>
+    <string name="app_subtitle_pro">Editorial Lease Folio · PRO</string>
+    <string name="tier_badge_pro">PRO</string>
+    <string name="tier_badge_free">FREE</string>
+
     <string name="widget_name">Lease Renewal Countdown</string>
     <string name="widget_description">Shows remaining days before your lease auto-renewal opt-out deadline.</string>
+    <string name="widget_header">LEASEHAWK · NOTICE COUNTDOWN</string>
+    <string name="widget_empty_title">No lease scanned yet</string>
+    <string name="widget_empty_subtitle">Tap to audit your rental agreement</string>
+    <string name="widget_days_left_opt_out">%1$dd left to opt out</string>
+    <string name="widget_rent_risk_line">True Rent %1$s/mo · Risk %2$d/100</string>
+    <string name="widget_deadline_line">Deadline: %1$s</string>
+
     <string name="shortcut_paste_short">Scan Lease</string>
     <string name="shortcut_paste_long">Scan or Paste Rental Lease</string>
     <string name="shortcut_calc_short">True Rent</string>
     <string name="shortcut_calc_long">Open Effective Rent Calculator</string>
+
     <string name="nav_folio">Folio</string>
     <string name="nav_inspector">Inspector</string>
     <string name="nav_pro_sync">Pro &amp; Sync</string>
+
+    <string name="hero_overline" formatted="false">EDITORIAL LEASE DESK · 100% OFFLINE</string>
     <string name="hero_headline">Spot hidden lease traps and true monthly rent before you sign.</string>
     <string name="hero_body" formatted="false">Scan a rental PDF or photo, or paste lease text. Zero login wall, zero ads, 100% offline.</string>
+    <string name="hero_body_detailed">Scan a rental PDF or photo, or paste lease text. Zero account wall, zero ads — all financial math &amp; 50-state statutory deposit caps run right on your phone.</string>
+
     <string name="cta_new_audit">Scan, Upload PDF, or Paste Lease</string>
     <string name="cta_sample_lease">Load Sample Lease</string>
     <string name="cta_state_caps">50-State Deposit Caps</string>
+
     <string name="metric_effective_rent">Effective Monthly Rent</string>
     <string name="metric_risk_index">Lease Risk Index</string>
     <string name="metric_notice_deadline">Renewal Opt-Out Deadline</string>
     <string name="metric_deposit_ratio">Deposit Ratio</string>
+
+    <string name="canvas_base_rent_label">Base Rent</string>
+    <string name="canvas_effective_rent_overline">EFFECTIVE MONTHLY RENT</string>
+    <string name="canvas_rent_per_month">%1$s/mo</string>
+    <string name="canvas_base_plus_fees_pct">Base %1$s + %2$s fees (+%3$d%%)</string>
+    <string name="risk_label_high">High Trap Risk</string>
+    <string name="risk_label_caution">Caution Advised</string>
+    <string name="risk_label_balanced">Balanced Lease</string>
+    <string name="risk_gauge_cd">Lease Risk Index %1$d out of 100, %2$s</string>
+    <string name="risk_score_out_of_100">%1$d/100</string>
+    <string name="canvas_inspecting_segment">Inspecting: %1$s</string>
+    <string name="canvas_toggle_fees_hint">Tap mandatory fees to include/exclude from true rent:</string>
+    <string name="fee_chip_one_time">%1$s %2$s (1x)</string>
+    <string name="fee_chip_monthly">%1$s %2$s/mo</string>
+
     <string name="filter_all">All</string>
     <string name="filter_critical">Critical</string>
     <string name="filter_warning">Warning</string>
     <string name="filter_info">Info</string>
+
+    <string name="loading_clauses">Auditing lease clauses offline...</string>
+    <string name="error_open_lease_title">Could not open lease document</string>
+    <string name="action_try_again">Try Again</string>
+    <string name="search_clauses_placeholder">Search clauses, fees, or terms...</string>
+    <string name="search_clauses_cd">Search clauses</string>
+    <string name="empty_filtered_clauses">No clauses match the current filter.</string>
+    <string name="action_new_audit">New Audit</string>
+    <string name="action_compare">Compare</string>
+    <string name="action_state_rules_short">%1$s Rules</string>
+    <string name="folio_chip_title">%1$s (%2$s)</string>
+
+    <string name="deadline_strip_label">RENEWAL OPT-OUT DEADLINE</string>
+    <string name="deadline_days_left">%1$dd left (%2$s)</string>
+    <string name="deposit_ratio_overline">DEPOSIT RATIO</string>
+    <string name="deposit_ratio_value">%1$sx rent</string>
+
+    <string name="clause_header_tag">%1$s · %2$s</string>
+    <string name="cd_bookmarked">Bookmarked</string>
+    <string name="inspector_folio_header">FOLIO INSPECTOR · %1$s</string>
+    <string name="cd_delete_folio">Delete lease folio</string>
+    <string name="btn_run_gemini_ai">Run Gemini AI Audit</string>
+    <string name="btn_ai_audit_pro_gate">AI Audit (Pro)</string>
+    <string name="btn_csv_checklist">CSV Checklist</string>
+    <string name="btn_pdf_dossier">PDF Dossier</string>
+    <string name="btn_pdf_pro_gate">PDF (Pro)</string>
+    <string name="legal_disclaimer_footer">Informational lease audit only — not legal advice. Verify statutory caps and AI redlines with a qualified attorney before signing.</string>
+
+    <string name="dialog_delete_title">Delete Lease Folio?</string>
+    <string name="dialog_delete_body">Remove %1$s and its margin notes from this device?</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="clause_excerpt_overline">LEASE EXCERPT</string>
+    <string name="clause_quoted_excerpt">“%1$s”</string>
+    <string name="clause_plain_meaning">Plain-English Meaning</string>
+    <string name="cd_remove_bookmark">Remove bookmark</string>
+    <string name="cd_bookmark_clause">Bookmark clause</string>
+    <string name="clause_statute_note">Statute Note: %1$s</string>
+    <string name="clause_redline_overline">SUGGESTED COUNTER-OFFER REDLINE</string>
+    <string name="clause_margin_note_label">Your Margin Note</string>
+    <string name="clause_margin_note_placeholder">e.g., Ask leasing agent to strike valet fee</string>
+    <string name="btn_save_margin_note">Save Margin Note</string>
+
+    <string name="ai_card_overline_live">GEMINI 2.5 FLASH MULTIMODAL AUDIT</string>
+    <string name="ai_card_overline_fallback">PRO CLAUSE AUDIT &amp; NEGOTIATION BRIEF</string>
+    <string name="ai_card_email_title">Landlord Counter-Offer Email Draft</string>
+
+    <string name="sheet_new_audit_title">New Lease Folio Audit</string>
+    <string name="btn_import_pdf_image">Import PDF / Image</string>
+    <string name="btn_scan_photo">Scan Photo</string>
+    <string name="btn_use_sample_lease">Use Sample Lease</string>
+    <string name="default_property_name">My Rental Folio</string>
+    <string name="btn_analyze_offline">Analyze Lease Offline</string>
+    <string name="field_property_label">Property / Unit</string>
+    <string name="field_property_placeholder">Oakridge #4B</string>
+    <string name="field_state_label">State</string>
+    <string name="field_lease_text_label">Paste Lease Text or Clauses</string>
+    <string name="field_lease_text_placeholder">Base Rent: $2,200/mo, Security Deposit: $4,400, Valet Trash $45/mo...</string>
+
+    <string name="sheet_compare_title">Multi-Lease Comparison Matrix</string>
+    <string name="sheet_compare_empty">Scan at least one lease to compare effective monthly costs.</string>
+    <string name="compare_risk_label">Risk %1$d/100</string>
+    <string name="compare_effective_line">Effective: %1$s/mo (Base %2$s) · Deposit %3$sx</string>
+    <string name="btn_close">Close</string>
+
+    <string name="sheet_state_rules_title">50-State Statutory Deposit &amp; Notice Rules</string>
+    <string name="field_filter_state_placeholder">Filter state (e.g. CA, New York, TX)</string>
+    <string name="state_rule_row_title">%1$s (%2$s) · Return: %3$dd</string>
+
     <string name="pro_upgrade_title">LeaseHawk Pro</string>
     <string name="pro_monthly_label">Pro Monthly ($4.99/mo)</string>
     <string name="pro_yearly_label">Pro Annual ($29.99/yr)</string>
     <string name="pro_lifetime_label">Pro Lifetime ($49.99)</string>
     <string name="restore_purchases">Restore Google Play Purchases</string>
     <string name="privacy_policy_label">Privacy Policy</string>
+    <string name="privacy_policy_org">Privacy Policy · Northfield Software LTD</string>
+
+    <string name="pro_hero_overline_active">LEASEHAWK PRO · ACTIVE</string>
+    <string name="pro_hero_overline_free">LEASEHAWK FREE · OFFLINE TIER</string>
+    <string name="pro_hero_title_active">Gemini 2.5 Flash AI Audits, Branded PDF Dossiers &amp; Encrypted Cloud Sync Unlocked</string>
+    <string name="pro_hero_title_free">Upgrade for Multimodal Gemini AI Redlines &amp; Branded PDF Evidence Dossiers</string>
+    <string name="pro_hero_subcopy">Core OCR scanning, Effective Monthly Rent calculator, 50-state deposit caps, and CSV checklists stay free and offline forever.</string>
+
+    <string name="billing_plans_title">Google Play Billing Plans</string>
+    <string name="billing_offer_price">%1$s %2$s</string>
+    <string name="billing_status_active">Active</string>
+    <string name="billing_action_choose">Choose</string>
+    <string name="billing_pending_notice">A Google Play payment is pending confirmation.</string>
+    <string name="qa_preview_title">QA / Test Pro Preview Switch</string>
+    <string name="qa_preview_subtitle">Previews Pro AI Audit &amp; PDF Dossier offline when Play Billing test cards are unavailable.</string>
+
+    <string name="cloud_sync_title">Optional Encrypted Cloud Backup</string>
+    <string name="cloud_sync_default_tenant">Tenant</string>
+    <string name="cloud_sync_signed_in_as">Signed in as %1$s</string>
+    <string name="cloud_sync_sign_in_prompt">Sign in with Google only if you want multi-device or roommate sync.</string>
+    <string name="cloud_sync_in_progress">Syncing...</string>
+    <string name="cloud_sync_now">Sync Folios Now</string>
+    <string name="cloud_sync_sign_out">Sign Out</string>
+    <string name="cloud_sync_continue_google">Continue with Google (Optional)</string>
+
+    <string name="prefs_title">Editorial Appearance &amp; Defaults</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="prefs_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="prefs_dynamic_color_subtitle">Off by default to keep Editorial Ink contrast</string>
+    <string name="prefs_default_jurisdiction">Default Jurisdiction: %1$s (Tap to Change)</string>
 </resources>

@@ -31,9 +31,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.northfield.leasehawk.BuildConfig
+import com.northfield.leasehawk.R
 import com.northfield.leasehawk.data.billing.BillingPlanOffer
 import com.northfield.leasehawk.data.prefs.ThemeMode
 import com.northfield.leasehawk.domain.AppTier
@@ -109,7 +111,7 @@ fun ProAndSyncScreen(
             },
             modifier = Modifier.align(Alignment.CenterHorizontally),
         ) {
-            Text("Privacy Policy · Northfield Software LTD")
+            Text(stringResource(R.string.privacy_policy_org))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -131,7 +133,9 @@ private fun ProHeroCard(state: LeaseHawkUiState) {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = if (isPro) "LEASEHAWK PRO · ACTIVE" else "LEASEHAWK FREE · OFFLINE TIER",
+                text = stringResource(
+                    if (isPro) R.string.pro_hero_overline_active else R.string.pro_hero_overline_free,
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (isPro) {
                     MaterialTheme.colorScheme.onPrimaryContainer
@@ -140,16 +144,13 @@ private fun ProHeroCard(state: LeaseHawkUiState) {
                 },
             )
             Text(
-                text = if (isPro) {
-                    "Gemini 2.5 Flash AI Audits, Branded PDF Dossiers & Encrypted Cloud Sync Unlocked"
-                } else {
-                    "Upgrade for Multimodal Gemini AI Redlines & Branded PDF Evidence Dossiers"
-                },
+                text = stringResource(
+                    if (isPro) R.string.pro_hero_title_active else R.string.pro_hero_title_free,
+                ),
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(
-                text = "Core OCR scanning, Effective Monthly Rent calculator, 50-state deposit caps, " +
-                    "and CSV checklists stay free and offline forever.",
+                text = stringResource(R.string.pro_hero_subcopy),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -175,7 +176,7 @@ private fun BillingPlansCard(
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "Google Play Billing Plans",
+                text = stringResource(R.string.billing_plans_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             offers.forEach { offer ->
@@ -211,7 +212,11 @@ private fun BillingPlansCard(
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                text = "${offer.displayPrice} ${offer.cadenceLabel}",
+                                text = stringResource(
+                                    R.string.billing_offer_price,
+                                    offer.displayPrice,
+                                    offer.cadenceLabel,
+                                ),
                                 style = MaterialTheme.typography.bodySmall.merge(TabularNumericStyle),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -221,7 +226,11 @@ private fun BillingPlansCard(
                             enabled = canLaunchBilling && !isCurrent,
                             modifier = Modifier.testTag("btn_buy_${offer.productId}"),
                         ) {
-                            Text(if (isCurrent) "Active" else "Choose")
+                            Text(
+                                stringResource(
+                                    if (isCurrent) R.string.billing_status_active else R.string.billing_action_choose,
+                                ),
+                            )
                         }
                     }
                 }
@@ -229,7 +238,7 @@ private fun BillingPlansCard(
 
             if (hasPending) {
                 Text(
-                    text = "A Google Play payment is pending confirmation.",
+                    text = stringResource(R.string.billing_pending_notice),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -248,7 +257,7 @@ private fun BillingPlansCard(
                     .fillMaxWidth()
                     .testTag("btn_restore_purchases"),
             ) {
-                Text("Restore Google Play Purchases")
+                Text(stringResource(R.string.restore_purchases))
             }
         }
     }
@@ -274,11 +283,11 @@ private fun ProPreviewDebugCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "QA / Test Pro Preview Switch",
+                    text = stringResource(R.string.qa_preview_title),
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Text(
-                    text = "Previews Pro AI Audit & PDF Dossier offline when Play Billing test cards are unavailable.",
+                    text = stringResource(R.string.qa_preview_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -308,14 +317,18 @@ private fun CloudSyncCard(
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "Optional Encrypted Cloud Backup",
+                text = stringResource(R.string.cloud_sync_title),
                 style = MaterialTheme.typography.titleMedium,
             )
+            val fallbackTenant = stringResource(R.string.cloud_sync_default_tenant)
             Text(
                 text = if (state.accountState.isSignedIn) {
-                    "Signed in as ${state.accountState.userEmail ?: state.accountState.userDisplayName ?: "Tenant"}"
+                    val userLabel = state.accountState.userEmail
+                        ?: state.accountState.userDisplayName
+                        ?: fallbackTenant
+                    stringResource(R.string.cloud_sync_signed_in_as, userLabel)
                 } else {
-                    "Sign in with Google only if you want multi-device or roommate sync."
+                    stringResource(R.string.cloud_sync_sign_in_prompt)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -334,10 +347,18 @@ private fun CloudSyncCard(
                         enabled = !state.accountState.isSyncing,
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text(if (state.accountState.isSyncing) "Syncing..." else "Sync Folios Now")
+                        Text(
+                            stringResource(
+                                if (state.accountState.isSyncing) {
+                                    R.string.cloud_sync_in_progress
+                                } else {
+                                    R.string.cloud_sync_now
+                                },
+                            ),
+                        )
                     }
                     OutlinedButton(onClick = onSignOut) {
-                        Text("Sign Out")
+                        Text(stringResource(R.string.cloud_sync_sign_out))
                     }
                 } else {
                     OutlinedButton(
@@ -345,7 +366,7 @@ private fun CloudSyncCard(
                         enabled = canLaunchAuth && !state.accountState.isSyncing,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("Continue with Google (Optional)")
+                        Text(stringResource(R.string.cloud_sync_continue_google))
                     }
                 }
             }
@@ -368,13 +389,18 @@ private fun PreferencesCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Editorial Appearance & Defaults", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.prefs_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThemeMode.entries.forEach { mode ->
+                    val modeRes = when (mode) {
+                        ThemeMode.SYSTEM -> R.string.theme_system
+                        ThemeMode.LIGHT -> R.string.theme_light
+                        ThemeMode.DARK -> R.string.theme_dark
+                    }
                     FilterChip(
                         selected = state.prefs.themeMode == mode,
                         onClick = { onSetThemeMode(mode) },
-                        label = { Text(mode.name.lowercase().replaceFirstChar { it.uppercase() }) },
+                        label = { Text(stringResource(modeRes)) },
                     )
                 }
             }
@@ -384,9 +410,12 @@ private fun PreferencesCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Off by default to keep Editorial Ink contrast",
+                        stringResource(R.string.prefs_dynamic_color_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(R.string.prefs_dynamic_color_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -401,7 +430,7 @@ private fun PreferencesCard(
                 onClick = onOpenStateRules,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Default Jurisdiction: ${state.prefs.defaultStateCode} (Tap to Change)")
+                Text(stringResource(R.string.prefs_default_jurisdiction, state.prefs.defaultStateCode))
             }
         }
     }
